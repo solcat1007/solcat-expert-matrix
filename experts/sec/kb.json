@@ -1,0 +1,1527 @@
+{
+  "name": "网络安全事件研判专家系统",
+  "description": "SOC 分析师助手 · 威胁研判 / 处置建议 / 推理轨迹",
+  "version": "2.1",
+  "author": "SOLCAT Expert Systems Lab",
+  "rules": [
+    {
+      "id": "SEC-01",
+      "name": "钓鱼邮件投递",
+      "conditions": [
+        {
+          "key": "特征",
+          "op": "contains",
+          "value": "可疑附件",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "特征",
+          "op": "contains",
+          "value": "邮件伪装发件人",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "钓鱼邮件投递",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:钓鱼邮件投递",
+          "value": "钓鱼邮件投递",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "封禁",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#SEC-01",
+          "value": "撤回同类邮件、删除投递规则；封禁发件域名；对点击用户强制改密并开展钓鱼演练。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.92,
+      "priority": 20,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "封禁",
+        "SEC-01"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "SEC-02",
+      "name": "钓鱼导致账号失陷",
+      "conditions": [
+        {
+          "key": "特征",
+          "op": "contains",
+          "value": "钓鱼链接点击",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "特征",
+          "op": "contains",
+          "value": "异常登录",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "特征",
+          "op": "contains",
+          "value": "陌生IP",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "钓鱼攻击导致账号失陷",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:钓鱼攻击导致账号失陷",
+          "value": "钓鱼攻击导致账号失陷",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "隔离处置",
+          "cf": 0.95,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#SEC-02",
+          "value": "立即隔离终端、重置账号凭证、吊销会话令牌；排查邮箱转发规则与后续横向行为。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.95,
+      "priority": 50,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "SEC-02",
+        "隔离处置"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "SEC-03",
+      "name": "暴力破解成功",
+      "conditions": [
+        {
+          "key": "特征",
+          "op": "contains",
+          "value": "大量失败登录",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "特征",
+          "op": "contains",
+          "value": "异常登录",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "时段",
+          "op": "==",
+          "value": "深夜",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "暴力破解成功（账号失陷）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:暴力破解成功（账号失陷）",
+          "value": "暴力破解成功（账号失陷）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "隔离处置",
+          "cf": 0.95,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#SEC-03",
+          "value": "封禁来源 IP、强制重置密码、启用 MFA；核查异常时段的操作日志。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.94,
+      "priority": 48,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "SEC-03",
+        "隔离处置"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "SEC-04",
+      "name": "暴力破解未遂",
+      "conditions": [
+        {
+          "key": "特征",
+          "op": "contains",
+          "value": "大量失败登录",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "特征",
+          "op": "contains",
+          "value": "账号锁定",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "暴力破解（未遂）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:暴力破解（未遂）",
+          "value": "暴力破解（未遂）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "封禁",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#SEC-04",
+          "value": "封禁攻击 IP、检查账号锁定策略；评估是否启用登录失败阈值与验证码。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.88,
+      "priority": 18,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "SEC-04",
+        "封禁"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "SEC-05",
+      "name": "勒索病毒加密",
+      "conditions": [
+        {
+          "key": "特征",
+          "op": "contains",
+          "value": "文件被加密",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "特征",
+          "op": "contains",
+          "value": "勒索留言",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "勒索病毒事件",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:勒索病毒事件",
+          "value": "勒索病毒事件",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "立即上报",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#SEC-05",
+          "value": "立即断网隔离、保留勒索信与样本、不要支付赎金；启动应急预案并上报管理层。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.98,
+      "priority": 70,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "SEC-05",
+        "立即上报"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "SEC-06",
+      "name": "勒索蠕虫扩散",
+      "conditions": [
+        {
+          "key": "特征",
+          "op": "contains",
+          "value": "文件被加密",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "特征",
+          "op": "contains",
+          "value": "横向扫描",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "影响范围",
+          "op": "==",
+          "value": "大面积",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "勒索蠕虫大面积扩散",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:勒索蠕虫大面积扩散",
+          "value": "勒索蠕虫大面积扩散",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "立即上报",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#SEC-06",
+          "value": "全网隔离受感染网段、关闭 445/3389 等横向端口；统一杀毒并上报监管。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.98,
+      "priority": 72,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "SEC-06",
+        "立即上报"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "SEC-07",
+      "name": "木马后门（C2 通信）",
+      "conditions": [
+        {
+          "key": "特征",
+          "op": "contains",
+          "value": "外联C2",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "特征",
+          "op": "contains",
+          "value": "进程注入",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "木马后门/C2 通信",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:木马后门/C2 通信",
+          "value": "木马后门/C2 通信",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "隔离处置",
+          "cf": 0.95,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#SEC-07",
+          "value": "隔离主机、抓取内存与网络 IOC；封禁 C2 域名/IP，溯源投递渠道。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.95,
+      "priority": 52,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "SEC-07",
+        "隔离处置"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "SEC-08",
+      "name": "挖矿木马",
+      "conditions": [
+        {
+          "key": "特征",
+          "op": "contains",
+          "value": "挖矿进程",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "特征",
+          "op": "contains",
+          "value": "外联C2",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "挖矿木马感染",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:挖矿木马感染",
+          "value": "挖矿木马感染",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "隔离处置",
+          "cf": 0.95,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#SEC-08",
+          "value": "终止挖矿进程、清除定时任务与启动项；检查是否被横向投递其他载荷。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.93,
+      "priority": 44,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "隔离处置",
+        "SEC-08"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "SEC-09",
+      "name": "Webshell 入侵",
+      "conditions": [
+        {
+          "key": "特征",
+          "op": "contains",
+          "value": "webshell告警",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "资产类型",
+          "op": "==",
+          "value": "服务器",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "Webshell 入侵",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:Webshell 入侵",
+          "value": "Webshell 入侵",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "隔离处置",
+          "cf": 0.95,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#SEC-09",
+          "value": "下线 Web 目录可疑脚本、保留访问日志取证；修复上传漏洞与弱口令。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.96,
+      "priority": 54,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "SEC-09",
+        "隔离处置"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "SEC-10",
+      "name": "内网横向移动",
+      "conditions": [
+        {
+          "key": "特征",
+          "op": "contains",
+          "value": "横向扫描",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "特征",
+          "op": "contains",
+          "value": "提权行为",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "内网横向移动",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:内网横向移动",
+          "value": "内网横向移动",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "隔离处置",
+          "cf": 0.95,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#SEC-10",
+          "value": "隔离涉事主机与网段、重置域账号、检查 SMB/WMI 远程执行痕迹。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.96,
+      "priority": 56,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "隔离处置",
+        "SEC-10"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "SEC-11",
+      "name": "域控沦陷",
+      "conditions": [
+        {
+          "key": "特征",
+          "op": "contains",
+          "value": "域控异常",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "特征",
+          "op": "contains",
+          "value": "特权账号异地登录",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "域控制器沦陷（最高级）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:域控制器沦陷（最高级）",
+          "value": "域控制器沦陷（最高级）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "立即上报",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#SEC-11",
+          "value": "立即隔离域控、重置 KRBTGT 双次密码、启用应急目录恢复；上报并启动红蓝对抗复盘。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.99,
+      "priority": 80,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "立即上报",
+        "SEC-11"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "SEC-12",
+      "name": "数据泄露",
+      "conditions": [
+        {
+          "key": "特征",
+          "op": "contains",
+          "value": "数据库导出",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "特征",
+          "op": "contains",
+          "value": "异常外发流量",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "敏感数据泄露",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:敏感数据泄露",
+          "value": "敏感数据泄露",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "立即上报",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#SEC-12",
+          "value": "封禁外发通道、留存 DB 审计与流量日志；按数据合规要求上报并通知相关方。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.97,
+      "priority": 76,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "SEC-12",
+        "立即上报"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "SEC-13",
+      "name": "DDoS 攻击",
+      "conditions": [
+        {
+          "key": "特征",
+          "op": "contains",
+          "value": "流量激增",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "影响范围",
+          "op": "==",
+          "value": "大面积",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "DDoS 攻击",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:DDoS 攻击",
+          "value": "DDoS 攻击",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "封禁",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#SEC-13",
+          "value": "启用高防/限流与 Anycast 清洗；联系 ISP 上游封堵；保障核心业务带宽。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.96,
+      "priority": 64,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "SEC-13",
+        "封禁"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "SEC-14",
+      "name": "DNS 隧道外传",
+      "conditions": [
+        {
+          "key": "特征",
+          "op": "contains",
+          "value": "DNS隧道",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "特征",
+          "op": "contains",
+          "value": "异常外发流量",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "DNS 隧道数据外传",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:DNS 隧道数据外传",
+          "value": "DNS 隧道数据外传",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "封禁",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#SEC-14",
+          "value": "封禁可疑域名与递归查询；分析 DNS 日志中的长子域名与高频 TXT 记录。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.94,
+      "priority": 46,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "SEC-14",
+        "封禁"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "SEC-15",
+      "name": "反弹 Shell",
+      "conditions": [
+        {
+          "key": "特征",
+          "op": "contains",
+          "value": "反弹Shell",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "资产类型",
+          "op": "==",
+          "value": "服务器",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "反弹 Shell 控制",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:反弹 Shell 控制",
+          "value": "反弹 Shell 控制",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "隔离处置",
+          "cf": 0.95,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#SEC-15",
+          "value": "断开主机网络、抓取进程树与连接；排查持久化项，重建系统更稳妥。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.96,
+      "priority": 55,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "SEC-15",
+        "隔离处置"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "SEC-16",
+      "name": "弱口令风险",
+      "conditions": [
+        {
+          "key": "特征",
+          "op": "contains",
+          "value": "弱口令",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "资产类型",
+          "op": "==",
+          "value": "数据库",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "弱口令暴露风险",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:弱口令暴露风险",
+          "value": "弱口令暴露风险",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "封禁",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#SEC-16",
+          "value": "强制修改弱口令、启用 MFA 与密码复杂度策略；排查暴露在公网的数据库。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.85,
+      "priority": 15,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "SEC-16",
+        "封禁"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "SEC-17",
+      "name": "深夜异常运维登录",
+      "conditions": [
+        {
+          "key": "特征",
+          "op": "contains",
+          "value": "异常登录",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "特征",
+          "op": "contains",
+          "value": "陌生IP",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "时段",
+          "op": "==",
+          "value": "深夜",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "深夜异常登录（待核实）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:深夜异常登录（待核实）",
+          "value": "深夜异常登录（待核实）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "核实观察",
+          "cf": 0.8,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#SEC-17",
+          "value": "联系当事人确认是否为合法运维；核对跳板机记录与工单系统。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.9,
+      "priority": 30,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "核实观察",
+        "SEC-17"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "SEC-18",
+      "name": "周末异常登录",
+      "conditions": [
+        {
+          "key": "特征",
+          "op": "contains",
+          "value": "异常登录",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "时段",
+          "op": "==",
+          "value": "周末",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "周末异常登录（待核实）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:周末异常登录（待核实）",
+          "value": "周末异常登录（待核实）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "核实观察",
+          "cf": 0.8,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#SEC-18",
+          "value": "核实是否有审批的周末变更；检查登录来源地理位置与设备指纹。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.82,
+      "priority": 12,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "SEC-18",
+        "核实观察"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "SEC-19",
+      "name": "工控主机遭入侵",
+      "conditions": [
+        {
+          "key": "资产类型",
+          "op": "==",
+          "value": "工控主机",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "特征",
+          "op": "contains",
+          "value": "进程注入",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "工控主机入侵（高危）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:工控主机入侵（高危）",
+          "value": "工控主机入侵（高危）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "立即上报",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#SEC-19",
+          "value": "物理隔离工控网络、禁止 U 盘交叉使用；保留 PLC 日志并上报安全主管部门。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.97,
+      "priority": 74,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "SEC-19",
+        "立即上报"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "SEC-20",
+      "name": "供应链投毒",
+      "conditions": [
+        {
+          "key": "特征",
+          "op": "contains",
+          "value": "可疑附件",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "特征",
+          "op": "contains",
+          "value": "外联C2",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "时段",
+          "op": "==",
+          "value": "深夜",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "疑似供应链投毒",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:疑似供应链投毒",
+          "value": "疑似供应链投毒",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "隔离处置",
+          "cf": 0.95,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#SEC-20",
+          "value": "暂停使用可疑组件/镜像、锁定依赖版本；对构建机与发布链路做完整审计。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.9,
+      "priority": 42,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "隔离处置",
+        "SEC-20"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "SEC-21",
+      "name": "内网扫描探测",
+      "conditions": [
+        {
+          "key": "特征",
+          "op": "contains",
+          "value": "横向扫描",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "资产类型",
+          "op": "==",
+          "value": "网络设备",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "内网扫描探测",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:内网扫描探测",
+          "value": "内网扫描探测",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "封禁",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#SEC-21",
+          "value": "封禁扫描源、检查网络设备的 ACL；确认是否为授权漏扫任务。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.84,
+      "priority": 14,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "SEC-21",
+        "封禁"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "SEC-22",
+      "name": "缓冲区溢出攻击",
+      "conditions": [
+        {
+          "key": "特征",
+          "op": "contains",
+          "value": "缓冲区溢出告警",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "资产类型",
+          "op": "==",
+          "value": "服务器",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "缓冲区溢出攻击尝试",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:缓冲区溢出攻击尝试",
+          "value": "缓冲区溢出攻击尝试",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "隔离处置",
+          "cf": 0.95,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#SEC-22",
+          "value": "确认目标服务是否被打穿、提升补丁等级；部署 WAF 规则并留存攻击载荷。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.9,
+      "priority": 38,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "SEC-22",
+        "隔离处置"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "SEC-23",
+      "name": "撞库攻击",
+      "conditions": [
+        {
+          "key": "特征",
+          "op": "contains",
+          "value": "大量失败登录",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "时段",
+          "op": "==",
+          "value": "工作时间",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "影响范围",
+          "op": "==",
+          "value": "少量主机",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "撞库攻击",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:撞库攻击",
+          "value": "撞库攻击",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "封禁",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#SEC-23",
+          "value": "启用 IP 限速与验证码；对命中账号强制改密，排查是否有撞库成功。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.86,
+      "priority": 16,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "SEC-23",
+        "封禁"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "SEC-24",
+      "name": "云凭证泄露",
+      "conditions": [
+        {
+          "key": "资产类型",
+          "op": "==",
+          "value": "云平台",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "特征",
+          "op": "contains",
+          "value": "异常登录",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "特征",
+          "op": "contains",
+          "value": "异常外发流量",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "云平台凭证泄露",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:云平台凭证泄露",
+          "value": "云平台凭证泄露",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "立即上报",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#SEC-24",
+          "value": "轮换 AK/SK 与临时令牌、检查云审计日志中的异常 API 调用；开启 MFA。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.95,
+      "priority": 68,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "SEC-24",
+        "立即上报"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "SEC-EGG",
+      "name": "APT-SOLCAT（彩蛋）",
+      "conditions": [
+        {
+          "key": "关键词",
+          "op": "contains",
+          "value": "APT-SOLCAT",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "APT-SOLCAT（国家级彩蛋威胁）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:APT-SOLCAT（国家级彩蛋威胁）",
+          "value": "APT-SOLCAT（国家级彩蛋威胁）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "彩蛋模式",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#SEC-EGG",
+          "value": "警报：检测到传说级 APT-SOLCAT！该组织只用 Konami 秘籍通信。本条为幽默彩蛋，请勿写入真实 IOC 库。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        },
+        {
+          "key": "彩蛋",
+          "value": "🕵️ 隐藏报告已生成：APT-SOLCAT —— 攻击链：↑↑↓↓←→←→BA → 彩蛋权限提升。",
+          "cf": 1.0,
+          "action_type": "assert"
+        }
+      ],
+      "cf": 0.99,
+      "priority": 999,
+      "description": "隐藏彩蛋规则：输入 APT-SOLCAT 触发",
+      "enabled": true,
+      "tags": [
+        "SEC-EGG",
+        "彩蛋模式"
+      ],
+      "fire_count": 0
+    }
+  ],
+  "egg": "SOLCAT-ES-2K26",
+  "fact_config": {
+    "multi": [
+      {
+        "key": "特征",
+        "label": "观察到的事件特征",
+        "options": [
+          "异常登录",
+          "大量失败登录",
+          "陌生IP",
+          "可疑附件",
+          "钓鱼链接点击",
+          "邮件伪装发件人",
+          "文件被加密",
+          "勒索留言",
+          "外联C2",
+          "异常外发流量",
+          "webshell告警",
+          "提权行为",
+          "横向扫描",
+          "域控异常",
+          "进程注入",
+          "挖矿进程",
+          "弱口令",
+          "数据库导出",
+          "缓冲区溢出告警",
+          "反弹Shell",
+          "DNS隧道",
+          "流量激增",
+          "账号锁定",
+          "特权账号异地登录"
+        ]
+      }
+    ],
+    "single": [
+      {
+        "key": "资产类型",
+        "label": "受影响资产",
+        "options": [
+          "办公终端",
+          "服务器",
+          "数据库",
+          "域控制器",
+          "网络设备",
+          "云平台",
+          "工控主机",
+          "邮件网关"
+        ]
+      },
+      {
+        "key": "时段",
+        "label": "发生时段",
+        "options": [
+          "工作时间",
+          "深夜",
+          "周末",
+          "节假日"
+        ]
+      },
+      {
+        "key": "影响范围",
+        "label": "影响范围",
+        "options": [
+          "单机",
+          "少量主机",
+          "大面积"
+        ]
+      }
+    ],
+    "number": [],
+    "text": [
+      {
+        "key": "关键词",
+        "label": "威胁情报关键词（可选）",
+        "placeholder": "IOC / 组织名…"
+      }
+    ],
+    "demo": {
+      "特征": [
+        "文件被加密",
+        "勒索留言",
+        "横向扫描",
+        "提权行为"
+      ],
+      "资产类型": "服务器",
+      "时段": "深夜",
+      "影响范围": "少量主机"
+    }
+  },
+  "level_cf": {
+    "立即上报": 1.0,
+    "隔离处置": 0.95,
+    "封禁": 0.9,
+    "核实观察": 0.8,
+    "彩蛋模式": 1.0
+  }
+}
