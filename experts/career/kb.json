@@ -1,0 +1,1422 @@
+{
+  "name": "IT 职业规划专家系统",
+  "description": "基于技能、兴趣、经验、学历与期望，用 CF 不确定性推理推荐 IT 职业方向 —— 仅供参考",
+  "version": "2.1",
+  "author": "SOLCAT Expert Systems Lab",
+  "rules": [
+    {
+      "id": "CAR-01",
+      "name": "前端工程师",
+      "conditions": [
+        {
+          "key": "技能",
+          "op": "contains",
+          "value": "HTML/CSS",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "技能",
+          "op": "contains",
+          "value": "JavaScript",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "兴趣",
+          "op": "==",
+          "value": "前端交互",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "岗位:前端工程师",
+          "value": "前端工程师",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议·CAR-01",
+          "value": "能力差距：需熟悉浏览器渲染、响应式布局与至少一种现代框架。学习路径：HTML/CSS → JavaScript 基础 → React/Vue → TypeScript → 工程化与性能优化。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.92,
+      "priority": 12,
+      "description": "基础前端组合",
+      "enabled": true,
+      "tags": [
+        "IT",
+        "职业规划"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "CAR-02",
+      "name": "高级前端工程师(React)",
+      "conditions": [
+        {
+          "key": "技能",
+          "op": "contains",
+          "value": "React",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "技能",
+          "op": "contains",
+          "value": "JavaScript",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "技能",
+          "op": "contains",
+          "value": "TypeScript",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "兴趣",
+          "op": "==",
+          "value": "前端交互",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "工作年限",
+          "op": "in",
+          "value": [
+            "3-5年",
+            "5年以上"
+          ],
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "岗位:高级前端工程师(React)",
+          "value": "高级前端工程师(React)",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议·CAR-02",
+          "value": "能力差距：需具备架构设计、组件库沉淀与跨端方案经验。学习路径：深入 React 原理 → 状态管理 → 微前端 → 性能监控 → 技术管理或专家路线。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.94,
+      "priority": 14,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "IT",
+        "职业规划"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "CAR-03",
+      "name": "Vue 前端工程师",
+      "conditions": [
+        {
+          "key": "技能",
+          "op": "contains",
+          "value": "Vue",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "技能",
+          "op": "contains",
+          "value": "JavaScript",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "兴趣",
+          "op": "==",
+          "value": "前端交互",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "岗位:Vue 前端工程师",
+          "value": "Vue 前端工程师",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议·CAR-03",
+          "value": "能力差距：Vue3 组合式 API、Pinia 状态管理与 Vite 工程化。学习路径：Vue3 + TypeScript → Vite → 组件库开发 → Node.js 全栈拓展。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.88,
+      "priority": 10,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "IT",
+        "职业规划"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "CAR-04",
+      "name": "全栈工程师",
+      "conditions": [
+        {
+          "key": "技能",
+          "op": "contains",
+          "value": "JavaScript",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "技能",
+          "op": "contains",
+          "value": "Node.js",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "技能",
+          "op": "contains",
+          "value": "SQL",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "兴趣",
+          "op": "in",
+          "value": [
+            "前端交互",
+            "底层系统"
+          ],
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "岗位:全栈工程师",
+          "value": "全栈工程师",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议·CAR-04",
+          "value": "能力差距：需打通前后端与数据库，掌握接口设计与部署。学习路径：Node.js/Express → REST/GraphQL → SQL 优化 → Docker 部署 → 云原生。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.9,
+      "priority": 13,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "IT",
+        "职业规划"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "CAR-05",
+      "name": "Java 后端工程师",
+      "conditions": [
+        {
+          "key": "技能",
+          "op": "contains",
+          "value": "Java",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "技能",
+          "op": "contains",
+          "value": "Spring Boot",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "技能",
+          "op": "contains",
+          "value": "SQL",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "兴趣",
+          "op": "==",
+          "value": "底层系统",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "岗位:Java 后端工程师",
+          "value": "Java 后端工程师",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议·CAR-05",
+          "value": "能力差距：JVM 调优、并发编程与分布式中间件。学习路径：Java 基础 → Spring Boot → MySQL/Redis → 消息队列 → 微服务与高并发实战。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.92,
+      "priority": 13,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "IT",
+        "职业规划"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "CAR-06",
+      "name": "Go 后端工程师",
+      "conditions": [
+        {
+          "key": "技能",
+          "op": "contains",
+          "value": "Go",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "技能",
+          "op": "contains",
+          "value": "Linux",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "兴趣",
+          "op": "==",
+          "value": "底层系统",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "期望",
+          "op": "contains",
+          "value": "高薪",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "岗位:Go 后端工程师",
+          "value": "Go 后端工程师",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议·CAR-06",
+          "value": "能力差距：并发模型、网络编程与云原生生态。学习路径：Go 基础 → goroutine/channel → 微服务框架 → Kubernetes → 云原生可观测性。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.9,
+      "priority": 12,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "IT",
+        "职业规划"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "CAR-07",
+      "name": "Python 后端工程师",
+      "conditions": [
+        {
+          "key": "技能",
+          "op": "contains",
+          "value": "Python",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "技能",
+          "op": "contains",
+          "value": "SQL",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "兴趣",
+          "op": "==",
+          "value": "底层系统",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "岗位:Python 后端工程师",
+          "value": "Python 后端工程师",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议·CAR-07",
+          "value": "能力差距：Web 框架、异步编程与数据库建模。学习路径：Python 进阶 → FastAPI/Django → SQLAlchemy → 异步与缓存 → 容器化部署。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.86,
+      "priority": 10,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "IT",
+        "职业规划"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "CAR-21",
+      "name": "C++ 后台/游戏开发",
+      "conditions": [
+        {
+          "key": "技能",
+          "op": "contains",
+          "value": "C++",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "兴趣",
+          "op": "in",
+          "value": [
+            "底层系统",
+            "硬件开发"
+          ],
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "岗位:C++ 后台/游戏开发",
+          "value": "C++ 后台/游戏开发",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议·CAR-21",
+          "value": "能力差距：内存管理、STL 与系统级编程。学习路径：C++11/17 → 数据结构与算法 → 网络编程 → 性能剖析 → 游戏引擎或高频后台方向。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.88,
+      "priority": 11,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "IT",
+        "职业规划"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "CAR-08",
+      "name": "算法工程师(深度学习)",
+      "conditions": [
+        {
+          "key": "技能",
+          "op": "contains",
+          "value": "机器学习",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "技能",
+          "op": "contains",
+          "value": "PyTorch",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "兴趣",
+          "op": "==",
+          "value": "算法模型",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "学历",
+          "op": "in",
+          "value": [
+            "硕士",
+            "博士"
+          ],
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "岗位:算法工程师(深度学习)",
+          "value": "算法工程师(深度学习)",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议·CAR-08",
+          "value": "能力差距：需扎实数学基础与论文复现能力；若缺少深度学习实战，建议补上。学习路径：线性代数/概率论 → 经典模型 → PyTorch 实战 → 顶会论文复现 → 业务落地与模型压缩。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.95,
+      "priority": 16,
+      "description": "高学历 + 算法栈匹配",
+      "enabled": true,
+      "tags": [
+        "IT",
+        "职业规划"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "CAR-09",
+      "name": "机器学习工程师",
+      "conditions": [
+        {
+          "key": "技能",
+          "op": "contains",
+          "value": "机器学习",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "技能",
+          "op": "contains",
+          "value": "Python",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "兴趣",
+          "op": "==",
+          "value": "算法模型",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "学历",
+          "op": "==",
+          "value": "本科",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "岗位:机器学习工程师",
+          "value": "机器学习工程师",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议·CAR-09",
+          "value": "能力差距：工程化落地能力（特征平台、模型服务）。学习路径：Python 数据栈 → scikit-learn → 模型部署(Flask/FastAPI) → MLOps → 业务指标优化。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.82,
+      "priority": 9,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "IT",
+        "职业规划"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "CAR-10",
+      "name": "数据工程师",
+      "conditions": [
+        {
+          "key": "技能",
+          "op": "contains",
+          "value": "SQL",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "技能",
+          "op": "contains",
+          "value": "Python",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "技能",
+          "op": "contains",
+          "value": "数据分析",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "兴趣",
+          "op": "==",
+          "value": "数据洞察",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "岗位:数据工程师",
+          "value": "数据工程师",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议·CAR-10",
+          "value": "能力差距：数据仓库建模与 ETL 调度。学习路径：SQL 进阶 → Python 数据处理 → Spark/Flink → 数仓分层 → 数据质量与治理。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.9,
+      "priority": 12,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "IT",
+        "职业规划"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "CAR-11",
+      "name": "数据分析师",
+      "conditions": [
+        {
+          "key": "技能",
+          "op": "contains",
+          "value": "Excel",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "技能",
+          "op": "contains",
+          "value": "数据分析",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "兴趣",
+          "op": "==",
+          "value": "数据洞察",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "学历",
+          "op": "in",
+          "value": [
+            "大专",
+            "本科"
+          ],
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "岗位:数据分析师",
+          "value": "数据分析师",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议·CAR-11",
+          "value": "能力差距：业务理解与可视化表达。学习路径：Excel 高级函数 → SQL → Python(pandas) → Tableau/Power BI → 业务分析方法论。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.85,
+      "priority": 10,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "IT",
+        "职业规划"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "CAR-22",
+      "name": "算法研究员(稳定向)",
+      "conditions": [
+        {
+          "key": "技能",
+          "op": "contains",
+          "value": "机器学习",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "学历",
+          "op": "==",
+          "value": "硕士",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "期望",
+          "op": "contains",
+          "value": "稳定",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "兴趣",
+          "op": "==",
+          "value": "算法模型",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "岗位:算法研究员(稳定向)",
+          "value": "算法研究员(稳定向)",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议·CAR-22",
+          "value": "能力差距：偏研究机构或大厂基础研究岗，竞争较激烈。学习路径：夯实数学 → 发表论文/开源项目 → 实习积累 → 关注科研院所与头部实验室。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.84,
+      "priority": 10,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "IT",
+        "职业规划"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "CAR-12",
+      "name": "DevOps 运维工程师",
+      "conditions": [
+        {
+          "key": "技能",
+          "op": "contains",
+          "value": "Docker",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "技能",
+          "op": "contains",
+          "value": "Kubernetes",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "技能",
+          "op": "contains",
+          "value": "Linux",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "兴趣",
+          "op": "==",
+          "value": "自动化运维",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "岗位:DevOps 运维工程师",
+          "value": "DevOps 运维工程师",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议·CAR-12",
+          "value": "能力差距：CI/CD 流水线与可观测性体系。学习路径：Linux 基础 → Shell/Python 脚本 → Docker → Kubernetes → Prometheus/Grafana → IaC。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.93,
+      "priority": 14,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "IT",
+        "职业规划"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "CAR-13",
+      "name": "系统运维工程师",
+      "conditions": [
+        {
+          "key": "技能",
+          "op": "contains",
+          "value": "Linux",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "兴趣",
+          "op": "==",
+          "value": "自动化运维",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "工作年限",
+          "op": "==",
+          "value": "1-3年",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "岗位:系统运维工程师",
+          "value": "系统运维工程师",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议·CAR-13",
+          "value": "能力差距：网络基础与自动化脚本。学习路径：Linux 管理 → TCP/IP → Shell/Python 自动化 → Ansible → 监控告警 → 向 DevOps 演进。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.84,
+      "priority": 9,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "IT",
+        "职业规划"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "CAR-14",
+      "name": "测试工程师",
+      "conditions": [
+        {
+          "key": "技能",
+          "op": "contains",
+          "value": "测试框架",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "兴趣",
+          "op": "==",
+          "value": "质量保障",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "岗位:测试工程师",
+          "value": "测试工程师",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议·CAR-14",
+          "value": "能力差距：测试用例设计与缺陷分析。学习路径：测试基础理论 → 用例设计方法 → 接口测试(Postman) → 性能测试 → 质量体系建设。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.88,
+      "priority": 10,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "IT",
+        "职业规划"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "CAR-15",
+      "name": "自动化测试工程师",
+      "conditions": [
+        {
+          "key": "技能",
+          "op": "contains",
+          "value": "Selenium",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "技能",
+          "op": "contains",
+          "value": "测试框架",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "技能",
+          "op": "contains",
+          "value": "Python",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "兴趣",
+          "op": "==",
+          "value": "质量保障",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "岗位:自动化测试工程师",
+          "value": "自动化测试工程师",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议·CAR-15",
+          "value": "能力差距：框架封装与 CI 集成。学习路径：Python 基础 → Selenium/Pytest → Page Object 模式 → Jenkins CI → 测试平台开发。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.92,
+      "priority": 13,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "IT",
+        "职业规划"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "CAR-16",
+      "name": "产品经理",
+      "conditions": [
+        {
+          "key": "技能",
+          "op": "contains",
+          "value": "Figma",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "技能",
+          "op": "contains",
+          "value": "Axure",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "技能",
+          "op": "contains",
+          "value": "沟通协作",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "兴趣",
+          "op": "==",
+          "value": "产品规划",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "岗位:产品经理",
+          "value": "产品经理",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议·CAR-16",
+          "value": "能力差距：需求分析与数据驱动决策。学习路径：用户调研 → PRD 撰写 → 原型设计 → 数据分析 → 项目管理 → 商业敏感度。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.9,
+      "priority": 12,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "IT",
+        "职业规划"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "CAR-17",
+      "name": "数据产品经理",
+      "conditions": [
+        {
+          "key": "技能",
+          "op": "contains",
+          "value": "数据分析",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "技能",
+          "op": "contains",
+          "value": "沟通协作",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "兴趣",
+          "op": "==",
+          "value": "产品规划",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "岗位:数据产品经理",
+          "value": "数据产品经理",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议·CAR-17",
+          "value": "能力差距：指标体系与数据产品架构。学习路径：SQL → 指标体系搭建 → BI 产品案例 → 埋点方案 → 数据驱动增长。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.82,
+      "priority": 9,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "IT",
+        "职业规划"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "CAR-18",
+      "name": "渗透测试工程师",
+      "conditions": [
+        {
+          "key": "技能",
+          "op": "contains",
+          "value": "网络安全",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "技能",
+          "op": "contains",
+          "value": "渗透测试",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "兴趣",
+          "op": "==",
+          "value": "攻防安全",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "岗位:渗透测试工程师",
+          "value": "渗透测试工程师",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议·CAR-18",
+          "value": "能力差距：需在合法授权范围内实践。学习路径：网络协议 → Web 安全(OWASP Top10) → 靶场练习 → 渗透工具链 → 安全认证与合规。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.93,
+      "priority": 14,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "IT",
+        "职业规划"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "CAR-19",
+      "name": "安全运维工程师",
+      "conditions": [
+        {
+          "key": "技能",
+          "op": "contains",
+          "value": "网络安全",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "技能",
+          "op": "contains",
+          "value": "Linux",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "兴趣",
+          "op": "==",
+          "value": "攻防安全",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "岗位:安全运维工程师",
+          "value": "安全运维工程师",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议·CAR-19",
+          "value": "能力差距：安全基线、日志分析与应急响应。学习路径：Linux 安全加固 → 防火墙/IDS → SIEM 日志分析 → 应急响应 → 等保合规。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.86,
+      "priority": 11,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "IT",
+        "职业规划"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "CAR-20",
+      "name": "嵌入式工程师",
+      "conditions": [
+        {
+          "key": "技能",
+          "op": "contains",
+          "value": "嵌入式",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "技能",
+          "op": "contains",
+          "value": "C语言",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "兴趣",
+          "op": "==",
+          "value": "硬件开发",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "岗位:嵌入式工程师",
+          "value": "嵌入式工程师",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议·CAR-20",
+          "value": "能力差距：单片机/RTOS 与硬件调试。学习路径：C 语言进阶 → 单片机(STM32) → 原理图阅读 → RTOS → 驱动开发 → 示波器调试。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.93,
+      "priority": 14,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "IT",
+        "职业规划"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "CAR-23",
+      "name": "高薪导向：后端/全栈进阶",
+      "conditions": [
+        {
+          "key": "期望",
+          "op": "contains",
+          "value": "高薪",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "兴趣",
+          "op": "in",
+          "value": [
+            "底层系统",
+            "前端交互"
+          ],
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "工作年限",
+          "op": "in",
+          "value": [
+            "3-5年",
+            "5年以上"
+          ],
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "岗位:高薪导向：后端/全栈进阶",
+          "value": "高薪导向：后端/全栈进阶",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议·CAR-23",
+          "value": "能力差距：需形成不可替代的技术深度。学习路径：选定主栈深耕 → 架构设计 → 高并发/分布式实战 → 技术影响力(开源/分享) → 跳槽或晋升谈判。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.8,
+      "priority": 8,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "IT",
+        "职业规划"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "CAR-24",
+      "name": "应届生：前端起步",
+      "conditions": [
+        {
+          "key": "工作年限",
+          "op": "==",
+          "value": "应届生",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "技能",
+          "op": "contains",
+          "value": "HTML/CSS",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "兴趣",
+          "op": "==",
+          "value": "前端交互",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "岗位:应届生：前端起步",
+          "value": "应届生：前端起步",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议·CAR-24",
+          "value": "能力差距：缺少项目经验。学习路径：做一个完整项目上线 → Git 与协作规范 → 算法基础 → 面试题准备 → 实习/校招投递。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.8,
+      "priority": 8,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "IT",
+        "职业规划"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "CAR-25",
+      "name": "应届生：测试起步",
+      "conditions": [
+        {
+          "key": "工作年限",
+          "op": "==",
+          "value": "应届生",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "兴趣",
+          "op": "==",
+          "value": "质量保障",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "岗位:应届生：测试起步",
+          "value": "应届生：测试起步",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议·CAR-25",
+          "value": "能力差距：理论基础与工具使用。学习路径：软件测试基础 → 测试用例练习 → 接口测试工具 → Python 自动化入门 → 项目实战。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.78,
+      "priority": 7,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "IT",
+        "职业规划"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "CAR-EGG-01",
+      "name": "【隐藏】SOLCAT 全栈龙 · 创世工程师",
+      "conditions": [
+        {
+          "key": "彩蛋关键词",
+          "op": "==",
+          "value": "solcat全栈龙",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "岗位:SOLCAT 全栈龙 · 创世工程师",
+          "value": "SOLCAT 全栈龙 · 创世工程师",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议·CAR-EGG-01",
+          "value": "隐藏职业解锁：你已同时掌握前端、后端、算法与运维的龙之气息。建议需求：无限算力、三块显示器、以及一杯永不冷却的咖啡。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.99,
+      "priority": 99,
+      "description": "输入暗号 solcat全栈龙 解锁",
+      "enabled": true,
+      "tags": [
+        "IT",
+        "职业规划"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "CAR-EGG-02",
+      "name": "【隐藏】开发者模式",
+      "conditions": [
+        {
+          "key": "开发者模式",
+          "op": "true",
+          "value": true,
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "岗位:SOLCAT 实验室首席架构师",
+          "value": "SOLCAT 实验室首席架构师",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议·CAR-EGG-02",
+          "value": "Konami 秘籍生效：全部规则已展开，你的职业路径由你自己书写。推理，是一件很酷的事。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.99,
+      "priority": 98,
+      "description": "Konami ↑↑↓↓←→←→BA 解锁",
+      "enabled": true,
+      "tags": [
+        "IT",
+        "职业规划"
+      ],
+      "fire_count": 0
+    }
+  ],
+  "egg": "SOLCAT-ES-2K26"
+}
