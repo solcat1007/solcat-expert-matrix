@@ -1,0 +1,1475 @@
+{
+  "name": "DevOps 故障排查专家系统",
+  "description": "研发效能助手 · 根因分析 / 处置步骤 / 回滚与修复",
+  "version": "2.1",
+  "author": "SOLCAT Expert Systems Lab",
+  "rules": [
+    {
+      "id": "DEV-01",
+      "name": "依赖下载失败",
+      "conditions": [
+        {
+          "key": "故障现象",
+          "op": "contains",
+          "value": "依赖下载失败",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "环节",
+          "op": "==",
+          "value": "构建",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "依赖源或构建网络问题",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:依赖源或构建网络问题",
+          "value": "依赖源或构建网络问题",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "常规处理",
+          "cf": 0.85,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#DEV-01",
+          "value": "【排查】检查制品仓库连通性、代理与凭证、依赖版本锁定；【修复】切换镜像源、修复凭证、清理缓存重试；【预防】本地依赖缓存与仓库高可用。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.9,
+      "priority": 40,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "常规处理",
+        "DEV-01"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "DEV-02",
+      "name": "编译报错",
+      "conditions": [
+        {
+          "key": "故障现象",
+          "op": "contains",
+          "value": "编译报错",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "环节",
+          "op": "==",
+          "value": "构建",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "代码或编译环境问题导致构建失败",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:代码或编译环境问题导致构建失败",
+          "value": "代码或编译环境问题导致构建失败",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "常规处理",
+          "cf": 0.85,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#DEV-02",
+          "value": "【排查】查看编译日志首个错误、核对 JDK/Node 版本与依赖冲突；【修复】修正代码或锁定构建环境版本；【预防】容器化构建环境与依赖锁定文件。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.92,
+      "priority": 45,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "常规处理",
+        "DEV-02"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "DEV-03",
+      "name": "单元测试失败",
+      "conditions": [
+        {
+          "key": "故障现象",
+          "op": "contains",
+          "value": "单元测试失败",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "环节",
+          "op": "==",
+          "value": "构建",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "单元测试失败阻断流水线",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:单元测试失败阻断流水线",
+          "value": "单元测试失败阻断流水线",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "常规处理",
+          "cf": 0.85,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#DEV-03",
+          "value": "【排查】查看失败用例与环境差异、检查测试数据；【修复】修复用例或代码、隔离有状态测试；【预防】测试分层与稳定性治理。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.88,
+      "priority": 38,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "常规处理",
+        "DEV-03"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "DEV-04",
+      "name": "镜像构建失败",
+      "conditions": [
+        {
+          "key": "故障现象",
+          "op": "contains",
+          "value": "镜像构建失败",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "平台",
+          "op": "==",
+          "value": "Docker",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "Dockerfile 镜像构建失败",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:Dockerfile 镜像构建失败",
+          "value": "Dockerfile 镜像构建失败",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "常规处理",
+          "cf": 0.85,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#DEV-04",
+          "value": "【排查】docker build 日志定位失败层、检查基础镜像与网络；【修复】修正 Dockerfile、使用多阶段构建；【预防】基础镜像固定版本与构建缓存。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.91,
+      "priority": 44,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "常规处理",
+        "DEV-04"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "DEV-05",
+      "name": "Jenkins流水线卡住",
+      "conditions": [
+        {
+          "key": "故障现象",
+          "op": "contains",
+          "value": "流水线卡住",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "平台",
+          "op": "==",
+          "value": "Jenkins",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "Jenkins 流水线卡死或 executor 耗尽",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:Jenkins 流水线卡死或 executor 耗尽",
+          "value": "Jenkins 流水线卡死或 executor 耗尽",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "观察",
+          "cf": 0.78,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#DEV-05",
+          "value": "【排查】检查 executor/agent 在线状态、查看流水线日志与节点负载；【修复】重启 agent、清理卡住任务、扩容 executor；【预防】节点健康检查与超时设置。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.85,
+      "priority": 35,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "DEV-05",
+        "观察"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "DEV-06",
+      "name": "制品丢失",
+      "conditions": [
+        {
+          "key": "故障现象",
+          "op": "contains",
+          "value": "制品丢失",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "制品仓库或归档配置问题",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:制品仓库或归档配置问题",
+          "value": "制品仓库或归档配置问题",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "观察",
+          "cf": 0.78,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#DEV-06",
+          "value": "【排查】核对制品上传步骤与仓库保留策略、查看归档日志；【修复】修复上传配置、补传制品；【预防】制品元数据校验与保留策略告警。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.84,
+      "priority": 32,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "DEV-06",
+        "观察"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "DEV-07",
+      "name": "部署脚本失败",
+      "conditions": [
+        {
+          "key": "故障现象",
+          "op": "contains",
+          "value": "部署失败",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "环节",
+          "op": "==",
+          "value": "部署",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "部署脚本或权限故障",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:部署脚本或权限故障",
+          "value": "部署脚本或权限故障",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "常规处理",
+          "cf": 0.85,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#DEV-07",
+          "value": "【排查】查看部署日志与凭证权限、检查目标主机连通性；【修复】修正脚本与权限、回滚半成品；【预防】部署前 dry-run 与权限最小化。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.9,
+      "priority": 47,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "常规处理",
+        "DEV-07"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "DEV-08",
+      "name": "新版本发布失败触发回滚",
+      "conditions": [
+        {
+          "key": "故障现象",
+          "op": "contains",
+          "value": "部署后回滚",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "变更历史",
+          "op": "==",
+          "value": "刚发布新版本",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "新版本发布失败触发回滚",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:新版本发布失败触发回滚",
+          "value": "新版本发布失败触发回滚",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "优先处理",
+          "cf": 0.92,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#DEV-08",
+          "value": "【排查】对比发布前后日志与监控、检查新版本变更点；【修复】确认回滚成功、修复缺陷后重新灰度；【预防】灰度发布与自动回滚阈值。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.92,
+      "priority": 55,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "优先处理",
+        "DEV-08"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "DEV-09",
+      "name": "K8s滚动更新卡住",
+      "conditions": [
+        {
+          "key": "故障现象",
+          "op": "contains",
+          "value": "滚动发布卡住",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "平台",
+          "op": "==",
+          "value": "Kubernetes",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "Kubernetes 滚动更新卡住",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:Kubernetes 滚动更新卡住",
+          "value": "Kubernetes 滚动更新卡住",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "常规处理",
+          "cf": 0.85,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#DEV-09",
+          "value": "【排查】kubectl rollout status/describe 查看 Pod 状态与事件；【修复】修正探针/资源配额、必要时暂停或回滚；【预防】金丝雀发布与发布窗口管控。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.89,
+      "priority": 48,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "常规处理",
+        "DEV-09"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "DEV-10",
+      "name": "容器OOMKilled",
+      "conditions": [
+        {
+          "key": "故障现象",
+          "op": "contains",
+          "value": "容器OOMKilled",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "容器内存限制过低或内存泄漏",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:容器内存限制过低或内存泄漏",
+          "value": "容器内存限制过低或内存泄漏",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "紧急事故",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#DEV-10",
+          "value": "【排查】kubectl describe 查看 OOMKilled、分析内存曲线与 heap dump；【修复】调高 memory limits、修复泄漏；【预防】内存基线监控与 limits 合理化。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.95,
+      "priority": 62,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "紧急事故",
+        "DEV-10"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "DEV-11",
+      "name": "容器反复重启",
+      "conditions": [
+        {
+          "key": "故障现象",
+          "op": "contains",
+          "value": "容器反复重启",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "容器启动失败或探针配置错误",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:容器启动失败或探针配置错误",
+          "value": "容器启动失败或探针配置错误",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "优先处理",
+          "cf": 0.92,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#DEV-11",
+          "value": "【排查】kubectl logs --previous 查看上次崩溃日志、检查启动命令与探针；【修复】修正启动参数/探针阈值；【预防】启动探针与就绪探针分离。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.9,
+      "priority": 52,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "DEV-11",
+        "优先处理"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "DEV-12",
+      "name": "Pod调度失败",
+      "conditions": [
+        {
+          "key": "故障现象",
+          "op": "contains",
+          "value": "Pod Pending",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "平台",
+          "op": "==",
+          "value": "Kubernetes",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "Pod 调度失败（资源不足）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:Pod 调度失败（资源不足）",
+          "value": "Pod 调度失败（资源不足）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "优先处理",
+          "cf": 0.92,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#DEV-12",
+          "value": "【排查】kubectl describe pod 查看 Events、检查节点资源与污点容忍；【修复】扩容节点、调整 requests/limits；【预防】资源配额规划与 HPA。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.93,
+      "priority": 56,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "DEV-12",
+        "优先处理"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "DEV-13",
+      "name": "CrashLoopBackOff",
+      "conditions": [
+        {
+          "key": "故障现象",
+          "op": "contains",
+          "value": "Pod CrashLoopBackOff",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "容器启动即崩溃",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:容器启动即崩溃",
+          "value": "容器启动即崩溃",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "优先处理",
+          "cf": 0.92,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#DEV-13",
+          "value": "【排查】查看上一轮容器日志与退出码、检查配置挂载与依赖服务；【修复】修复启动错误或依赖不可用；【预防】启动依赖检查与配置校验。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.94,
+      "priority": 58,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "优先处理",
+        "DEV-13"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "DEV-14",
+      "name": "镜像拉取失败",
+      "conditions": [
+        {
+          "key": "故障现象",
+          "op": "contains",
+          "value": "Pod ImagePullBackOff",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "Pod 镜像拉取失败",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:Pod 镜像拉取失败",
+          "value": "Pod 镜像拉取失败",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "优先处理",
+          "cf": 0.92,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#DEV-14",
+          "value": "【排查】检查镜像名/tag、imagePullSecrets 与仓库连通性；【修复】修正凭证或镜像地址；【预防】镜像仓库高可用与凭证轮换提醒。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.93,
+      "priority": 57,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "优先处理",
+        "DEV-14"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "DEV-15",
+      "name": "健康检查失败",
+      "conditions": [
+        {
+          "key": "故障现象",
+          "op": "contains",
+          "value": "健康检查失败",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "探针配置或就绪状态异常",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:探针配置或就绪状态异常",
+          "value": "探针配置或就绪状态异常",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "常规处理",
+          "cf": 0.85,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#DEV-15",
+          "value": "【排查】检查 liveness/readiness 探针路径与阈值、确认服务监听；【修复】修正探针配置、延长启动窗口；【预防】探针分级配置与演练。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.88,
+      "priority": 43,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "常规处理",
+        "DEV-15"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "DEV-16",
+      "name": "新版本代码缺陷",
+      "conditions": [
+        {
+          "key": "故障现象",
+          "op": "contains",
+          "value": "接口500错误",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "变更历史",
+          "op": "==",
+          "value": "刚发布新版本",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "新版本代码缺陷导致接口 500",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:新版本代码缺陷导致接口 500",
+          "value": "新版本代码缺陷导致接口 500",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "优先处理",
+          "cf": 0.92,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#DEV-16",
+          "value": "【排查】查看应用错误日志与调用链、对比发布版本；【修复】热修复或回滚至稳定版本；【预防】灰度验证与接口回归测试。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.9,
+      "priority": 54,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "DEV-16",
+        "优先处理"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "DEV-17",
+      "name": "线上服务故障",
+      "conditions": [
+        {
+          "key": "故障现象",
+          "op": "contains",
+          "value": "服务不可用",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "环节",
+          "op": "==",
+          "value": "运行",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "线上服务不可用",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:线上服务不可用",
+          "value": "线上服务不可用",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "紧急事故",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#DEV-17",
+          "value": "【排查】确认影响范围、检查服务实例与依赖、查看监控大盘；【修复】扩容/重启/切换流量；【预防】限流熔断与多可用区部署。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.92,
+      "priority": 60,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "紧急事故",
+        "DEV-17"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "DEV-18",
+      "name": "告警风暴",
+      "conditions": [
+        {
+          "key": "故障现象",
+          "op": "contains",
+          "value": "监控告警暴增",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "故障现象",
+          "op": "contains",
+          "value": "CPU飙高",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "资源瓶颈引发监控告警暴增",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:资源瓶颈引发监控告警暴增",
+          "value": "资源瓶颈引发监控告警暴增",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "常规处理",
+          "cf": 0.85,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#DEV-18",
+          "value": "【排查】关联告警时间线、定位 CPU/内存/IO 瓶颈根因；【修复】处理根因、抑制衍生告警；【预防】告警收敛与分级降噪。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.89,
+      "priority": 46,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "常规处理",
+        "DEV-18"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "DEV-19",
+      "name": "应用内存泄漏",
+      "conditions": [
+        {
+          "key": "故障现象",
+          "op": "contains",
+          "value": "内存泄漏",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "环节",
+          "op": "==",
+          "value": "运行",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "应用内存泄漏",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:应用内存泄漏",
+          "value": "应用内存泄漏",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "优先处理",
+          "cf": 0.92,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#DEV-19",
+          "value": "【排查】抓取 heap dump 与内存增长曲线、分析对象引用；【修复】修复泄漏代码并重启释放；【预防】内存监控与定期压测。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.91,
+      "priority": 50,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "DEV-19",
+        "优先处理"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "DEV-20",
+      "name": "配置漂移",
+      "conditions": [
+        {
+          "key": "故障现象",
+          "op": "contains",
+          "value": "配置漂移",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "变更历史",
+          "op": "==",
+          "value": "刚变更配置",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "配置漂移或未纳入版本管理",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:配置漂移或未纳入版本管理",
+          "value": "配置漂移或未纳入版本管理",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "常规处理",
+          "cf": 0.85,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#DEV-20",
+          "value": "【排查】对比生产配置与基线、审计近期变更；【修复】回归基线配置并纳入配置管理；【预防】GitOps 与配置漂移检测。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.87,
+      "priority": 42,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "DEV-20",
+        "常规处理"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "DEV-21",
+      "name": "密钥泄露风险",
+      "conditions": [
+        {
+          "key": "故障现象",
+          "op": "contains",
+          "value": "密钥泄露告警",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "敏感信息/密钥泄露风险",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:敏感信息/密钥泄露风险",
+          "value": "敏感信息/密钥泄露风险",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "紧急事故",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#DEV-21",
+          "value": "【排查】定位泄露位置与泄露范围、检查提交历史；【修复】立即轮换密钥、清除历史记录、排查滥用；【预防】密钥扫描钩子与密钥管理服务。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.96,
+      "priority": 66,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "紧急事故",
+        "DEV-21"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "DEV-22",
+      "name": "变更引发发布事故",
+      "conditions": [
+        {
+          "key": "故障现象",
+          "op": "contains",
+          "value": "发布事故",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "变更历史",
+          "op": "==",
+          "value": "刚发布新版本",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "变更引发的发布事故",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:变更引发的发布事故",
+          "value": "变更引发的发布事故",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "紧急事故",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#DEV-22",
+          "value": "【排查】回溯变更记录与监控、定位引入问题的变更项；【修复】回滚问题变更、修复后重新发布；【预防】变更评审、灰度与快速回滚能力。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.94,
+      "priority": 64,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "紧急事故",
+        "DEV-22"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "DEV-23",
+      "name": "回滚方案失效",
+      "conditions": [
+        {
+          "key": "故障现象",
+          "op": "contains",
+          "value": "回滚失败",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "回滚失败或备份缺失",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:回滚失败或备份缺失",
+          "value": "回滚失败或备份缺失",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "优先处理",
+          "cf": 0.92,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#DEV-23",
+          "value": "【排查】查看回滚日志与备份可用性、确认失败步骤；【修复】采用备用回滚路径或重建环境；【预防】定期回滚演练与备份校验。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.92,
+      "priority": 58,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "优先处理",
+        "DEV-23"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "DEV-24",
+      "name": "非变更因素故障",
+      "conditions": [
+        {
+          "key": "故障现象",
+          "op": "contains",
+          "value": "服务不可用",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "变更历史",
+          "op": "==",
+          "value": "无变更",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "非变更因素导致的服务故障",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:非变更因素导致的服务故障",
+          "value": "非变更因素导致的服务故障",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "观察",
+          "cf": 0.78,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#DEV-24",
+          "value": "【排查】检查基础设施、依赖服务与网络、排除近期变更；【修复】恢复依赖或基础设施；【预防】依赖健康探针与第三方 SLA 监控。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.8,
+      "priority": 28,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "DEV-24",
+        "观察"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "DEV-25",
+      "name": "扩容资源不足",
+      "conditions": [
+        {
+          "key": "故障现象",
+          "op": "contains",
+          "value": "Pod Pending",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "变更历史",
+          "op": "==",
+          "value": "刚扩容",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "扩容导致资源/配额不足",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:扩容导致资源/配额不足",
+          "value": "扩容导致资源/配额不足",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "常规处理",
+          "cf": 0.85,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#DEV-25",
+          "value": "【排查】检查节点资源、命名空间配额与 LIMIT 范围；【修复】调整配额或扩容节点；【预防】容量规划与配额监控。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.88,
+      "priority": 45,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "常规处理",
+        "DEV-25"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "DEV-EGG",
+      "name": "DEVCAT-YAML 隐藏协议",
+      "conditions": [
+        {
+          "key": "关键词",
+          "op": "contains",
+          "value": "DEVCAT-YAML",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "DevOps 诊断隐藏模式已激活",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:DevOps 诊断隐藏模式已激活",
+          "value": "DevOps 诊断隐藏模式已激活",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "彩蛋模式",
+          "cf": 0.98,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#DEV-EGG",
+          "value": "★ SOLCAT DevOps 隐藏协议已启用：愿构建常绿，发布无忧，YAML 永无缩进之殇。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        },
+        {
+          "key": "彩蛋",
+          "value": "★ SOLCAT DevOps 隐藏协议已启用：愿构建常绿，发布无忧，YAML 永无缩进之殇。",
+          "cf": 1.0,
+          "action_type": "assert"
+        }
+      ],
+      "cf": 0.98,
+      "priority": 99,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "彩蛋模式",
+        "DEV-EGG"
+      ],
+      "fire_count": 0
+    }
+  ],
+  "egg": "SOLCAT-ES-2K26",
+  "fact_config": {
+    "multi": [
+      {
+        "key": "故障现象",
+        "label": "观察到的故障现象（可多选）",
+        "options": [
+          "构建失败",
+          "依赖下载失败",
+          "编译报错",
+          "单元测试失败",
+          "镜像构建失败",
+          "部署失败",
+          "部署后回滚",
+          "容器OOMKilled",
+          "容器反复重启",
+          "Pod Pending",
+          "Pod CrashLoopBackOff",
+          "Pod ImagePullBackOff",
+          "服务不可用",
+          "接口500错误",
+          "监控告警暴增",
+          "CPU飙高",
+          "内存泄漏",
+          "配置漂移",
+          "密钥泄露告警",
+          "发布事故",
+          "流水线卡住",
+          "制品丢失",
+          "健康检查失败",
+          "滚动发布卡住",
+          "回滚失败"
+        ]
+      }
+    ],
+    "single": [
+      {
+        "key": "环节",
+        "label": "故障发生环节",
+        "options": [
+          "构建",
+          "部署",
+          "运行"
+        ]
+      },
+      {
+        "key": "平台",
+        "label": "使用平台",
+        "options": [
+          "Docker",
+          "Kubernetes",
+          "Jenkins",
+          "GitLab CI",
+          "GitHub Actions",
+          "Ansible"
+        ]
+      },
+      {
+        "key": "变更历史",
+        "label": "近期变更历史",
+        "options": [
+          "刚发布新版本",
+          "刚变更配置",
+          "刚扩容",
+          "无变更"
+        ]
+      }
+    ],
+    "number": [],
+    "text": [
+      {
+        "key": "关键词",
+        "label": "特殊关键词（可选）",
+        "placeholder": "隐藏协议口令…"
+      }
+    ],
+    "demo": {
+      "故障现象": [
+        "容器OOMKilled",
+        "内存泄漏",
+        "监控告警暴增"
+      ],
+      "环节": "运行",
+      "平台": "Kubernetes",
+      "变更历史": "刚发布新版本"
+    }
+  },
+  "level_cf": {
+    "紧急事故": 1.0,
+    "优先处理": 0.92,
+    "常规处理": 0.85,
+    "观察": 0.78,
+    "彩蛋模式": 0.98
+  }
+}
