@@ -1,0 +1,1200 @@
+{
+  "name": "心理调适专家系统",
+  "description": "基于困扰类型、持续时间、严重程度、生活事件与支持系统，推理可能状态与调适建议 —— 仅供科普，不替代专业帮助",
+  "version": "2.1",
+  "author": "SOLCAT Expert Systems Lab",
+  "rules": [
+    {
+      "id": "PS-01",
+      "name": "急性压力反应",
+      "conditions": [
+        {
+          "key": "困扰类型",
+          "op": "contains",
+          "value": "压力过大",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "持续时间",
+          "op": "in",
+          "value": [
+            "少于2周"
+          ],
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "状态:急性压力反应",
+          "value": "急性压力反应",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议·PS-01",
+          "value": "执行计划：先用 4-7-8 呼吸法快速平复；把压力源写成清单，圈出可控项并只处理今天能做的一件；保证一顿好好吃饭和一次散步。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.87,
+      "priority": 10,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "科普",
+        "心理调适"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "PS-02",
+      "name": "慢性压力",
+      "conditions": [
+        {
+          "key": "困扰类型",
+          "op": "contains",
+          "value": "压力过大",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "持续时间",
+          "op": "in",
+          "value": [
+            "1至6个月",
+            "超过6个月"
+          ],
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "状态:慢性压力累积",
+          "value": "慢性压力累积",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议·PS-02",
+          "value": "执行计划：重新划分工作与休息边界（如睡前 1 小时不处理工作）；每周安排 2 次 30 分钟有氧运动；用精力日志找出耗电点并做减法；必要时与上级或家人协商减负。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.89,
+      "priority": 12,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "科普",
+        "心理调适"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "PS-03",
+      "name": "严重压力需专业评估",
+      "conditions": [
+        {
+          "key": "困扰类型",
+          "op": "contains",
+          "value": "压力过大",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "严重程度",
+          "op": "==",
+          "value": "严重",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "状态:建议寻求专业心理咨询",
+          "value": "建议寻求专业心理咨询",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议·PS-03",
+          "value": "当压力已严重到影响睡眠、躯体或日常功能，建议尽快预约心理咨询师或就医评估；在等待期间保持规律作息、减少重大决定，并告知可信赖的人。⚠️ 本系统不替代专业帮助。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.93,
+      "priority": 16,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "科普",
+        "心理调适"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "PS-04",
+      "name": "短期睡眠紊乱",
+      "conditions": [
+        {
+          "key": "困扰类型",
+          "op": "contains",
+          "value": "睡眠问题",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "持续时间",
+          "op": "in",
+          "value": [
+            "少于2周"
+          ],
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "状态:短期睡眠节律紊乱",
+          "value": "短期睡眠节律紊乱",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议·PS-04",
+          "value": "执行计划：固定起床时间（包括周末）；睡前一小时远离屏幕与咖啡因；卧室只用于睡觉；若 20 分钟睡不着就起床做安静活动，困了再回床。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.88,
+      "priority": 11,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "科普",
+        "心理调适"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "PS-05",
+      "name": "应激性失眠",
+      "conditions": [
+        {
+          "key": "困扰类型",
+          "op": "contains",
+          "value": "睡眠问题",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "生活事件",
+          "op": "in",
+          "value": [
+            "考试压力",
+            "工作变动"
+          ],
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "状态:应激相关睡眠问题",
+          "value": "应激相关睡眠问题",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议·PS-05",
+          "value": "执行计划：睡前把担忧写进「烦恼清单」并约定明天处理时间；尝试渐进式肌肉放松；白天保证日照与运动，避免白天补觉超过 20 分钟。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.86,
+      "priority": 11,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "科普",
+        "心理调适"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "PS-06",
+      "name": "长期严重睡眠问题",
+      "conditions": [
+        {
+          "key": "困扰类型",
+          "op": "contains",
+          "value": "睡眠问题",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "严重程度",
+          "op": "==",
+          "value": "严重",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "持续时间",
+          "op": "in",
+          "value": [
+            "超过6个月"
+          ],
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "状态:建议寻求专业心理咨询",
+          "value": "建议寻求专业心理咨询",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议·PS-06",
+          "value": "长期严重失眠可能与睡眠障碍或情绪问题相关，建议到睡眠门诊或心理科评估；不要自行长期服用助眠药；记录 2 周睡眠日记供医生参考。⚠️ 本系统不替代诊疗。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.94,
+      "priority": 17,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "科普",
+        "心理调适"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "PS-07",
+      "name": "短暂低落情绪",
+      "conditions": [
+        {
+          "key": "困扰类型",
+          "op": "contains",
+          "value": "情绪低落",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "持续时间",
+          "op": "in",
+          "value": [
+            "少于2周"
+          ],
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "状态:短暂低落情绪",
+          "value": "短暂低落情绪",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议·PS-07",
+          "value": "执行计划：用行为激活打破低落循环——每天做一件有掌控感的小事（整理桌面、散步 15 分钟）；与一个人说说话；允许情绪存在，不苛责自己。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.86,
+      "priority": 10,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "科普",
+        "心理调适"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "PS-08",
+      "name": "持续抑郁情绪倾向",
+      "conditions": [
+        {
+          "key": "困扰类型",
+          "op": "contains",
+          "value": "情绪低落",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "持续时间",
+          "op": "in",
+          "value": [
+            "1至6个月"
+          ],
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "状态:持续抑郁情绪倾向",
+          "value": "持续抑郁情绪倾向",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议·PS-08",
+          "value": "执行计划：保持规律作息与每周 3 次 30 分钟运动；把大目标拆成极小步骤，完成后打勾；主动维持 1–2 段社会连接；建议做一次专业心理评估以明确程度。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.91,
+      "priority": 14,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "科普",
+        "心理调适"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "PS-09",
+      "name": "严重低落情绪",
+      "conditions": [
+        {
+          "key": "困扰类型",
+          "op": "contains",
+          "value": "情绪低落",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "严重程度",
+          "op": "==",
+          "value": "严重",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "状态:建议寻求专业心理咨询",
+          "value": "建议寻求专业心理咨询",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议·PS-09",
+          "value": "若持续低落并伴随无望感、兴趣丧失或自伤念头，请尽快联系心理咨询师/精神科或当地紧急求助热线，不要独自承受；把求助看作勇敢的一步。⚠️ 本系统不替代专业干预。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.96,
+      "priority": 19,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "科普",
+        "心理调适"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "PS-10",
+      "name": "急性焦虑反应",
+      "conditions": [
+        {
+          "key": "困扰类型",
+          "op": "contains",
+          "value": "焦虑不安",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "持续时间",
+          "op": "in",
+          "value": [
+            "少于2周"
+          ],
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "状态:急性焦虑反应",
+          "value": "急性焦虑反应",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议·PS-10",
+          "value": "执行计划：焦虑发作时用 5-4-3-2-1 着陆法（看清 5 样、触摸 4 样、听 3 种、闻 2 种、尝 1 种）；放慢呼吸并延长呼气；把注意力拉回当下任务的一小步。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.87,
+      "priority": 10,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "科普",
+        "心理调适"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "PS-11",
+      "name": "情境性焦虑",
+      "conditions": [
+        {
+          "key": "困扰类型",
+          "op": "contains",
+          "value": "焦虑不安",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "生活事件",
+          "op": "in",
+          "value": [
+            "考试压力",
+            "工作变动"
+          ],
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "状态:情境性焦虑",
+          "value": "情境性焦虑",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议·PS-11",
+          "value": "执行计划：把担忧具体化并区分「能准备的」和「控制不了的」；对可控项制定准备清单，对不可控项练习接纳；用渐进式暴露从低压力场景开始练习。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.85,
+      "priority": 11,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "科普",
+        "心理调适"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "PS-12",
+      "name": "严重焦虑",
+      "conditions": [
+        {
+          "key": "困扰类型",
+          "op": "contains",
+          "value": "焦虑不安",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "严重程度",
+          "op": "==",
+          "value": "严重",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "状态:建议寻求专业心理咨询",
+          "value": "建议寻求专业心理咨询",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议·PS-12",
+          "value": "频繁惊恐发作或严重焦虑影响生活时，建议寻求认知行为治疗（CBT）等专业帮助；避免用酒精或药物自我处理；记录发作时间与诱因供专业人士参考。⚠️ 本系统不替代诊疗。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.93,
+      "priority": 16,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "科普",
+        "心理调适"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "PS-13",
+      "name": "人际适应困扰",
+      "conditions": [
+        {
+          "key": "困扰类型",
+          "op": "contains",
+          "value": "人际冲突",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "支持系统",
+          "op": "in",
+          "value": [
+            "家人朋友",
+            "同事同学"
+          ],
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "状态:人际适应困扰",
+          "value": "人际适应困扰",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议·PS-13",
+          "value": "执行计划：用非暴力沟通表达——说观察、说感受、说需要、提具体请求；先复述对方观点再表达自己；把「谁对谁错」转成「下次怎么做不同」。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.84,
+      "priority": 10,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "科普",
+        "心理调适"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "PS-14",
+      "name": "关系变故适应",
+      "conditions": [
+        {
+          "key": "困扰类型",
+          "op": "contains",
+          "value": "人际冲突",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "生活事件",
+          "op": "in",
+          "value": [
+            "关系变故"
+          ],
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "状态:关系变故适应困扰",
+          "value": "关系变故适应困扰",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议·PS-14",
+          "value": "执行计划：允许自己经历失落与愤怒；把注意力放回可照顾自己的日常；减少反复回想；必要时通过写信（不寄出）完成情绪表达，逐步建立新的生活节奏。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.86,
+      "priority": 11,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "科普",
+        "心理调适"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "PS-15",
+      "name": "社会支持不足",
+      "conditions": [
+        {
+          "key": "困扰类型",
+          "op": "contains",
+          "value": "人际冲突",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "支持系统",
+          "op": "in",
+          "value": [
+            "独处"
+          ],
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "状态:社会支持不足",
+          "value": "社会支持不足",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议·PS-15",
+          "value": "执行计划：每周主动联系一位朋友或参加一次集体活动；加入兴趣社群建立弱连接；练习适度自我表露。持续孤立与低落并存时，建议寻求专业支持。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.85,
+      "priority": 10,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "科普",
+        "心理调适"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "PS-16",
+      "name": "职业倦怠",
+      "conditions": [
+        {
+          "key": "困扰类型",
+          "op": "contains",
+          "value": "职业倦怠",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "生活事件",
+          "op": "in",
+          "value": [
+            "工作变动"
+          ],
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "状态:职业倦怠",
+          "value": "职业倦怠",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议·PS-16",
+          "value": "执行计划：设定下班后的「断连仪式」；每天安排一件与工作无关的恢复性活动；把耗竭感来源分类（工作量/控制感/价值感），优先改善可控的一项。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.87,
+      "priority": 11,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "科普",
+        "心理调适"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "PS-17",
+      "name": "长期职业倦怠",
+      "conditions": [
+        {
+          "key": "困扰类型",
+          "op": "contains",
+          "value": "职业倦怠",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "持续时间",
+          "op": "in",
+          "value": [
+            "超过6个月"
+          ],
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "状态:长期职业倦怠",
+          "value": "长期职业倦怠",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议·PS-17",
+          "value": "执行计划：做一次价值澄清——列出最看重的工作要素并对照现状；规划一个 3 个月的调整实验（换岗、减负或学习新方向）；必要时找职业规划师或心理咨询师一起梳理。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.88,
+      "priority": 12,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "科普",
+        "心理调适"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "PS-18",
+      "name": "严重职业倦怠",
+      "conditions": [
+        {
+          "key": "困扰类型",
+          "op": "contains",
+          "value": "职业倦怠",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "严重程度",
+          "op": "==",
+          "value": "严重",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "状态:建议寻求专业心理咨询",
+          "value": "建议寻求专业心理咨询",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议·PS-18",
+          "value": "长期严重倦怠常伴随抑郁或焦虑，建议进行专业心理评估；同时请医生排查躯体疾病（如甲状腺、贫血）所致的疲乏。⚠️ 本系统不替代医疗诊断。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.92,
+      "priority": 15,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "科普",
+        "心理调适"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "PS-19",
+      "name": "自我效能感偏低",
+      "conditions": [
+        {
+          "key": "困扰类型",
+          "op": "contains",
+          "value": "自信心不足",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "生活事件",
+          "op": "in",
+          "value": [
+            "考试压力",
+            "工作变动"
+          ],
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "状态:自我效能感偏低",
+          "value": "自我效能感偏低",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议·PS-19",
+          "value": "执行计划：用「小目标累积法」，每天完成一个可验证的小任务并打勾；记录三条「今天做得不错的事」；减少与他人的上行比较，改和昨天的自己比。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.84,
+      "priority": 10,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "科普",
+        "心理调适"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "PS-20",
+      "name": "自我评价固化",
+      "conditions": [
+        {
+          "key": "困扰类型",
+          "op": "contains",
+          "value": "自信心不足",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "持续时间",
+          "op": "in",
+          "value": [
+            "1至6个月",
+            "超过6个月"
+          ],
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "状态:负性自我评价固化",
+          "value": "负性自我评价固化",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议·PS-20",
+          "value": "执行计划：写下常对自己说的负面标签，逐条找反例证据；用「我暂时还不会」替代「我不行」；每周尝试一件稍有挑战的事，用行动结果更新自我认知。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.86,
+      "priority": 11,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "科普",
+        "心理调适"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "PS-21",
+      "name": "注意力耗竭",
+      "conditions": [
+        {
+          "key": "困扰类型",
+          "op": "contains",
+          "value": "专注力差",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "状态:注意力耗竭",
+          "value": "注意力耗竭",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议·PS-21",
+          "value": "执行计划：一次只做一件事并用 25 分钟番茄钟；关闭非必要通知；把最难任务放在精力最好的时段；每 90 分钟起身活动 5 分钟，保证睡眠是专注的基础。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.82,
+      "priority": 8,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "科普",
+        "心理调适"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "PS-22",
+      "name": "焦虑相关注意分散",
+      "conditions": [
+        {
+          "key": "困扰类型",
+          "op": "contains",
+          "value": "专注力差",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "困扰类型",
+          "op": "contains",
+          "value": "焦虑不安",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "状态:焦虑相关注意分散",
+          "value": "焦虑相关注意分散",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议·PS-22",
+          "value": "执行计划：每天设定 15 分钟「担忧时间」把杂念集中处理；其余时间出现担忧时记为关键词并延后处理；配合正念呼吸练习，逐步把注意力拉回当下。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.87,
+      "priority": 12,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "科普",
+        "心理调适"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "PS-23",
+      "name": "严重且缺乏支持",
+      "conditions": [
+        {
+          "key": "严重程度",
+          "op": "==",
+          "value": "严重",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "支持系统",
+          "op": "in",
+          "value": [
+            "独处"
+          ],
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "状态:建议寻求专业心理咨询",
+          "value": "建议寻求专业心理咨询",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议·PS-23",
+          "value": "严重困扰又缺少可倾诉的人时，请主动求助：联系心理咨询师、学校心理中心或医院心理科；也可先拨打公益心理援助热线。求助是照顾自己的有效方式。⚠️ 本系统不替代专业帮助。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.95,
+      "priority": 18,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "科普",
+        "心理调适"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "PS-24",
+      "name": "长期中度困扰",
+      "conditions": [
+        {
+          "key": "持续时间",
+          "op": "in",
+          "value": [
+            "超过6个月"
+          ],
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "严重程度",
+          "op": "==",
+          "value": "中等",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "状态:建议寻求专业心理咨询",
+          "value": "建议寻求专业心理咨询",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议·PS-24",
+          "value": "困扰持续超过半年且已达中等程度，建议做一次系统评估以明确是否需要专业介入；同时坚持规律作息、运动与社会连接作为基础支持。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.9,
+      "priority": 15,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "科普",
+        "心理调适"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "PS-25",
+      "name": "哀伤反应",
+      "conditions": [
+        {
+          "key": "生活事件",
+          "op": "in",
+          "value": [
+            "亲人变故"
+          ],
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "困扰类型",
+          "op": "contains",
+          "value": "情绪低落",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "状态:哀伤反应",
+          "value": "哀伤反应",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议·PS-25",
+          "value": "执行计划：接纳哀伤的起伏，不必强求「快点好起来」；保留与逝者相关的纪念方式；向可信赖的人倾诉；若长期无法恢复日常功能，考虑哀伤辅导或专业帮助。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.88,
+      "priority": 13,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "科普",
+        "心理调适"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "PS-EGG-01",
+      "name": "【隐藏】SOLCAT 心晴守护者",
+      "conditions": [
+        {
+          "key": "彩蛋关键词",
+          "op": "==",
+          "value": "solcat心晴",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "状态:SOLCAT 心晴守护者",
+          "value": "SOLCAT 心晴守护者",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议·PS-EGG-01",
+          "value": "隐藏身份解锁：你已点亮心晴守护者的技能树。秘籍——照顾情绪先照顾身体：睡够、吃好、动起来、连上人。愿你有觉察，也有被接住的时刻。⚠️ 科普内容不替代专业帮助。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.98,
+      "priority": 99,
+      "description": "输入暗号 solcat心晴 解锁",
+      "enabled": true,
+      "tags": [
+        "科普",
+        "心理调适"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "PS-EGG-02",
+      "name": "【隐藏】开发者模式",
+      "conditions": [
+        {
+          "key": "开发者模式",
+          "op": "true",
+          "value": true,
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "状态:SOLCAT 心理实验室首席",
+          "value": "SOLCAT 心理实验室首席",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议·PS-EGG-02",
+          "value": "Konami 秘籍生效：全部规则已展开。愿你既能看见自己的模式，也能温柔地对待自己。推理，是一件很酷的事。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.98,
+      "priority": 98,
+      "description": "Konami ↑↑↓↓←→←→BA 解锁",
+      "enabled": true,
+      "tags": [
+        "科普",
+        "心理调适"
+      ],
+      "fire_count": 0
+    }
+  ],
+  "egg": "SOLCAT-ES-2K26"
+}
