@@ -1,0 +1,1227 @@
+{
+  "name": "钓鱼鱼情研判专家系统",
+  "description": "基于 MYCIN 置信度的鱼情研判推理 · 22 条产生式规则",
+  "version": "2.1",
+  "author": "SOLCAT Expert Systems Lab",
+  "rules": [
+    {
+      "id": "FIS-01",
+      "name": "低压闷氧",
+      "conditions": [
+        {
+          "key": "气压",
+          "op": "<=",
+          "value": 995,
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "天气",
+          "op": "contains",
+          "value": "晴天闷热",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "低气压鱼缺氧上浮不咬钩",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:低气压鱼缺氧上浮不咬钩",
+          "value": "低气压鱼缺氧上浮不咬钩",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#FIS-01",
+          "value": "气压 995hPa 以下鱼摄食欲望极低：首选活水入水口、下风口等富氧区，改钓半水或赶早晚出行，正午死守底窝多半空军。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.93,
+      "priority": 30,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "进阶方案",
+        "FIS-01"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "FIS-02",
+      "name": "雨后爆护窗口",
+      "conditions": [
+        {
+          "key": "天气",
+          "op": "contains",
+          "value": "雨后",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "水情",
+          "op": "contains",
+          "value": "涨水",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "涨水浑水觅食窗口",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:涨水浑水觅食窗口",
+          "value": "涨水浑水觅食窗口",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#FIS-02",
+          "value": "雨后涨水带入食物且能见度低，鱼大胆靠边：短竿钓近钓浅，用浓腥浓香抢窗口期，浑水退清前都是好时机。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.92,
+      "priority": 29,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "进阶方案",
+        "FIS-02"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "FIS-03",
+      "name": "降温前狂口",
+      "conditions": [
+        {
+          "key": "天气",
+          "op": "contains",
+          "value": "大风降温",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "时段",
+          "op": "contains",
+          "value": "傍晚",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "降温前进食窗口",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:降温前进食窗口",
+          "value": "降温前进食窗口",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#FIS-03",
+          "value": "冷空气抵达前鱼感知降温疯狂备食：抓住傍晚窗口加重窝料快抽，降温当天鱼口会骤停，别恋战。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.88,
+      "priority": 28,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "FIS-03",
+        "标准方案"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "FIS-04",
+      "name": "退水鱼后撤",
+      "conditions": [
+        {
+          "key": "水情",
+          "op": "contains",
+          "value": "退水",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "退水鱼退守深水",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:退水鱼退守深水",
+          "value": "退水鱼退守深水",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#FIS-04",
+          "value": "退水时鱼随水位后撤且警惕性高：改钓深钓远，主攻老河道、深坑、坝下等结构区，退水末期往往比涨水更聚鱼。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.9,
+      "priority": 27,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "标准方案",
+        "FIS-04"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "FIS-05",
+      "name": "正午深水荫",
+      "conditions": [
+        {
+          "key": "时段",
+          "op": "contains",
+          "value": "白天正午",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "水温",
+          "op": ">=",
+          "value": 26,
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "高温时段鱼回深水遮光区",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:高温时段鱼回深水遮光区",
+          "value": "高温时段鱼回深水遮光区",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#FIS-05",
+          "value": "水温 26℃ 以上正午鱼离开浅滩：钓深、钓桥荫树荫，或干脆改钓浮打界面，夜钓才是高温季的主力窗口。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.89,
+      "priority": 26,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "FIS-05",
+        "标准方案"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "FIS-06",
+      "name": "清晨黄金档",
+      "conditions": [
+        {
+          "key": "时段",
+          "op": "contains",
+          "value": "清晨",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "清晨浅滩觅食高峰",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:清晨浅滩觅食高峰",
+          "value": "清晨浅滩觅食高峰",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "快速建议",
+          "cf": 0.82,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#FIS-06",
+          "value": "亮天前后溶氧回升鱼靠边觅食：抢在日出前后一小时下竿，钓近钓浅用清淡本味饵，早口往往又快又稳。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.85,
+      "priority": 25,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "快速建议",
+        "FIS-06"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "FIS-07",
+      "name": "夜钓守大物",
+      "conditions": [
+        {
+          "key": "时段",
+          "op": "contains",
+          "value": "夜钓",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "夜间大鱼靠边觅食",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:夜间大鱼靠边觅食",
+          "value": "夜间大鱼靠边觅食",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#FIS-07",
+          "value": "大鱼昼伏夜出天黑后靠边：钓近钓浅、压低灯噪，用发酵玉米或大颗粒硬窝守钓，凌晨前后常有大顿口。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.89,
+      "priority": 24,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "进阶方案",
+        "FIS-07"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "FIS-08",
+      "name": "低温守深逗钓",
+      "conditions": [
+        {
+          "key": "水温",
+          "op": "<=",
+          "value": 10,
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "低水温鱼聚深水活性低",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:低水温鱼聚深水活性低",
+          "value": "低水温鱼聚深水活性低",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#FIS-08",
+          "value": "水温 10℃ 以下鱼扎堆深水：浓腥饵、小钩细线、轻打窝，主攻深坎背风处，靠小幅逗钓激发开口，口轻要盯紧漂尾。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.92,
+      "priority": 23,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "进阶方案",
+        "FIS-08"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "FIS-09",
+      "name": "小鱼闹窝",
+      "conditions": [
+        {
+          "key": "窝口现象",
+          "op": "contains",
+          "value": "小鱼闹窝",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "小杂鱼抢食闹窝",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:小杂鱼抢食闹窝",
+          "value": "小杂鱼抢食闹窝",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#FIS-09",
+          "value": "小鱼疯狂闹窝：换大颗粒硬饵（玉米/颗粒/皮筋颗粒），跑铅或加大铅坠快速沉底过滤杂口，窝料减腥降雾化，闹得凶就钓离底。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.91,
+      "priority": 22,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "标准方案",
+        "FIS-09"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "FIS-10",
+      "name": "黑漂空竿",
+      "conditions": [
+        {
+          "key": "窝口现象",
+          "op": "contains",
+          "value": "浮漂黑漂",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "黑漂提竿无鱼",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:黑漂提竿无鱼",
+          "value": "黑漂提竿无鱼",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "快速建议",
+          "cf": 0.82,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#FIS-10",
+          "value": "频繁黑漂却空竿：多为小杂鱼撞线或鱼蹭线，上推浮漂改钓钝、放口抓实口，饵料挂硬挂小，别见黑漂就发力。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.87,
+      "priority": 21,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "FIS-10",
+        "快速建议"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "FIS-11",
+      "name": "顶漂鲫鱼口",
+      "conditions": [
+        {
+          "key": "窝口现象",
+          "op": "contains",
+          "value": "顶漂送漂",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "经典鲫鱼顶漂吃口",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:经典鲫鱼顶漂吃口",
+          "value": "经典鲫鱼顶漂吃口",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#FIS-11",
+          "value": "缓慢顶漂后停住是鲫鱼正口：顶漂到位停顿瞬间提竿中鱼率最高，配合小幅逗钓更佳，子线放细到 0.4–0.8 号更隐蔽。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.93,
+      "priority": 20,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "标准方案",
+        "FIS-11"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "FIS-12",
+      "name": "调漂过灵修正",
+      "conditions": [
+        {
+          "key": "窝口现象",
+          "op": "contains",
+          "value": "有口不中",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "窝口现象",
+          "op": "contains",
+          "value": "漂相杂乱",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "调漂过灵信号失真",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:调漂过灵信号失真",
+          "value": "调漂过灵信号失真",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#FIS-12",
+          "value": "有口不中且漂相杂乱多为调得过灵：上推浮漂钓钝一两目重新找口，或修剪铅皮精确找底，让信号变成「稳顿口」再抓。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.86,
+      "priority": 19,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "进阶方案",
+        "FIS-12"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "FIS-13",
+      "name": "切线升级线组",
+      "conditions": [
+        {
+          "key": "窝口现象",
+          "op": "contains",
+          "value": "切线跑鱼",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "线组与目标鱼不匹配",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:线组与目标鱼不匹配",
+          "value": "线组与目标鱼不匹配",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#FIS-13",
+          "value": "连续切线说明线组偏细或子线过硬：子线加一号、钩号加大，检查钩门是否被拉开，博大物宁粗勿细，切线多是咬钩瞬间发力所致。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.88,
+      "priority": 18,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "标准方案",
+        "FIS-13"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "FIS-14",
+      "name": "走水跑铅",
+      "conditions": [
+        {
+          "key": "水情",
+          "op": "contains",
+          "value": "走水",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "走水流水的稳钓方案",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:走水流水的稳钓方案",
+          "value": "走水流水的稳钓方案",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#FIS-14",
+          "value": "轻微走水上推浮漂钓行程，走水急改跑铅/大跑铅让铅坠躺底，或绷尖钓看竿尖信号，窝料加黏防冲散，钓点选水流下游侧。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.9,
+      "priority": 17,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "进阶方案",
+        "FIS-14"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "FIS-15",
+      "name": "浑水钓近",
+      "conditions": [
+        {
+          "key": "水情",
+          "op": "contains",
+          "value": "浑水",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "浑水鱼靠边短竿近战",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:浑水鱼靠边短竿近战",
+          "value": "浑水鱼靠边短竿近战",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "快速建议",
+          "cf": 0.82,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#FIS-15",
+          "value": "浑水能见度低鱼警惕下降：3.6–4.5 米短竿钓近钓浅，饵料浓腥浓香加强穿透，水流下方与湾口是首选钓点。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.89,
+      "priority": 16,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "快速建议",
+        "FIS-15"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "FIS-16",
+      "name": "清水钓远",
+      "conditions": [
+        {
+          "key": "水情",
+          "op": "contains",
+          "value": "清水",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "清水鱼警惕长竿远攻",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:清水鱼警惕长竿远攻",
+          "value": "清水鱼警惕长竿远攻",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#FIS-16",
+          "value": "清水能见度高鱼不敢靠边：5.4 米以上长竿钓远钓深，线组放细、动作放轻、减少抬竿频率，阴天或浑水时段更易开口。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.87,
+      "priority": 15,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "FIS-16",
+        "标准方案"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "FIS-17",
+      "name": "鲢鳙浮钓",
+      "conditions": [
+        {
+          "key": "目标鱼种",
+          "op": "contains",
+          "value": "鲢鳙",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "水温",
+          "op": ">=",
+          "value": 25,
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "高温鲢鳙浮钓窗口",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:高温鲢鳙浮钓窗口",
+          "value": "高温鲢鳙浮钓窗口",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#FIS-17",
+          "value": "水温 25℃ 以上鲢鳙活跃：钓浮 1–1.5 米，酸香雾化饵匀速抽频率形成立体窝，抓有力下顿的碎口，避开小杂鱼抢食层。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.88,
+      "priority": 14,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "标准方案",
+        "FIS-17"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "FIS-18",
+      "name": "草鱼半水发酵",
+      "conditions": [
+        {
+          "key": "目标鱼种",
+          "op": "contains",
+          "value": "草鱼",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "草鱼半水发酵饵钓法",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:草鱼半水发酵饵钓法",
+          "value": "草鱼半水发酵饵钓法",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "快速建议",
+          "cf": 0.82,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#FIS-18",
+          "value": "草鱼喜高温半水活动：用发酵玉米或芦苇嫩尖挂半水，重窝守钓，下风口草边与桦尖是好位，中鱼后先稳住再缓慢溜翻。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.86,
+      "priority": 13,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "FIS-18",
+        "快速建议"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "FIS-19",
+      "name": "罗非疯抢口",
+      "conditions": [
+        {
+          "key": "目标鱼种",
+          "op": "contains",
+          "value": "罗非",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "罗非凶猛抢食钓法",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:罗非凶猛抢食钓法",
+          "value": "罗非凶猛抢食钓法",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "快速建议",
+          "cf": 0.82,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#FIS-19",
+          "value": "罗非抢食凶猛：冰鲜/肝味浓腥饵拉饵快抽，子线 0.6 号以上防咬断，口乱就抓第一口顿口，正午前后最狂口。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.84,
+      "priority": 12,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "快速建议",
+        "FIS-19"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "FIS-20",
+      "name": "鲤鱼守钝",
+      "conditions": [
+        {
+          "key": "目标鱼种",
+          "op": "contains",
+          "value": "鲤鱼",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "鲤鱼谨慎拱食守钝",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:鲤鱼谨慎拱食守钝",
+          "value": "鲤鱼谨慎拱食守钝",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#FIS-20",
+          "value": "鲤鱼拱底觅食警惕高：调钝守死口，谷麦/薯味饵重窝慢养窝，缓慢黑漂后顶起多是大鲤正口，中鱼后八字溜鱼防切线。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.89,
+      "priority": 11,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "标准方案",
+        "FIS-20"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "FIS-21",
+      "name": "野河选位",
+      "conditions": [
+        {
+          "key": "钓场类型",
+          "op": "contains",
+          "value": "野河",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "野河结构选位七分靠位",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:野河结构选位七分靠位",
+          "value": "野河结构选位七分靠位",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#FIS-21",
+          "value": "野河钓位占七分：优先桦尖、洄水湾、水草区、深浅交界与入水口，活水口溶氧高聚鱼，同一窝子连打三天比到处换位更有效。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.85,
+      "priority": 10,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "进阶方案",
+        "FIS-21"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "FIS-EGG",
+      "name": "SOLCAT 钓神（彩蛋）",
+      "conditions": [
+        {
+          "key": "关键词",
+          "op": "contains",
+          "value": "solcat钓神",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "SOLCAT钓神（传说级）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:SOLCAT钓神（传说级）",
+          "value": "SOLCAT钓神（传说级）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "彩蛋模式",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#FIS-EGG",
+          "value": "恭喜解锁隐藏钓位：SOLCAT 一竿 —— 姜太公之意不在鱼，风里浪里皆修行；空军亦是钓，心平水自阔。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        },
+        {
+          "key": "彩蛋",
+          "value": "🏆 隐藏彩蛋已解锁：SOLCAT 钓神 —— 空军不空，钓的是心境。",
+          "cf": 1.0,
+          "action_type": "assert"
+        }
+      ],
+      "cf": 0.99,
+      "priority": 999,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "彩蛋模式",
+        "FIS-EGG"
+      ],
+      "fire_count": 0
+    }
+  ],
+  "egg": "SOLCAT-FISHING-2K26",
+  "fact_config": {
+    "multi": [
+      {
+        "key": "目标鱼种",
+        "label": "目标鱼种（可多选）",
+        "options": [
+          "鲫鱼",
+          "鲤鱼",
+          "草鱼",
+          "鲢鳙",
+          "翘嘴",
+          "罗非"
+        ]
+      },
+      {
+        "key": "窝口现象",
+        "label": "窝口/漂相现象（可多选）",
+        "options": [
+          "有口不中",
+          "浮漂黑漂",
+          "顶漂送漂",
+          "漂相杂乱",
+          "小鱼闹窝",
+          "切线跑鱼"
+        ]
+      },
+      {
+        "key": "水情",
+        "label": "水情（可多选）",
+        "options": [
+          "涨水",
+          "退水",
+          "浑水",
+          "清水",
+          "走水"
+        ]
+      }
+    ],
+    "single": [
+      {
+        "key": "钓场类型",
+        "label": "钓场类型",
+        "options": [
+          "野河",
+          "水库",
+          "黑坑",
+          "溪流"
+        ]
+      },
+      {
+        "key": "时段",
+        "label": "出钓时段",
+        "options": [
+          "清晨",
+          "白天正午",
+          "傍晚",
+          "夜钓"
+        ]
+      },
+      {
+        "key": "天气",
+        "label": "天气状况",
+        "options": [
+          "晴天闷热",
+          "阴天",
+          "雨后",
+          "大风降温"
+        ]
+      }
+    ],
+    "number": [
+      {
+        "key": "水温",
+        "label": "水温（℃）",
+        "min": 4,
+        "max": 35
+      },
+      {
+        "key": "气压",
+        "label": "气压（hPa）",
+        "min": 950,
+        "max": 1050
+      }
+    ],
+    "text": [
+      {
+        "key": "关键词",
+        "label": "特殊关键词（可选）",
+        "placeholder": "有线索就填…"
+      }
+    ],
+    "demo": {
+      "目标鱼种": [
+        "鲫鱼"
+      ],
+      "窝口现象": [
+        "顶漂送漂"
+      ],
+      "水情": [
+        "涨水"
+      ],
+      "钓场类型": "野河",
+      "时段": "清晨",
+      "天气": "雨后",
+      "水温": 18,
+      "气压": 1008
+    }
+  },
+  "level_cf": {
+    "快速建议": 0.82,
+    "标准方案": 0.9,
+    "进阶方案": 0.96,
+    "彩蛋模式": 1.0
+  }
+}
