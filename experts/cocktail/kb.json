@@ -1,0 +1,1327 @@
+{
+  "name": "鸡尾酒调制与配方诊断专家系统",
+  "description": "基于 MYCIN 置信度的鸡尾酒调制研判 · 22 条产生式规则",
+  "version": "2.1",
+  "author": "SOLCAT Expert Systems Lab",
+  "rules": [
+    {
+      "id": "COCK-01",
+      "name": "糖浆过量致过甜",
+      "conditions": [
+        {
+          "key": "现象",
+          "op": "contains",
+          "value": "过甜腻口",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "甜度",
+          "op": ">=",
+          "value": 20,
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "糖浆过量导致过甜腻口",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:糖浆过量导致过甜腻口",
+          "value": "糖浆过量导致过甜腻口",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#COCK-01",
+          "value": "入口甜得发腻、糖浆感压过基酒，多因糖浆/利口酒剂量超出配方：先减 5–10ml 糖浆，用少量柠檬汁或苦精拉回平衡；经典 sour 类的黄金比例常是 基酒:酸:甜 = 2:1:1，甜度应衬托而非掩盖酒体。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.93,
+      "priority": 30,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "COCK-01",
+        "进阶方案"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "COCK-02",
+      "name": "柑橘汁过量致过酸",
+      "conditions": [
+        {
+          "key": "现象",
+          "op": "contains",
+          "value": "过酸刺喉",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "酸度",
+          "op": ">=",
+          "value": 25,
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "柑橘汁过量导致过酸刺喉",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:柑橘汁过量导致过酸刺喉",
+          "value": "柑橘汁过量导致过酸刺喉",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#COCK-02",
+          "value": "酸得皱眉、 Kill 掉酒体层次，通常是柠檬/青柠挤多了：补 5ml 糖浆或少量橙酒重新平衡，shake 时先试味再定酸甜；现榨果汁酸度随果实成熟度波动，配方里的『一个柠檬』只是起点。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.91,
+      "priority": 29,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "COCK-02",
+        "进阶方案"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "COCK-03",
+      "name": "基酒比例过高",
+      "conditions": [
+        {
+          "key": "现象",
+          "op": "contains",
+          "value": "酒味冲鼻",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "酒精度",
+          "op": ">=",
+          "value": 35,
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "基酒比例过高，酒味冲鼻",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:基酒比例过高，酒味冲鼻",
+          "value": "基酒比例过高，酒味冲鼻",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#COCK-03",
+          "value": "一入口就是酒精的灼烧感、香料与风味都被盖住，说明基酒占比过高：按配方补足配料与冰块稀释，摇和/搅拌充分让酒体降到适饮酒度；好鸡尾酒追求平衡而非烈，搅拌稀释本就是配方的一部分。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.92,
+      "priority": 28,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "COCK-03",
+        "进阶方案"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "COCK-04",
+      "name": "摇和过度稀释",
+      "conditions": [
+        {
+          "key": "技法",
+          "op": "==",
+          "value": "摇和法",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "现象",
+          "op": "contains",
+          "value": "口感寡淡",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "摇和过度导致口感寡淡",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:摇和过度导致口感寡淡",
+          "value": "摇和过度导致口感寡淡",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#COCK-04",
+          "value": "摇到杯壁结霜过久、喝起来水味重且风味被冲淡，是摇和时间太长或冰块过小融化过快：摇和 10–15 秒至手冻即可，用大块硬冰、充分冰镇器具；过度稀释是家庭调酒最常见的翻车点。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.88,
+      "priority": 27,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "COCK-04",
+        "标准方案"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "COCK-05",
+      "name": "澄清型误用摇和",
+      "conditions": [
+        {
+          "key": "技法",
+          "op": "==",
+          "value": "摇和法",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "现象",
+          "op": "contains",
+          "value": "分层浑浊",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "澄清型鸡尾酒误用摇和法",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:澄清型鸡尾酒误用摇和法",
+          "value": "澄清型鸡尾酒误用摇和法",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#COCK-05",
+          "value": "本该清澈的马天尼/曼哈顿却浑浊起沫、口感发柴，是把只需搅拌的酒拿去猛摇了：只用搅拌法 20–30 秒，摇和会打入空气并过度稀释，还会让烈酒失去丝滑质地；Rule：含果汁/糖浆/奶蛋才摇，纯烈酒加味美思则搅。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.9,
+      "priority": 26,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "COCK-05",
+        "进阶方案"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "COCK-06",
+      "name": "苦精滴数过多",
+      "conditions": [
+        {
+          "key": "现象",
+          "op": "contains",
+          "value": "苦味过重",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "苦精（Bitters）滴数过多",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:苦精（Bitters）滴数过多",
+          "value": "苦精（Bitters）滴数过多",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#COCK-06",
+          "value": "苦味盖过一切、像在喝药，多是 Angostura 之类的苦精手抖倒多了：多数配方只需 2–3 dash，先滴两滴搅匀试味再补；苦精是调味的『盐』，点到为止能提香，过量则毁掉整杯。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.87,
+      "priority": 25,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "COCK-06",
+        "标准方案"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "COCK-07",
+      "name": "缺少柑橘皮油",
+      "conditions": [
+        {
+          "key": "技法",
+          "op": "==",
+          "value": "搅拌法",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "现象",
+          "op": "contains",
+          "value": "香气不足",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "缺少柑橘皮油喷雾，香气不足",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:缺少柑橘皮油喷雾，香气不足",
+          "value": "缺少柑橘皮油喷雾，香气不足",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#COCK-07",
+          "value": "入口干净却总觉得少了那一下高级香气，常是漏掉了 express 柑橘皮油：拧一块柠檬/橙皮在杯口喷油再擦拭杯沿，香气先于味道抵达；搅拌型鸡尾酒的层次感很大程度来自这一步的点睛。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.85,
+      "priority": 24,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "COCK-07",
+        "标准方案"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "COCK-08",
+      "name": "果汁氧化或冰块不洁",
+      "conditions": [
+        {
+          "key": "现象",
+          "op": "contains",
+          "value": "颜色发暗",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "果汁氧化或冰块不洁致颜色发暗",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:果汁氧化或冰块不洁致颜色发暗",
+          "value": "果汁氧化或冰块不洁致颜色发暗",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#COCK-08",
+          "value": "酒液发暗发褐、果香发闷，多是果汁提前榨好放置过久氧化，或冰箱里冻了异味的冰：果汁现榨现用、冰块用纯净水单独制冰并密封；颜色是新鲜度的第一信号，浑浊发暗的酒先别端给客人。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.84,
+      "priority": 23,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "COCK-08",
+        "标准方案"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "COCK-09",
+      "name": "马天尼杯具未预冷",
+      "conditions": [
+        {
+          "key": "杯型",
+          "op": "==",
+          "value": "马天尼杯",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "冰镇",
+          "op": ">=",
+          "value": 10,
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "马天尼杯具未预冷",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:马天尼杯具未预冷",
+          "value": "马天尼杯具未预冷",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#COCK-09",
+          "value": "用室温杯装马天尼，酒液几分钟就温掉、清爽感全无：调酒前把杯子放冷冻室或装满冰水预冷，倒酒前倒掉冰水；杯具温度对短饮类的影响常被新手忽视，却是专业吧台的标配动作。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.86,
+      "priority": 22,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "COCK-09",
+        "标准方案"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "COCK-10",
+      "name": "高球兑和比例失衡",
+      "conditions": [
+        {
+          "key": "杯型",
+          "op": "==",
+          "value": "高球杯",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "场合",
+          "op": "==",
+          "value": "聚会畅饮",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "高球类兑和（苏打）比例失衡",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:高球类兑和（苏打）比例失衡",
+          "value": "高球类兑和（苏打）比例失衡",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#COCK-10",
+          "value": "高球喝起来要么太淡没酒味、要么太冲，是苏打与基酒比例没拿捏好：常见 1 份烈酒配 3 份苏打，先加满冰再倒酒最后补气泡水、轻提一次即可；气泡会随搅拌流失，别用摇和壶处理含气饮料。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.83,
+      "priority": 21,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "COCK-10",
+        "标准方案"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "COCK-11",
+      "name": "玛格丽特酸度失衡",
+      "conditions": [
+        {
+          "key": "基酒",
+          "op": "contains",
+          "value": "龙舌兰",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "现象",
+          "op": "contains",
+          "value": "过酸刺喉",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "玛格丽特类酸度失衡",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:玛格丽特类酸度失衡",
+          "value": "玛格丽特类酸度失衡",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#COCK-11",
+          "value": "龙舌兰基底的玛格丽特酸得刺喉或甜得发腻，是青柠与橙酒比例偏了：经典配方 龙舌兰:橙酒:青柠 = 2:1:1，杯口盐边能压酸提香；用新鲜青柠、别用瓶装酸汁，是这杯酒好不好喝的分水岭。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.89,
+      "priority": 20,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "进阶方案",
+        "COCK-11"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "COCK-12",
+      "name": "金汤力未充分搅拌",
+      "conditions": [
+        {
+          "key": "基酒",
+          "op": "contains",
+          "value": "金酒",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "现象",
+          "op": "contains",
+          "value": "分层浑浊",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "金汤力未充分搅拌致分层",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:金汤力未充分搅拌致分层",
+          "value": "金汤力未充分搅拌致分层",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#COCK-12",
+          "value": "金酒和汤力水分层、上层没味道，是倒完没搅匀或冰不够：先加满冰、倒金酒再沿杯壁补汤力，用吧勺轻轻提拉一到两次让味道融合；汤力水的奎宁苦与金酒杜松子香需要搅拌才会握手言和。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.82,
+      "priority": 19,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "标准方案",
+        "COCK-12"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "COCK-13",
+      "name": "古典糖分不足",
+      "conditions": [
+        {
+          "key": "基酒",
+          "op": "contains",
+          "value": "威士忌",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "杯型",
+          "op": "==",
+          "value": "古典杯",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "甜度",
+          "op": "<=",
+          "value": 5,
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "古典类糖分不足",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:古典类糖分不足",
+          "value": "古典类糖分不足",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#COCK-13",
+          "value": "Old Fashioned 喝起来干烈刺口、缺少圆润感，是糖分赋予了酒体却没加够：传统用方糖蘸苦精捣碎，或用 5–10ml 糖浆替代，搅拌至杯壁结霜；糖在这里是『圆润剂』，微量即可让威士忌的木质香舒展。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.84,
+      "priority": 18,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "COCK-13",
+        "标准方案"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "COCK-14",
+      "name": "代基里糖过量",
+      "conditions": [
+        {
+          "key": "基酒",
+          "op": "contains",
+          "value": "白朗姆",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "现象",
+          "op": "contains",
+          "value": "过甜腻口",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "代基里类糖浆过量",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:代基里类糖浆过量",
+          "value": "代基里类糖浆过量",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#COCK-14",
+          "value": "白朗姆基底的代基里甜到齁、朗姆的甘蔗香被糖盖住，是糖浆下多了：这杯本就清甜，糖浆控制在 5–10ml、靠青柠提亮即可；朗姆自带的甘甜需要被尊重，别用糖浆替它说话。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.86,
+      "priority": 17,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "COCK-14",
+        "标准方案"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "COCK-15",
+      "name": "白兰地过度冰镇",
+      "conditions": [
+        {
+          "key": "基酒",
+          "op": "contains",
+          "value": "白兰地",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "冰镇",
+          "op": "<=",
+          "value": 2,
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "白兰地过度冰镇，香气封闭",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:白兰地过度冰镇，香气封闭",
+          "value": "白兰地过度冰镇，香气封闭",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#COCK-15",
+          "value": "白兰地被冰到接近零度，酯香与果香全被锁住、喝起来像酒精水：干邑/雅文邑建议 16–20℃ 用手掌温杯慢饮，只有少数鸡尾酒用途才需冰镇；芳香型烈酒怕冷，温度是打开香气的钥匙。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.85,
+      "priority": 16,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "COCK-15",
+        "标准方案"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "COCK-16",
+      "name": "搅打泡沫不足",
+      "conditions": [
+        {
+          "key": "技法",
+          "op": "==",
+          "value": "搅打法",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "现象",
+          "op": "contains",
+          "value": "口感寡淡",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "搅打法泡沫打发不足",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:搅打法泡沫打发不足",
+          "value": "搅打法泡沫打发不足",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#COCK-16",
+          "value": "需要绵密泡沫的 Whiskey Sour / Clover Club 却水汪汪没沫，是蛋清没打发到位：先不加冰『干摇』15 秒乳化蛋清，再加冰二次摇和；也可用少量蛋清粉或摇和球辅助，泡沫负责口感与香气释放。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.83,
+      "priority": 15,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "标准方案",
+        "COCK-16"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "COCK-17",
+      "name": "餐前酒应偏干",
+      "conditions": [
+        {
+          "key": "场合",
+          "op": "==",
+          "value": "餐前开胃",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "甜度",
+          "op": ">=",
+          "value": 20,
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "餐前酒应偏干，甜度过高",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:餐前酒应偏干，甜度过高",
+          "value": "餐前酒应偏干，甜度过高",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "快速建议",
+          "cf": 0.82,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#COCK-17",
+          "value": "餐前酒太甜会麻痹味蕾、破坏后续用餐的胃口：选干型（dry）配方，减少糖浆、增加酸度或苦味，比如干马天尼、Sidecar 偏干版；开胃酒的任务是唤醒而非填满味觉。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.8,
+      "priority": 14,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "COCK-17",
+        "快速建议"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "COCK-18",
+      "name": "派对酒度数过高",
+      "conditions": [
+        {
+          "key": "场合",
+          "op": "==",
+          "value": "派对",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "酒精度",
+          "op": ">=",
+          "value": 35,
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "派对酒度数过高，易醉",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:派对酒度数过高，易醉",
+          "value": "派对酒度数过高，易醉",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "快速建议",
+          "cf": 0.82,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#COCK-18",
+          "value": "聚会场合酒精度配到 35% 以上，几杯下去容易上头失态：用长饮类稀释酒度、增加果汁/苏打比例，或用低度基酒做基底；派对调酒追求好入口与续航，控制酒度比炫技更重要。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.81,
+      "priority": 13,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "COCK-18",
+        "快速建议"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "COCK-19",
+      "name": "睡前酒宜温和",
+      "conditions": [
+        {
+          "key": "场合",
+          "op": "==",
+          "value": "睡前小酌",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "现象",
+          "op": "contains",
+          "value": "酒味冲鼻",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "睡前小酌宜温和，酒味过冲",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:睡前小酌宜温和，酒味过冲",
+          "value": "睡前小酌宜温和，酒味过冲",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#COCK-19",
+          "value": "想睡前小酌却选了酒味冲鼻的高度短饮，既不助眠又刺激：改为低度、温和的调配或用热饮稀释，控制在一到两小杯；酒精会干扰深睡周期，睡前饮酒宜浅尝辄止。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.82,
+      "priority": 12,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "标准方案",
+        "COCK-19"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "COCK-20",
+      "name": "摇和冰块不足",
+      "conditions": [
+        {
+          "key": "技法",
+          "op": "==",
+          "value": "摇和法",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "冰镇",
+          "op": ">=",
+          "value": 10,
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "摇和时冰块不足／未充分冰镇",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:摇和时冰块不足／未充分冰镇",
+          "value": "摇和时冰块不足／未充分冰镇",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#COCK-20",
+          "value": "摇完酒液温吞、冰块化得只剩一点，是冰量不够或冰太湿太小：摇和壶装到七八分满的大块硬冰，冰镇到壶身结霜再倒出；冰既是冷却也是稀释剂，用量与质地直接决定成品质地。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.84,
+      "priority": 11,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "COCK-20",
+        "标准方案"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "COCK-21",
+      "name": "派对缺少装饰",
+      "conditions": [
+        {
+          "key": "杯型",
+          "op": "==",
+          "value": "马天尼杯",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "场合",
+          "op": "==",
+          "value": "派对",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "派对鸡尾酒缺少装饰点缀",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:派对鸡尾酒缺少装饰点缀",
+          "value": "派对鸡尾酒缺少装饰点缀",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "快速建议",
+          "cf": 0.82,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#COCK-21",
+          "value": "味道没问题但卖相差、端上桌没人拍照，是少了画龙点睛的装饰：按风味搭一片柑橘、樱桃、橄榄或薄荷叶，杯口盐/糖边也能提升辨识度；派对酒先以颜值破冰，装饰是最低成本的高级感。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.76,
+      "priority": 10,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "COCK-21",
+        "快速建议"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "COCK-EGG",
+      "name": "SOLCAT 酒吧master（彩蛋）",
+      "conditions": [
+        {
+          "key": "关键词",
+          "op": "contains",
+          "value": "solcat酒吧",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "SOLCAT酒吧（传说级）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:SOLCAT酒吧（传说级）",
+          "value": "SOLCAT酒吧（传说级）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "彩蛋模式",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#COCK-EGG",
+          "value": "恭喜解锁隐藏酒吧：SOLCAT 调酒心法 —— 一摇见功底，一搅见耐心；酒不在烈，平衡为王。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        },
+        {
+          "key": "彩蛋",
+          "value": "🏆 隐藏彩蛋已解锁：SOLCAT 酒吧master —— 一摇见功底，一搅见耐心。",
+          "cf": 1.0,
+          "action_type": "assert"
+        }
+      ],
+      "cf": 0.99,
+      "priority": 999,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "彩蛋模式",
+        "COCK-EGG"
+      ],
+      "fire_count": 0
+    }
+  ],
+  "egg": "SOLCAT-COCKTAIL-2K26",
+  "fact_config": {
+    "multi": [
+      {
+        "key": "基酒",
+        "label": "基酒（可多选）",
+        "options": [
+          "金酒",
+          "伏特加",
+          "白朗姆",
+          "龙舌兰",
+          "威士忌",
+          "白兰地"
+        ]
+      },
+      {
+        "key": "现象",
+        "label": "调制现象（可多选）",
+        "options": [
+          "过甜腻口",
+          "过酸刺喉",
+          "酒味冲鼻",
+          "口感寡淡",
+          "分层浑浊",
+          "苦味过重",
+          "香气不足",
+          "颜色发暗"
+        ]
+      }
+    ],
+    "single": [
+      {
+        "key": "技法",
+        "label": "调制技法",
+        "options": [
+          "摇和法",
+          "搅拌法",
+          "兑和法",
+          "搅打法"
+        ]
+      },
+      {
+        "key": "杯型",
+        "label": "杯型",
+        "options": [
+          "古典杯",
+          "马天尼杯",
+          "高球杯",
+          "柯林杯"
+        ]
+      },
+      {
+        "key": "场合",
+        "label": "饮用场合",
+        "options": [
+          "餐前开胃",
+          "聚会畅饮",
+          "睡前小酌",
+          "派对"
+        ]
+      }
+    ],
+    "number": [
+      {
+        "key": "甜度",
+        "label": "糖浆用量（ml）",
+        "min": 0,
+        "max": 30
+      },
+      {
+        "key": "酸度",
+        "label": "柑橘汁用量（ml）",
+        "min": 0,
+        "max": 40
+      },
+      {
+        "key": "酒精度",
+        "label": "成酒酒精度（%ABV）",
+        "min": 5,
+        "max": 45
+      },
+      {
+        "key": "冰镇",
+        "label": "成酒温度（℃）",
+        "min": -2,
+        "max": 20
+      }
+    ],
+    "text": [
+      {
+        "key": "关键词",
+        "label": "特殊关键词（可选）",
+        "placeholder": "有线索就填…"
+      }
+    ],
+    "demo": {
+      "基酒": [
+        "金酒"
+      ],
+      "现象": [
+        "过甜腻口"
+      ],
+      "技法": "摇和法",
+      "杯型": "马天尼杯",
+      "场合": "餐前开胃",
+      "甜度": 25,
+      "酸度": 10,
+      "酒精度": 28,
+      "冰镇": 6
+    }
+  },
+  "level_cf": {
+    "快速建议": 0.82,
+    "标准方案": 0.9,
+    "进阶方案": 0.96,
+    "彩蛋模式": 1.0
+  }
+}
