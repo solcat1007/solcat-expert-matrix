@@ -1,0 +1,1712 @@
+{
+  "name": "常见症状问诊专家系统",
+  "description": "基于 MYCIN 置信度的症状鉴别推理 · 20+ 产生式规则",
+  "version": "2.1",
+  "author": "SOLCAT Expert Systems Lab",
+  "rules": [
+    {
+      "id": "MED-01",
+      "name": "普通感冒",
+      "conditions": [
+        {
+          "key": "症状",
+          "op": "contains",
+          "value": "鼻塞",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "症状",
+          "op": "contains",
+          "value": "流涕",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "发热",
+          "op": "==",
+          "value": "否",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "普通感冒",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:普通感冒",
+          "value": "普通感冒",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "居家观察",
+          "cf": 0.8,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#MED-01",
+          "value": "多休息、多饮水；可对症使用退热/鼻塞药物；若症状超过 7 天或加重请就医。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.88,
+      "priority": 10,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "居家观察",
+        "MED-01"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "MED-02",
+      "name": "流行性感冒",
+      "conditions": [
+        {
+          "key": "症状",
+          "op": "contains",
+          "value": "发烧",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "症状",
+          "op": "contains",
+          "value": "肌肉酸痛",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "体温",
+          "op": ">=",
+          "value": 38.5,
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "流行性感冒",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:流行性感冒",
+          "value": "流行性感冒",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "建议就诊",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#MED-02",
+          "value": "建议尽快就诊做流感抗原检测，发病 48 小时内抗病毒治疗效果最佳；佩戴口罩、隔离休息。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.94,
+      "priority": 30,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "建议就诊",
+        "MED-02"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "MED-03",
+      "name": "过敏性鼻炎",
+      "conditions": [
+        {
+          "key": "症状",
+          "op": "contains",
+          "value": "打喷嚏",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "症状",
+          "op": "contains",
+          "value": "流涕",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "基础病",
+          "op": "contains",
+          "value": "过敏史",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "发热",
+          "op": "==",
+          "value": "否",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "过敏性鼻炎",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:过敏性鼻炎",
+          "value": "过敏性鼻炎",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "居家观察",
+          "cf": 0.8,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#MED-03",
+          "value": "避免接触过敏原（尘螨/花粉/宠物毛）；生理盐水洗鼻；必要时在药师指导下使用抗组胺药。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.9,
+      "priority": 12,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "居家观察",
+        "MED-03"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "MED-04",
+      "name": "急性咽炎",
+      "conditions": [
+        {
+          "key": "症状",
+          "op": "contains",
+          "value": "咽痛",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "症状",
+          "op": "contains",
+          "value": "喉咙痒",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "急性咽炎",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:急性咽炎",
+          "value": "急性咽炎",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "居家观察",
+          "cf": 0.8,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#MED-04",
+          "value": "温盐水漱口、避免辛辣刺激与烟酒；多饮温水；咽痛持续超过 5 天建议耳鼻喉科就诊。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.86,
+      "priority": 8,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "居家观察",
+        "MED-04"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "MED-05",
+      "name": "急性扁桃体炎",
+      "conditions": [
+        {
+          "key": "症状",
+          "op": "contains",
+          "value": "咽痛",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "症状",
+          "op": "contains",
+          "value": "发烧",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "体温",
+          "op": ">=",
+          "value": 38,
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "急性扁桃体炎",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:急性扁桃体炎",
+          "value": "急性扁桃体炎",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "建议就诊",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#MED-05",
+          "value": "需医生判断细菌或病毒感染；如伴高热、扁桃体化脓不要自行滥用抗生素。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.9,
+      "priority": 28,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "建议就诊",
+        "MED-05"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "MED-06",
+      "name": "急性肠胃炎",
+      "conditions": [
+        {
+          "key": "症状",
+          "op": "contains",
+          "value": "腹泻",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "症状",
+          "op": "contains",
+          "value": "腹痛",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "持续时间",
+          "op": "<=",
+          "value": 7,
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "急性肠胃炎",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:急性肠胃炎",
+          "value": "急性肠胃炎",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "建议就诊",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#MED-06",
+          "value": "少量多次补充口服补液盐，清淡饮食；出现持续水样便或血便请及时就诊。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.91,
+      "priority": 26,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "建议就诊",
+        "MED-06"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "MED-07",
+      "name": "群体性食物中毒",
+      "conditions": [
+        {
+          "key": "症状",
+          "op": "contains",
+          "value": "呕吐",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "症状",
+          "op": "contains",
+          "value": "腹泻",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "群体发病",
+          "op": "==",
+          "value": "是",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "疑似食物中毒",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:疑似食物中毒",
+          "value": "疑似食物中毒",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "立即就医",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#MED-07",
+          "value": "立即就医并保留可疑食物样本；通知同餐人员，必要时报告疾控部门。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.93,
+      "priority": 55,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "立即就医",
+        "MED-07"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "MED-08",
+      "name": "偏头痛",
+      "conditions": [
+        {
+          "key": "症状",
+          "op": "contains",
+          "value": "头痛",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "症状",
+          "op": "contains",
+          "value": "视物异常",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "偏头痛",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:偏头痛",
+          "value": "偏头痛",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "建议就诊",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#MED-08",
+          "value": "记录头痛日记；安静避光休息；频繁发作请神经内科评估预防性治疗。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.89,
+      "priority": 25,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "建议就诊",
+        "MED-08"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "MED-09",
+      "name": "紧张型头痛",
+      "conditions": [
+        {
+          "key": "症状",
+          "op": "contains",
+          "value": "头痛",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "症状",
+          "op": "contains",
+          "value": "颈肩僵硬",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "体温",
+          "op": "<",
+          "value": 38,
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "紧张型头痛",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:紧张型头痛",
+          "value": "紧张型头痛",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "居家观察",
+          "cf": 0.8,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#MED-09",
+          "value": "改善坐姿、热敷颈肩、规律睡眠；如反复发作或程度加重建议就诊。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.82,
+      "priority": 9,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "居家观察",
+        "MED-09"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "MED-10",
+      "name": "急性结膜炎",
+      "conditions": [
+        {
+          "key": "症状",
+          "op": "contains",
+          "value": "眼红",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "症状",
+          "op": "contains",
+          "value": "眼痒",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "症状",
+          "op": "contains",
+          "value": "流泪",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "急性结膜炎（红眼病）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:急性结膜炎（红眼病）",
+          "value": "急性结膜炎（红眼病）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "建议就诊",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#MED-10",
+          "value": "避免揉眼，毛巾脸盆单独使用；分泌物多可用生理盐水冲洗；眼科就诊明确病因。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.9,
+      "priority": 24,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "建议就诊",
+        "MED-10"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "MED-11",
+      "name": "急性支气管炎",
+      "conditions": [
+        {
+          "key": "症状",
+          "op": "contains",
+          "value": "咳嗽",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "症状",
+          "op": "contains",
+          "value": "咳痰",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "症状",
+          "op": "contains",
+          "value": "发烧",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "急性支气管炎",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:急性支气管炎",
+          "value": "急性支气管炎",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "建议就诊",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#MED-11",
+          "value": "多饮水、雾化祛痰；如咳黄脓痰、胸闷或发热不退，需拍胸片排除肺炎。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.87,
+      "priority": 22,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "建议就诊",
+        "MED-11"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "MED-12",
+      "name": "支气管哮喘急性发作",
+      "conditions": [
+        {
+          "key": "症状",
+          "op": "contains",
+          "value": "呼吸困难",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "基础病",
+          "op": "contains",
+          "value": "哮喘",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "支气管哮喘急性发作",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:支气管哮喘急性发作",
+          "value": "支气管哮喘急性发作",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "立即就医",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#MED-12",
+          "value": "立即使用医生处方的速效缓解吸入剂；若无缓解或说话困难，马上急诊。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.96,
+      "priority": 58,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "MED-12",
+        "立即就医"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "MED-13",
+      "name": "肺炎警示",
+      "conditions": [
+        {
+          "key": "症状",
+          "op": "contains",
+          "value": "咳嗽",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "症状",
+          "op": "contains",
+          "value": "发烧",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "体温",
+          "op": ">=",
+          "value": 39,
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "症状",
+          "op": "contains",
+          "value": "呼吸困难",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "肺炎（高危警示）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:肺炎（高危警示）",
+          "value": "肺炎（高危警示）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "立即就医",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#MED-13",
+          "value": "高热伴咳嗽、气促需尽快拍胸片/CT 并查血常规，尽早就诊呼吸内科。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.97,
+      "priority": 60,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "立即就医",
+        "MED-13"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "MED-14",
+      "name": "心绞痛警示",
+      "conditions": [
+        {
+          "key": "症状",
+          "op": "contains",
+          "value": "胸痛",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "基础病",
+          "op": "contains",
+          "value": "心脏病",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "年龄",
+          "op": ">=",
+          "value": 50,
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "心绞痛/心血管急症（警示）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:心绞痛/心血管急症（警示）",
+          "value": "心绞痛/心血管急症（警示）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "立即就医",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#MED-14",
+          "value": "胸痛持续不缓解请立即拨打急救电话，切勿自行驾车；嚼服阿司匹林需遵医嘱。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.97,
+      "priority": 61,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "立即就医",
+        "MED-14"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "MED-15",
+      "name": "脑卒中警示",
+      "conditions": [
+        {
+          "key": "症状",
+          "op": "contains",
+          "value": "肢体无力",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "症状",
+          "op": "contains",
+          "value": "言语不清",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "症状",
+          "op": "contains",
+          "value": "头痛",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "脑卒中（FAST 警示）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:脑卒中（FAST 警示）",
+          "value": "脑卒中（FAST 警示）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "立即就医",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#MED-15",
+          "value": "突发面瘫/肢体无力/言语不清，立即拨打 120，记录发病时间，切勿喂水喂药。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.98,
+      "priority": 62,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "立即就医",
+        "MED-15"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "MED-16",
+      "name": "荨麻疹/过敏性皮疹",
+      "conditions": [
+        {
+          "key": "症状",
+          "op": "contains",
+          "value": "皮疹",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "症状",
+          "op": "contains",
+          "value": "眼痒",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "基础病",
+          "op": "contains",
+          "value": "过敏史",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "荨麻疹（过敏性皮疹）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:荨麻疹（过敏性皮疹）",
+          "value": "荨麻疹（过敏性皮疹）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "建议就诊",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#MED-16",
+          "value": "脱离可疑过敏原，冷敷止痒；若出现喉头紧缩、呼吸困难立即急诊。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.88,
+      "priority": 27,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "建议就诊",
+        "MED-16"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "MED-17",
+      "name": "病毒性皮疹",
+      "conditions": [
+        {
+          "key": "症状",
+          "op": "contains",
+          "value": "皮疹",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "症状",
+          "op": "contains",
+          "value": "发烧",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "持续时间",
+          "op": ">=",
+          "value": 3,
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "病毒性皮疹（待查）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:病毒性皮疹（待查）",
+          "value": "病毒性皮疹（待查）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "建议就诊",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#MED-17",
+          "value": "皮疹伴发热需医生鉴别（水痘/麻疹/风疹等）；注意隔离、避免抓挠。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.85,
+      "priority": 20,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "建议就诊",
+        "MED-17"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "MED-18",
+      "name": "中暑",
+      "conditions": [
+        {
+          "key": "体温",
+          "op": ">=",
+          "value": 40,
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "症状",
+          "op": "contains",
+          "value": "头晕",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "中暑（高热）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:中暑（高热）",
+          "value": "中暑（高热）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "立即就医",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#MED-18",
+          "value": "迅速转移至阴凉处、物理降温并补水；体温≥40℃ 属重症中暑，立即急诊。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.95,
+      "priority": 56,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "立即就医",
+        "MED-18"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "MED-19",
+      "name": "脱水",
+      "conditions": [
+        {
+          "key": "症状",
+          "op": "contains",
+          "value": "腹泻",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "症状",
+          "op": "contains",
+          "value": "口干",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "持续时间",
+          "op": ">=",
+          "value": 3,
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "脱水",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:脱水",
+          "value": "脱水",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "建议就诊",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#MED-19",
+          "value": "持续腹泻伴口干、尿少提示脱水，需口服补液盐；严重者静脉补液。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.9,
+      "priority": 32,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "建议就诊",
+        "MED-19"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "MED-20",
+      "name": "感染后慢性咳嗽",
+      "conditions": [
+        {
+          "key": "症状",
+          "op": "contains",
+          "value": "咳嗽",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "持续时间",
+          "op": ">=",
+          "value": 14,
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "发热",
+          "op": "==",
+          "value": "否",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "感染后慢性咳嗽",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:感染后慢性咳嗽",
+          "value": "感染后慢性咳嗽",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "建议就诊",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#MED-20",
+          "value": "咳嗽超过 2 周需胸片与肺功能检查，排除咳嗽变异性哮喘、鼻后滴漏等。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.83,
+      "priority": 18,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "建议就诊",
+        "MED-20"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "MED-21",
+      "name": "免疫低下合并感染",
+      "conditions": [
+        {
+          "key": "基础病",
+          "op": "contains",
+          "value": "免疫低下",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "症状",
+          "op": "contains",
+          "value": "发烧",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "持续时间",
+          "op": ">=",
+          "value": 3,
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "免疫低下者合并感染（高危）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:免疫低下者合并感染（高危）",
+          "value": "免疫低下者合并感染（高危）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "立即就医",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#MED-21",
+          "value": "免疫低下人群发热进展快，建议当天就诊并完善病原学检查。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.95,
+      "priority": 57,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "立即就医",
+        "MED-21"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "MED-22",
+      "name": "高龄发热警示",
+      "conditions": [
+        {
+          "key": "年龄",
+          "op": ">=",
+          "value": 75,
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "症状",
+          "op": "contains",
+          "value": "发烧",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "高龄发热（高危警示）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:高龄发热（高危警示）",
+          "value": "高龄发热（高危警示）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "立即就医",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#MED-22",
+          "value": "75 岁以上发热症状可能不典型，建议尽快就医评估，避免拖延。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.94,
+      "priority": 54,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "MED-22",
+        "立即就医"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "MED-23",
+      "name": "婴幼儿发热警示",
+      "conditions": [
+        {
+          "key": "年龄",
+          "op": "<",
+          "value": 1,
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "症状",
+          "op": "contains",
+          "value": "发烧",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "婴幼儿发热（高危警示）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:婴幼儿发热（高危警示）",
+          "value": "婴幼儿发热（高危警示）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "立即就医",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#MED-23",
+          "value": "1 岁以内婴儿发热请立即儿科就诊，勿自行服用退烧药，注意喂养与体温。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.95,
+      "priority": 59,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "MED-23",
+        "立即就医"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "MED-24",
+      "name": "急性鼻窦炎",
+      "conditions": [
+        {
+          "key": "症状",
+          "op": "contains",
+          "value": "鼻塞",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "症状",
+          "op": "contains",
+          "value": "头痛",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "持续时间",
+          "op": ">=",
+          "value": 10,
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "急性鼻窦炎",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:急性鼻窦炎",
+          "value": "急性鼻窦炎",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "建议就诊",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#MED-24",
+          "value": "鼻塞伴头痛超过 10 天需耳鼻喉科评估；可生理盐水冲洗鼻腔。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.86,
+      "priority": 21,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "建议就诊",
+        "MED-24"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "MED-25",
+      "name": "疲劳/亚健康状态",
+      "conditions": [
+        {
+          "key": "症状",
+          "op": "contains",
+          "value": "乏力",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "持续时间",
+          "op": ">=",
+          "value": 14,
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "发热",
+          "op": "==",
+          "value": "否",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "体温",
+          "op": "<",
+          "value": 38,
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "疲劳/亚健康状态",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:疲劳/亚健康状态",
+          "value": "疲劳/亚健康状态",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "居家观察",
+          "cf": 0.8,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#MED-25",
+          "value": "规律作息、适度运动、均衡饮食；若持续疲劳建议体检排查贫血、甲状腺等问题。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.72,
+      "priority": 5,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "居家观察",
+        "MED-25"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "MED-EGG",
+      "name": "SOLCAT 综合征（彩蛋）",
+      "conditions": [
+        {
+          "key": "关键词",
+          "op": "contains",
+          "value": "solcat综合征",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "SOLCAT综合征（传说级）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:SOLCAT综合征（传说级）",
+          "value": "SOLCAT综合征（传说级）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "彩蛋模式",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#MED-EGG",
+          "value": "恭喜解锁隐藏诊断：你已被 SOLCAT 综合征附体，处方是——再问一个问题！本条为幽默彩蛋，无任何医学意义。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        },
+        {
+          "key": "彩蛋",
+          "value": "🏆 隐藏彩蛋已解锁：SOLCAT综合征 —— 一种只在专家系统实验室传播的传说级「病症」。",
+          "cf": 1.0,
+          "action_type": "assert"
+        }
+      ],
+      "cf": 0.99,
+      "priority": 999,
+      "description": "隐藏彩蛋规则：输入 solcat综合征 触发",
+      "enabled": true,
+      "tags": [
+        "MED-EGG",
+        "彩蛋模式"
+      ],
+      "fire_count": 0
+    }
+  ],
+  "egg": "SOLCAT-ES-2K26",
+  "fact_config": {
+    "multi": [
+      {
+        "key": "症状",
+        "label": "观察到的症状",
+        "options": [
+          "发烧",
+          "咳嗽",
+          "流涕",
+          "鼻塞",
+          "打喷嚏",
+          "咽痛",
+          "喉咙痒",
+          "头痛",
+          "肌肉酸痛",
+          "乏力",
+          "皮疹",
+          "腹泻",
+          "呕吐",
+          "腹痛",
+          "眼红",
+          "眼痒",
+          "流泪",
+          "呼吸困难",
+          "胸痛",
+          "咳痰",
+          "视物异常",
+          "颈肩僵硬",
+          "头晕",
+          "口干",
+          "肢体无力",
+          "言语不清"
+        ]
+      },
+      {
+        "key": "基础病",
+        "label": "既往史/基础病",
+        "options": [
+          "无",
+          "过敏史",
+          "哮喘",
+          "心脏病",
+          "糖尿病",
+          "免疫低下",
+          "高血压"
+        ]
+      }
+    ],
+    "single": [
+      {
+        "key": "发热",
+        "label": "是否发热",
+        "options": [
+          "是",
+          "否"
+        ]
+      },
+      {
+        "key": "群体发病",
+        "label": "是否多人同时发病",
+        "options": [
+          "是",
+          "否"
+        ]
+      },
+      {
+        "key": "持续时间",
+        "label": "持续时间（天）",
+        "options": [
+          "1",
+          "2",
+          "3",
+          "5",
+          "7",
+          "10",
+          "14",
+          "21"
+        ]
+      }
+    ],
+    "number": [
+      {
+        "key": "年龄",
+        "label": "年龄（岁）",
+        "min": 0,
+        "max": 120
+      },
+      {
+        "key": "体温",
+        "label": "体温（℃）",
+        "min": 35,
+        "max": 43
+      }
+    ],
+    "text": [
+      {
+        "key": "关键词",
+        "label": "特殊关键词（可选）",
+        "placeholder": "有线索就填…"
+      }
+    ],
+    "demo": {
+      "症状": [
+        "发烧",
+        "咳嗽",
+        "肌肉酸痛",
+        "呼吸困难"
+      ],
+      "发热": "是",
+      "持续时间": "3",
+      "年龄": 34,
+      "体温": 39.5
+    }
+  },
+  "level_cf": {
+    "立即就医": 1.0,
+    "建议就诊": 0.9,
+    "居家观察": 0.8,
+    "彩蛋模式": 1.0
+  }
+}
