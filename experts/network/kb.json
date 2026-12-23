@@ -1,0 +1,1463 @@
+{
+  "name": "网络故障诊断专家系统",
+  "description": "网络排障助手 · 故障定位 / 诊断命令 / 修复建议",
+  "version": "2.1",
+  "author": "SOLCAT Expert Systems Lab",
+  "rules": [
+    {
+      "id": "NET-01",
+      "name": "物理链路故障",
+      "conditions": [
+        {
+          "key": "故障现象",
+          "op": "contains",
+          "value": "完全无法上网",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "网络层级",
+          "op": "==",
+          "value": "物理层",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "物理链路故障（网线/接口）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:物理链路故障（网线/接口）",
+          "value": "物理链路故障（网线/接口）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "紧急中断",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#NET-01",
+          "value": "【排查】检查网线/光模块/接口灯、ethtool 与链路日志；【修复】更换线缆或端口、重做水晶头；【预防】标签管理与链路冗余。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.93,
+      "priority": 62,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "紧急中断",
+        "NET-01"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "NET-02",
+      "name": "DHCP服务异常",
+      "conditions": [
+        {
+          "key": "故障现象",
+          "op": "contains",
+          "value": "获取不到IP",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "DHCP 服务异常导致获取不到 IP",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:DHCP 服务异常导致获取不到 IP",
+          "value": "DHCP 服务异常导致获取不到 IP",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "优先排查",
+          "cf": 0.92,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#NET-02",
+          "value": "【排查】检查 DHCP 地址池是否耗尽、服务端日志与 67/68 端口；【修复】释放/扩容地址池、重启 DHCP 服务；【预防】地址池余量告警与租期规划。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.91,
+      "priority": 52,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "优先排查",
+        "NET-02"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "NET-03",
+      "name": "IP地址冲突",
+      "conditions": [
+        {
+          "key": "故障现象",
+          "op": "contains",
+          "value": "IP地址冲突",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "IP 地址冲突",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:IP 地址冲突",
+          "value": "IP 地址冲突",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "优先排查",
+          "cf": 0.92,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#NET-03",
+          "value": "【排查】arping 检测冲突、核对 DHCP 与静态地址分配；【修复】释放冲突地址、规范静态 IP 登记；【预防】DHCP Snooping 与地址台账。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.94,
+      "priority": 56,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "优先排查",
+        "NET-03"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "NET-04",
+      "name": "DNS解析故障",
+      "conditions": [
+        {
+          "key": "故障现象",
+          "op": "contains",
+          "value": "DNS解析失败",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "DNS 配置或服务故障",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:DNS 配置或服务故障",
+          "value": "DNS 配置或服务故障",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "优先排查",
+          "cf": 0.92,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#NET-04",
+          "value": "【排查】nslookup/dig 测试、检查 /etc/resolv.conf 与 DNS 服务器连通性；【修复】更换可用 DNS、清理缓存；【预防】多 DNS 冗余与解析监控。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.93,
+      "priority": 54,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "优先排查",
+        "NET-04"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "NET-05",
+      "name": "单机访问策略异常",
+      "conditions": [
+        {
+          "key": "故障现象",
+          "op": "contains",
+          "value": "无法访问特定网站",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "作用域",
+          "op": "==",
+          "value": "单机",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "单机访问策略或缓存异常",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:单机访问策略或缓存异常",
+          "value": "单机访问策略或缓存异常",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "观察",
+          "cf": 0.78,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#NET-05",
+          "value": "【排查】对比同网段其他主机、检查本机hosts/代理/防火墙与浏览器缓存；【修复】清理本机配置与缓存；【预防】终端标准化与配置基线。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.82,
+      "priority": 30,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "观察",
+        "NET-05"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "NET-06",
+      "name": "防火墙策略阻断",
+      "conditions": [
+        {
+          "key": "故障现象",
+          "op": "contains",
+          "value": "防火墙拦截",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "防火墙策略阻断",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:防火墙策略阻断",
+          "value": "防火墙策略阻断",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "优先排查",
+          "cf": 0.92,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#NET-06",
+          "value": "【排查】检查 iptables/firewalld/安全组规则与命中日志；【修复】放行必要端口与源地址；【预防】策略变更评审与定期审计。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.92,
+      "priority": 55,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "优先排查",
+        "NET-06"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "NET-07",
+      "name": "路由或网关配置错误",
+      "conditions": [
+        {
+          "key": "故障现象",
+          "op": "contains",
+          "value": "路由不可达",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "路由表或默认网关配置错误",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:路由表或默认网关配置错误",
+          "value": "路由表或默认网关配置错误",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "优先排查",
+          "cf": 0.92,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#NET-07",
+          "value": "【排查】route -n / ip route 检查、traceroute 定位断点；【修复】修正默认网关与静态路由；【预防】配置备份与变更校验。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.91,
+      "priority": 53,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "优先排查",
+        "NET-07"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "NET-08",
+      "name": "二层环路",
+      "conditions": [
+        {
+          "key": "故障现象",
+          "op": "contains",
+          "value": "网络环路",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "设备类型",
+          "op": "==",
+          "value": "交换机",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "交换机二层环路",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:交换机二层环路",
+          "value": "交换机二层环路",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "紧急中断",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#NET-08",
+          "value": "【排查】查看 MAC 地址表漂移与 STP 状态、定位环路端口；【修复】启用 STP/RSTP、拔除环路连线；【预防】环路保护与端口安全策略。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.95,
+      "priority": 64,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "NET-08",
+        "紧急中断"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "NET-09",
+      "name": "广播风暴",
+      "conditions": [
+        {
+          "key": "故障现象",
+          "op": "contains",
+          "value": "广播风暴",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "设备类型",
+          "op": "==",
+          "value": "交换机",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "广播风暴",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:广播风暴",
+          "value": "广播风暴",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "紧急中断",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#NET-09",
+          "value": "【排查】抓包统计广播包比例、检查 VLAN 与异常设备；【修复】隔离风暴源、配置广播抑制与 VLAN 划分；【预防】风暴控制阈值告警。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.94,
+      "priority": 62,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "紧急中断",
+        "NET-09"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "NET-10",
+      "name": "ARP异常",
+      "conditions": [
+        {
+          "key": "故障现象",
+          "op": "contains",
+          "value": "ARP异常",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "ARP 欺骗或缓存异常",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:ARP 欺骗或缓存异常",
+          "value": "ARP 欺骗或缓存异常",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "优先排查",
+          "cf": 0.92,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#NET-10",
+          "value": "【排查】arp -a 对比网关 MAC、抓包检查异常 ARP 应答；【修复】清除 ARP 缓存、绑定静态 ARP、排查中毒主机；【预防】DHCP Snooping + DAI。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.88,
+      "priority": 46,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "NET-10",
+        "优先排查"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "NET-11",
+      "name": "WiFi覆盖或干扰",
+      "conditions": [
+        {
+          "key": "故障现象",
+          "op": "contains",
+          "value": "WiFi信号弱",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "WiFi 信号弱或干扰",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:WiFi 信号弱或干扰",
+          "value": "WiFi 信号弱或干扰",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "常规排查",
+          "cf": 0.85,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#NET-11",
+          "value": "【排查】测量 RSSI/SNR、扫描信道占用与干扰源；【修复】调整 AP 位置与信道、增加 AP 覆盖；【预防】无线勘测与信道规划。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.9,
+      "priority": 42,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "常规排查",
+        "NET-11"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "NET-12",
+      "name": "AP上行链路故障",
+      "conditions": [
+        {
+          "key": "故障现象",
+          "op": "contains",
+          "value": "WiFi连上无网络",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "设备类型",
+          "op": "==",
+          "value": "无线AP",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "无线 AP 上行链路故障",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:无线 AP 上行链路故障",
+          "value": "无线 AP 上行链路故障",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "优先排查",
+          "cf": 0.92,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#NET-12",
+          "value": "【排查】检查 AP 上联口状态与 PoE 供电、查看 AP 日志；【修复】修复上联链路或供电；【预防】AP 链路监控与冗余上联。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.89,
+      "priority": 48,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "优先排查",
+        "NET-12"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "NET-13",
+      "name": "VPN认证配置故障",
+      "conditions": [
+        {
+          "key": "故障现象",
+          "op": "contains",
+          "value": "VPN连接失败",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "VPN 连接认证或配置故障",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:VPN 连接认证或配置故障",
+          "value": "VPN 连接认证或配置故障",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "优先排查",
+          "cf": 0.92,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#NET-13",
+          "value": "【排查】查看 VPN 客户端日志、核对账号/证书/加密套件；【修复】重新下发配置或续期证书；【预防】证书到期提醒与配置标准化。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.91,
+      "priority": 50,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "优先排查",
+        "NET-13"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "NET-14",
+      "name": "VPN隧道不稳定",
+      "conditions": [
+        {
+          "key": "故障现象",
+          "op": "contains",
+          "value": "VPN断连",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "VPN 隧道断连/不稳定",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:VPN 隧道断连/不稳定",
+          "value": "VPN 隧道断连/不稳定",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "常规排查",
+          "cf": 0.85,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#NET-14",
+          "value": "【排查】检查 MTU、心跳保活与网络抖动；【修复】调整 MTU/MSS、开启 DPD 保活；【预防】链路质量监控与多线路备份。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.87,
+      "priority": 44,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "常规排查",
+        "NET-14"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "NET-15",
+      "name": "NAT会话表满",
+      "conditions": [
+        {
+          "key": "故障现象",
+          "op": "contains",
+          "value": "NAT转换失败",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "NAT 转换失败或会话表满",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:NAT 转换失败或会话表满",
+          "value": "NAT 转换失败或会话表满",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "优先排查",
+          "cf": 0.92,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#NET-15",
+          "value": "【排查】查看 NAT 会话表使用率与超时设置；【修复】扩容会话表、缩短超时、排查异常连接；【预防】会话水位告警。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.9,
+      "priority": 51,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "优先排查",
+        "NET-15"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "NET-16",
+      "name": "链路拥塞",
+      "conditions": [
+        {
+          "key": "故障现象",
+          "op": "contains",
+          "value": "高延迟",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "故障现象",
+          "op": "contains",
+          "value": "丢包严重",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "链路拥塞导致高延迟与丢包",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:链路拥塞导致高延迟与丢包",
+          "value": "链路拥塞导致高延迟与丢包",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "优先排查",
+          "cf": 0.92,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#NET-16",
+          "value": "【排查】ping/traceroute/mtr 定位丢包 hop、查看接口带宽利用率；【修复】限速/扩容/QoS 保障；【预防】带宽监控与流量基线。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.92,
+      "priority": 57,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "优先排查",
+        "NET-16"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "NET-17",
+      "name": "带宽耗尽",
+      "conditions": [
+        {
+          "key": "故障现象",
+          "op": "contains",
+          "value": "网速慢",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "故障现象",
+          "op": "contains",
+          "value": "带宽打满",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "带宽被占满导致网速慢",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:带宽被占满导致网速慢",
+          "value": "带宽被占满导致网速慢",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "优先排查",
+          "cf": 0.92,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#NET-17",
+          "value": "【排查】查看接口流量与 Top 会话、识别大流量应用；【修复】限流、升级带宽、应用错峰；【预防】流量告警与 QoS 策略。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.93,
+      "priority": 55,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "优先排查",
+        "NET-17"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "NET-18",
+      "name": "服务端口未监听",
+      "conditions": [
+        {
+          "key": "故障现象",
+          "op": "contains",
+          "value": "端口不通",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "网络层级",
+          "op": "==",
+          "value": "传输层",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "服务端口未监听或被阻断",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:服务端口未监听或被阻断",
+          "value": "服务端口未监听或被阻断",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "常规排查",
+          "cf": 0.85,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#NET-18",
+          "value": "【排查】ss -lntp 确认监听、nc 探测端口、查防火墙；【修复】启动服务或放行端口；【预防】端口探活监控。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.9,
+      "priority": 49,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "NET-18",
+        "常规排查"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "NET-19",
+      "name": "TLS证书问题",
+      "conditions": [
+        {
+          "key": "故障现象",
+          "op": "contains",
+          "value": "证书错误",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "TLS 证书过期或不受信任",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:TLS 证书过期或不受信任",
+          "value": "TLS 证书过期或不受信任",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "常规排查",
+          "cf": 0.85,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#NET-19",
+          "value": "【排查】openssl s_client 查看证书链与有效期；【修复】续期证书、补全中间证书；【预防】证书到期自动提醒与续期。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.86,
+      "priority": 38,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "常规排查",
+        "NET-19"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "NET-20",
+      "name": "局域网交换/VLAN故障",
+      "conditions": [
+        {
+          "key": "故障现象",
+          "op": "contains",
+          "value": "内网互通失败",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "作用域",
+          "op": "==",
+          "value": "局域网",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "局域网交换或 VLAN 配置故障",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:局域网交换或 VLAN 配置故障",
+          "value": "局域网交换或 VLAN 配置故障",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "常规排查",
+          "cf": 0.85,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#NET-20",
+          "value": "【排查】检查 VLAN 划分、Trunk 允许列表与端口成员；【修复】修正 VLAN/Trunk 配置；【预防】配置模板与变更回滚。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.88,
+      "priority": 47,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "NET-20",
+        "常规排查"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "NET-21",
+      "name": "出口网关或运营商故障",
+      "conditions": [
+        {
+          "key": "故障现象",
+          "op": "contains",
+          "value": "外网互通失败",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "作用域",
+          "op": "==",
+          "value": "全网",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "出口网关或运营商链路故障",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:出口网关或运营商链路故障",
+          "value": "出口网关或运营商链路故障",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "优先排查",
+          "cf": 0.92,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#NET-21",
+          "value": "【排查】检查出口设备状态与运营商线路、分别测试多出口；【修复】切换备用线路或联系运营商；【预防】多运营商冗余与出口监控。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.9,
+      "priority": 58,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "优先排查",
+        "NET-21"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "NET-22",
+      "name": "物理接触不良",
+      "conditions": [
+        {
+          "key": "故障现象",
+          "op": "contains",
+          "value": "时断时续",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "网络层级",
+          "op": "==",
+          "value": "物理层",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "物理接触不良导致时断时续",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:物理接触不良导致时断时续",
+          "value": "物理接触不良导致时断时续",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "常规排查",
+          "cf": 0.85,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#NET-22",
+          "value": "【排查】检查接口松动、线缆弯折与误码计数；【修复】紧固或更换线缆模块；【预防】机房规范布线与定期巡检。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.89,
+      "priority": 45,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "NET-22",
+        "常规排查"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "NET-23",
+      "name": "全网出口故障",
+      "conditions": [
+        {
+          "key": "故障现象",
+          "op": "contains",
+          "value": "完全无法上网",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "作用域",
+          "op": "==",
+          "value": "全网",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "全网出口故障",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:全网出口故障",
+          "value": "全网出口故障",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "紧急中断",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#NET-23",
+          "value": "【排查】检查出口路由/NAT/防火墙与运营商、确认影响范围；【修复】切换备用出口、回滚变更；【预防】出口高可用与故障演练。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.94,
+      "priority": 63,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "NET-23",
+        "紧急中断"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "NET-24",
+      "name": "严重丢包链路故障",
+      "conditions": [
+        {
+          "key": "故障现象",
+          "op": "contains",
+          "value": "丢包严重",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "丢包率",
+          "op": ">",
+          "value": 5,
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "严重丢包链路故障",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:严重丢包链路故障",
+          "value": "严重丢包链路故障",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "紧急中断",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#NET-24",
+          "value": "【排查】mtr 逐跳定位、检查接口错误计数与光功率；【修复】更换故障链路或设备；【预防】链路质量基线监控。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.95,
+      "priority": 65,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "NET-24",
+        "紧急中断"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "NET-25",
+      "name": "防火墙全阻断",
+      "conditions": [
+        {
+          "key": "故障现象",
+          "op": "contains",
+          "value": "完全无法上网",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "设备类型",
+          "op": "==",
+          "value": "防火墙",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "防火墙故障或策略全阻断",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:防火墙故障或策略全阻断",
+          "value": "防火墙故障或策略全阻断",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "紧急中断",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#NET-25",
+          "value": "【排查】检查防火墙健康状态与默认策略、查看会话与日志；【修复】恢复策略或旁路设备；【预防】配置回滚点与带外管理。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.91,
+      "priority": 60,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "NET-25",
+        "紧急中断"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "NET-EGG",
+      "name": "NETCAT-PING 隐藏协议",
+      "conditions": [
+        {
+          "key": "关键词",
+          "op": "contains",
+          "value": "NETCAT-PING",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "网络诊断隐藏模式已激活",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:网络诊断隐藏模式已激活",
+          "value": "网络诊断隐藏模式已激活",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "彩蛋模式",
+          "cf": 0.98,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#NET-EGG",
+          "value": "★ SOLCAT 网络隐藏协议已连接：ping 永不丢包，路由永无环路。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        },
+        {
+          "key": "彩蛋",
+          "value": "★ SOLCAT 网络隐藏协议已连接：ping 永不丢包，路由永无环路。",
+          "cf": 1.0,
+          "action_type": "assert"
+        }
+      ],
+      "cf": 0.98,
+      "priority": 99,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "NET-EGG",
+        "彩蛋模式"
+      ],
+      "fire_count": 0
+    }
+  ],
+  "egg": "SOLCAT-ES-2K26",
+  "fact_config": {
+    "multi": [
+      {
+        "key": "故障现象",
+        "label": "观察到的网络故障现象（可多选）",
+        "options": [
+          "完全无法上网",
+          "时断时续",
+          "DNS解析失败",
+          "无法访问特定网站",
+          "IP地址冲突",
+          "获取不到IP",
+          "网速慢",
+          "高延迟",
+          "丢包严重",
+          "路由不可达",
+          "防火墙拦截",
+          "WiFi信号弱",
+          "WiFi连上无网络",
+          "VPN连接失败",
+          "VPN断连",
+          "NAT转换失败",
+          "网络环路",
+          "广播风暴",
+          "ARP异常",
+          "端口不通",
+          "证书错误",
+          "内网互通失败",
+          "外网互通失败",
+          "带宽打满"
+        ]
+      }
+    ],
+    "single": [
+      {
+        "key": "网络层级",
+        "label": "故障所处网络层级",
+        "options": [
+          "物理层",
+          "链路层",
+          "网络层",
+          "传输层",
+          "应用层"
+        ]
+      },
+      {
+        "key": "设备类型",
+        "label": "涉及设备类型",
+        "options": [
+          "路由器",
+          "交换机",
+          "防火墙",
+          "服务器",
+          "客户端",
+          "无线AP"
+        ]
+      },
+      {
+        "key": "作用域",
+        "label": "故障作用域",
+        "options": [
+          "单机",
+          "局域网",
+          "全网",
+          "外网"
+        ]
+      }
+    ],
+    "number": [
+      {
+        "key": "丢包率",
+        "label": "观测丢包率（%，选填）",
+        "min": 0,
+        "max": 100
+      }
+    ],
+    "text": [
+      {
+        "key": "关键词",
+        "label": "特殊关键词（可选）",
+        "placeholder": "隐藏协议口令…"
+      }
+    ],
+    "demo": {
+      "故障现象": [
+        "丢包严重",
+        "高延迟",
+        "网速慢"
+      ],
+      "网络层级": "网络层",
+      "设备类型": "路由器",
+      "作用域": "全网",
+      "丢包率": 12
+    }
+  },
+  "level_cf": {
+    "紧急中断": 1.0,
+    "优先排查": 0.92,
+    "常规排查": 0.85,
+    "观察": 0.78,
+    "彩蛋模式": 0.98
+  }
+}
