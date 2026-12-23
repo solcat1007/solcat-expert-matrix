@@ -1,0 +1,1326 @@
+{
+  "name": "腕表选购与养护诊断专家系统",
+  "description": "基于 MYCIN 置信度的选表与养护研判 · 22 条产生式规则",
+  "version": "2.1",
+  "author": "SOLCAT Expert Systems Lab",
+  "rules": [
+    {
+      "id": "WT-01",
+      "name": "潜水通勤防水",
+      "conditions": [
+        {
+          "key": "佩戴场景",
+          "op": "contains",
+          "value": "通勤",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "防水需求",
+          "op": "==",
+          "value": "高",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "潜水级防水腕表",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:潜水级防水腕表",
+          "value": "潜水级防水腕表",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#WT-01",
+          "value": "日常通勤又常接触水，建议选 100m 以上防水、螺旋表冠的潜水表：200m 防水可游泳浮潜，但热水澡、桑拿的高温会加速防水胶圈老化，务必避开；每年做一次防水测试更稳妥。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.92,
+      "priority": 30,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "WT-01",
+        "进阶方案"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "WT-02",
+      "name": "正装简约机械",
+      "conditions": [
+        {
+          "key": "佩戴场景",
+          "op": "contains",
+          "value": "正装",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "表盘风格",
+          "op": "==",
+          "value": "简约",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "正装简约机械表",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:正装简约机械表",
+          "value": "正装简约机械表",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#WT-02",
+          "value": "正式场合宜选表径 36–39mm、厚度薄、无外露日历放大窗的简约机械表，配皮质表带更显克制：三针自动或手动上链都体面，避免运动感强的陶瓷圈与夜光堆料。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.93,
+      "priority": 29,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "WT-02",
+        "进阶方案"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "WT-03",
+      "name": "运动耐造石英",
+      "conditions": [
+        {
+          "key": "佩戴场景",
+          "op": "contains",
+          "value": "运动",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "机芯类型",
+          "op": "==",
+          "value": "石英",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "运动耐造石英表",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:运动耐造石英表",
+          "value": "运动耐造石英表",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#WT-03",
+          "value": "高强度运动场景下 quartz 石英机芯抗震、免上链、走时稳定，比机械表更省心：选树脂/橡胶表带 + 矿物玻璃，磕碰不心疼；夜光指针方便夜间读数。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.9,
+      "priority": 28,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "WT-03",
+        "标准方案"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "WT-04",
+      "name": "商务自动机械",
+      "conditions": [
+        {
+          "key": "佩戴场景",
+          "op": "contains",
+          "value": "商务",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "机芯类型",
+          "op": "==",
+          "value": "自动机械",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "商务自动机械表",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:商务自动机械表",
+          "value": "商务自动机械表",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#WT-04",
+          "value": "日常商务佩戴优先自动机械机芯：通勤佩戴量足够维持动力储存，免电池、有机械美感；选 40mm 左右、精钢链带、带日历窗的款式兼顾专业与百搭。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.91,
+      "priority": 27,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "WT-04",
+        "进阶方案"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "WT-05",
+      "name": "入门预算石英",
+      "conditions": [
+        {
+          "key": "预算档位",
+          "op": "==",
+          "value": "入门",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "机芯类型",
+          "op": "==",
+          "value": "石英",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "入门高性价比石英表",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:入门高性价比石英表",
+          "value": "入门高性价比石英表",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "快速建议",
+          "cf": 0.82,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#WT-05",
+          "value": "预算有限时石英表是理性选择：同价位走时比机械表更准、维护成本低，精钢壳带耐用；把钱花在表带质感与保修服务上，比追求'机械'噱头更实际。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.88,
+      "priority": 26,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "WT-05",
+        "快速建议"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "WT-06",
+      "name": "高端机械收藏",
+      "conditions": [
+        {
+          "key": "预算档位",
+          "op": "==",
+          "value": "高端",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "机芯类型",
+          "op": "==",
+          "value": "机械",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "高端机械收藏表",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:高端机械收藏表",
+          "value": "高端机械收藏表",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#WT-06",
+          "value": "高预算追求工艺与保值时，优先选品牌主力复杂款或经典设计：关注机芯打磨、贵金属材质与限量编号，保留全套附件（保卡/表盒）对二手保值至关重要。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.9,
+      "priority": 25,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "WT-06",
+        "进阶方案"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "WT-07",
+      "name": "小腕细表径",
+      "conditions": [
+        {
+          "key": "表径",
+          "op": "<=",
+          "value": 38,
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "腕围",
+          "op": "<=",
+          "value": 16,
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "小表径适配款",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:小表径适配款",
+          "value": "小表径适配款",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#WT-07",
+          "value": "腕围偏细（16cm 以下）建议表径控制在 36–38mm，表耳不宜过长，避免表盘'压手'外溢；薄款皮带表视觉更贴合，试戴时确认表壳不超出腕骨两侧。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.89,
+      "priority": 24,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "标准方案",
+        "WT-07"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "WT-08",
+      "name": "大腕大表径",
+      "conditions": [
+        {
+          "key": "表径",
+          "op": ">=",
+          "value": 42,
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "佩戴场景",
+          "op": "contains",
+          "value": "运动",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "大表径运动款",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:大表径运动款",
+          "value": "大表径运动款",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#WT-08",
+          "value": "手腕较粗（18cm 以上）可选 42mm 及以上表径，气场更足：运动潜水表、计时码表的大表盘比例协调；但需确认表耳长度与腕宽匹配，避免头重脚轻。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.88,
+      "priority": 23,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "标准方案",
+        "WT-08"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "WT-09",
+      "name": "潜水表防水",
+      "conditions": [
+        {
+          "key": "防水需求",
+          "op": "==",
+          "value": "高",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "佩戴场景",
+          "op": "contains",
+          "value": "潜水",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "潜水表（高防水）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:潜水表（高防水）",
+          "value": "潜水表（高防水）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#WT-09",
+          "value": "防水 200 米以上、带旋转表圈与夜光刻度才算真潜水表：选表时认准旋入式表冠；潜水后及时用淡水冲洗盐分，每 1–2 年做一次防水测试，切勿戴表洗热水澡或蒸桑拿。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.94,
+      "priority": 22,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "WT-09",
+        "进阶方案"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "WT-10",
+      "name": "日常通勤百搭",
+      "conditions": [
+        {
+          "key": "佩戴场景",
+          "op": "contains",
+          "value": "通勤",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "表带材质",
+          "op": "==",
+          "value": "精钢",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "通勤百搭机械表",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:通勤百搭机械表",
+          "value": "通勤百搭机械表",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "快速建议",
+          "cf": 0.82,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#WT-10",
+          "value": "日常通勤首选 38–40mm、精钢链带、简约三针的自动机械表：防水 50 米应付洗手雨淋足够，耐用不挑穿搭；备一条替换钢带或皮带可按场合快速切换。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.9,
+      "priority": 21,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "WT-10",
+        "快速建议"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "WT-11",
+      "name": "正装薄表",
+      "conditions": [
+        {
+          "key": "佩戴场景",
+          "op": "contains",
+          "value": "正装",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "表带材质",
+          "op": "==",
+          "value": "皮革",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "正装超薄表",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:正装超薄表",
+          "value": "正装超薄表",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#WT-11",
+          "value": "正装场合宜选厚度 10mm 以内、表径 36–38mm、皮质表带的简约腕表：能轻松收进衬衫袖口，太厚或运动感强的表会破坏正装线条；颜色以黑/棕皮带配银白盘最稳妥。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.89,
+      "priority": 20,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "WT-11",
+        "标准方案"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "WT-12",
+      "name": "机械日差偏快",
+      "conditions": [
+        {
+          "key": "机芯类型",
+          "op": "==",
+          "value": "机械",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "日误差秒",
+          "op": ">=",
+          "value": 30,
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "机械表走时偏快（受磁/位置误差）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:机械表走时偏快（受磁/位置误差）",
+          "value": "机械表走时偏快（受磁/位置误差）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#WT-12",
+          "value": "机械表日快 30 秒以上多为受磁或位置误差：先用消磁器消磁，再检查是否长期单一姿势放置（可配摇表器）；仍偏快则送检调校摆轮，日常远离音箱、磁扣包等磁场源。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.91,
+      "priority": 19,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "WT-12",
+        "进阶方案"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "WT-13",
+      "name": "机械日差偏慢",
+      "conditions": [
+        {
+          "key": "机芯类型",
+          "op": "==",
+          "value": "机械",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "日误差秒",
+          "op": "<=",
+          "value": -30,
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "机械表走时偏慢（动力不足/需保养）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:机械表走时偏慢（动力不足/需保养）",
+          "value": "机械表走时偏慢（动力不足/需保养）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#WT-13",
+          "value": "机械表日慢超过 30 秒常见于动力储存不足或机芯缺油：自动表先保证每天佩戴 8 小时以上或手动上满链观察；若仍偏慢，多半需要 3–5 年一次的清洗保养。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.9,
+      "priority": 18,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "进阶方案",
+        "WT-13"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "WT-14",
+      "name": "石英省心智选",
+      "conditions": [
+        {
+          "key": "机芯类型",
+          "op": "==",
+          "value": "石英",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "佩戴场景",
+          "op": "contains",
+          "value": "通勤",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "石英表（精准免维护）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:石英表（精准免维护）",
+          "value": "石英表（精准免维护）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "快速建议",
+          "cf": 0.82,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#WT-14",
+          "value": "追求精准省心首选石英表：日差通常在 ±1 秒内，几年换一次电池即可；注意电量耗尽要及时取出电池，避免漏液腐蚀机芯，长期不戴建议取出电池存放。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.88,
+      "priority": 17,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "WT-14",
+        "快速建议"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "WT-15",
+      "name": "预算入门钢带",
+      "conditions": [
+        {
+          "key": "预算档位",
+          "op": "==",
+          "value": "入门",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "表带材质",
+          "op": "==",
+          "value": "精钢",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "入门耐用石英/机械表",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:入门耐用石英/机械表",
+          "value": "入门耐用石英/机械表",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "快速建议",
+          "cf": 0.82,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#WT-15",
+          "value": "入门预算优先选精钢链带、矿物玻璃的石英或基础机械表：耐用、维修便宜、二手也好出手；把预算花在机芯稳定与做工上，而非花哨功能或镀金层。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.85,
+      "priority": 16,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "WT-15",
+        "快速建议"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "WT-16",
+      "name": "高端保值收藏",
+      "conditions": [
+        {
+          "key": "预算档位",
+          "op": "==",
+          "value": "高端",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "购买目的",
+          "op": "contains",
+          "value": "收藏保值",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "高端保值收藏表",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:高端保值收藏表",
+          "value": "高端保值收藏表",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#WT-16",
+          "value": "高端预算若考虑保值，优先选经典款、热门品牌与公认机芯，保留全套包装保卡：限量与复杂功能未必保值，相对而言精钢款、无障碍经典设计二手流通性更好；购表认准正规渠道。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.86,
+      "priority": 15,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "WT-16",
+        "进阶方案"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "WT-17",
+      "name": "皮带怕水",
+      "conditions": [
+        {
+          "key": "表带材质",
+          "op": "==",
+          "value": "皮革",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "佩戴场景",
+          "op": "contains",
+          "value": "运动",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "皮质表带遇水易损",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:皮质表带遇水易损",
+          "value": "皮质表带遇水易损",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#WT-17",
+          "value": "皮质表带怕汗怕水，长期接触会发硬、发臭、开线：夏季或运动出汗多时换钢带/橡胶带，皮带沾水后及时阴干并涂皮革护理油，避免暴晒与浸泡。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.87,
+      "priority": 14,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "WT-17",
+        "标准方案"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "WT-18",
+      "name": "防水切勿热水",
+      "conditions": [
+        {
+          "key": "防水需求",
+          "op": "==",
+          "value": "高",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "保养误区",
+          "op": "contains",
+          "value": "戴表洗热水澡",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "热水澡/桑拿致进水起雾",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:热水澡/桑拿致进水起雾",
+          "value": "热水澡/桑拿致进水起雾",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#WT-18",
+          "value": "防水表也怕热：热水澡、桑拿、温泉的高温会使防水胶圈老化、表内空气膨胀后冷却形成负压进水起雾；一旦镜面起雾尽快送修烘干并检测防水，别用吹风机猛烤。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.92,
+      "priority": 13,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "进阶方案",
+        "WT-18"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "WT-19",
+      "name": "旋入表冠防水",
+      "conditions": [
+        {
+          "key": "保养误区",
+          "op": "contains",
+          "value": "表冠未旋紧",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "防水失效（表冠未旋紧）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:防水失效（表冠未旋紧）",
+          "value": "防水失效（表冠未旋紧）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "快速建议",
+          "cf": 0.82,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#WT-19",
+          "value": "很多'进水'其实是表冠没旋紧或未旋入：调完时间后务必把旋入式表冠顺时针压紧；防水深度是静态实验室值，动态游泳、潜水都要求定期保养胶圈。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.86,
+      "priority": 12,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "WT-19",
+        "快速建议"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "WT-20",
+      "name": "自动表停走",
+      "conditions": [
+        {
+          "key": "机芯类型",
+          "op": "==",
+          "value": "机械",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "佩戴场景",
+          "op": "contains",
+          "value": "久坐办公",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "自动机械表停走（上链不足）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:自动机械表停走（上链不足）",
+          "value": "自动机械表停走（上链不足）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#WT-20",
+          "value": "自动表放着不动 1–2 天停走属正常：靠手臂摆动上链，久坐或佩戴时间不足会动力枯竭；补戴 8 小时或用摇表器即可恢复，长期不戴建议每月手动上链一次。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.88,
+      "priority": 11,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "标准方案",
+        "WT-20"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "WT-21",
+      "name": "夜光潜水读数",
+      "conditions": [
+        {
+          "key": "佩戴场景",
+          "op": "contains",
+          "value": "潜水",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "购买目的",
+          "op": "contains",
+          "value": "夜间读时",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "夜光潜水表（低光可读）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:夜光潜水表（低光可读）",
+          "value": "夜光潜水表（低光可读）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#WT-21",
+          "value": "潜水与夜间读时依赖夜光涂层与陶瓷旋转表圈：选表确认指针与刻度夜光均匀、表圈单向旋转防滑转；夜光会随时间衰减，长期强光照射反而加速老化。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.85,
+      "priority": 10,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "WT-21",
+        "标准方案"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "WT-EGG",
+      "name": "SOLCAT 制表师（彩蛋）",
+      "conditions": [
+        {
+          "key": "关键词",
+          "op": "contains",
+          "value": "solcat钟表匠",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "SOLCAT制表师（传说级）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:SOLCAT制表师（传说级）",
+          "value": "SOLCAT制表师（传说级）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "彩蛋模式",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#WT-EGG",
+          "value": "恭喜解锁隐藏工坊：SOLCAT 制表心法 —— 机芯为魂，防水为骨，表径合腕为度；戴表先看场合，养表先避水磁，好表不在贵，合拍最相宜。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        },
+        {
+          "key": "彩蛋",
+          "value": "🏆 隐藏彩蛋已解锁：SOLCAT 制表师 —— 每一枚腕表，都是戴在手腕上的时间哲学。",
+          "cf": 1.0,
+          "action_type": "assert"
+        }
+      ],
+      "cf": 0.99,
+      "priority": 999,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "彩蛋模式",
+        "WT-EGG"
+      ],
+      "fire_count": 0
+    }
+  ],
+  "egg": "SOLCAT-WATCH-2K26",
+  "fact_config": {
+    "multi": [
+      {
+        "key": "佩戴场景",
+        "label": "佩戴场景（可多选）",
+        "options": [
+          "通勤",
+          "正装",
+          "运动",
+          "潜水",
+          "久坐办公"
+        ]
+      },
+      {
+        "key": "购买目的",
+        "label": "购买目的（可多选）",
+        "options": [
+          "收藏保值",
+          "日常百搭",
+          "夜间读时",
+          "送礼"
+        ]
+      },
+      {
+        "key": "保养误区",
+        "label": "保养习惯 / 误区（可多选）",
+        "options": [
+          "戴表洗热水澡",
+          "表冠未旋紧",
+          "长期不戴不上链",
+          "经常接触磁场"
+        ]
+      }
+    ],
+    "single": [
+      {
+        "key": "机芯类型",
+        "label": "机芯类型",
+        "options": [
+          "机械",
+          "石英",
+          "光动能"
+        ]
+      },
+      {
+        "key": "防水需求",
+        "label": "防水需求",
+        "options": [
+          "高",
+          "日常",
+          "低"
+        ]
+      },
+      {
+        "key": "表带材质",
+        "label": "表带材质",
+        "options": [
+          "精钢",
+          "皮革",
+          "橡胶",
+          "钛金属"
+        ]
+      },
+      {
+        "key": "预算档位",
+        "label": "预算档位",
+        "options": [
+          "入门",
+          "中端",
+          "高端"
+        ]
+      }
+    ],
+    "number": [
+      {
+        "key": "表径",
+        "label": "期望表径（mm）",
+        "min": 30,
+        "max": 48
+      },
+      {
+        "key": "日误差秒",
+        "label": "实测日误差（秒/天，负数偏慢）",
+        "min": -120,
+        "max": 120
+      }
+    ],
+    "text": [
+      {
+        "key": "关键词",
+        "label": "特殊关键词（可选）",
+        "placeholder": "有线索就填…"
+      }
+    ],
+    "demo": {
+      "佩戴场景": [
+        "潜水"
+      ],
+      "购买目的": [
+        "夜间读时"
+      ],
+      "机芯类型": "机械",
+      "防水需求": "高",
+      "表带材质": "橡胶",
+      "预算档位": "中端",
+      "表径": 42,
+      "日误差秒": 5
+    }
+  },
+  "level_cf": {
+    "快速建议": 0.82,
+    "标准方案": 0.9,
+    "进阶方案": 0.96,
+    "彩蛋模式": 1.0
+  }
+}
