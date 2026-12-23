@@ -1,0 +1,1447 @@
+{
+  "name": "宠物健康问诊专家系统（猫狗）",
+  "description": "基于 CF 不确定性推理的猫狗常见疾病鉴别与护理分级 —— 仅供科普，不替代兽医诊断",
+  "version": "2.1",
+  "author": "SOLCAT Expert Systems Lab",
+  "rules": [
+    {
+      "id": "PET-01",
+      "name": "猫下泌尿道疾病(FLUTD)疑似",
+      "conditions": [
+        {
+          "key": "物种",
+          "op": "==",
+          "value": "猫",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "症状",
+          "op": "contains",
+          "value": "泌尿问题",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "精神状态",
+          "op": "in",
+          "value": [
+            "萎靡",
+            "极度沉郁"
+          ],
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "结论:猫下泌尿道疾病(FLUTD)疑似",
+          "value": "猫下泌尿道疾病(FLUTD)疑似",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级:紧急就医",
+          "value": "紧急就医",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议·PET-01",
+          "value": "公猫尿闭可在 24 小时内危及生命；记录排尿次数与尿量，立即送医。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.93,
+      "priority": 16,
+      "description": "猫 + 泌尿症状 + 精神差",
+      "enabled": true,
+      "tags": [
+        "鉴别诊断",
+        "宠物健康"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "PET-02",
+      "name": "猫毛球症",
+      "conditions": [
+        {
+          "key": "物种",
+          "op": "==",
+          "value": "猫",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "症状",
+          "op": "contains",
+          "value": "呕吐",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "食欲",
+          "op": "==",
+          "value": "正常",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "精神状态",
+          "op": "==",
+          "value": "活泼",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "持续时长",
+          "op": "==",
+          "value": "少于1天",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "结论:毛球症",
+          "value": "毛球症",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级:观察",
+          "value": "观察",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议·PET-02",
+          "value": "检查呕吐物是否含毛团；每日梳毛、喂食化毛膏，24 小时内再次呕吐请就医。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.82,
+      "priority": 6,
+      "description": "偶发呕吐但精神食欲良好",
+      "enabled": true,
+      "tags": [
+        "鉴别诊断",
+        "宠物健康"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "PET-03",
+      "name": "猫急性肠胃炎",
+      "conditions": [
+        {
+          "key": "物种",
+          "op": "==",
+          "value": "猫",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "症状",
+          "op": "contains",
+          "value": "呕吐",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "症状",
+          "op": "contains",
+          "value": "腹泻",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "持续时长",
+          "op": "==",
+          "value": "1-3天",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "结论:急性肠胃炎",
+          "value": "急性肠胃炎",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级:就医",
+          "value": "就医",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议·PET-03",
+          "value": "短暂禁食 4-6 小时但不断水，之后少量多餐；出现便血或沉郁立即就医。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.86,
+      "priority": 10,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "鉴别诊断",
+        "宠物健康"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "PET-09",
+      "name": "猫鼻支(疱疹病毒)疑似",
+      "conditions": [
+        {
+          "key": "物种",
+          "op": "==",
+          "value": "猫",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "症状",
+          "op": "contains",
+          "value": "打喷嚏",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "症状",
+          "op": "contains",
+          "value": "眼睛分泌物",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "症状",
+          "op": "contains",
+          "value": "发热",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "结论:猫鼻支(疱疹病毒)疑似",
+          "value": "猫鼻支(疱疹病毒)疑似",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级:就医",
+          "value": "就医",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议·PET-09",
+          "value": "常见上呼吸道感染；注意保温保湿、眼部清洁，与其他猫隔离并就医评估抗病毒方案。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.88,
+      "priority": 11,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "鉴别诊断",
+        "宠物健康"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "PET-15",
+      "name": "猫慢性肾病疑似",
+      "conditions": [
+        {
+          "key": "物种",
+          "op": "==",
+          "value": "猫",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "食欲",
+          "op": "==",
+          "value": "下降",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "持续时长",
+          "op": "==",
+          "value": "超过3天",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "精神状态",
+          "op": "==",
+          "value": "萎靡",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "结论:猫慢性肾病疑似",
+          "value": "猫慢性肾病疑似",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级:就医",
+          "value": "就医",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议·PET-15",
+          "value": "老年猫高发；建议做血常规、生化与尿检，日常控制磷摄入并保证饮水。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.79,
+      "priority": 8,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "鉴别诊断",
+        "宠物健康"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "PET-18",
+      "name": "猫瘟(泛白细胞减少症)疑似",
+      "conditions": [
+        {
+          "key": "物种",
+          "op": "==",
+          "value": "猫",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "症状",
+          "op": "contains",
+          "value": "呕吐",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "症状",
+          "op": "contains",
+          "value": "腹泻",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "症状",
+          "op": "contains",
+          "value": "发热",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "结论:猫瘟(泛白细胞减少症)疑似",
+          "value": "猫瘟(泛白细胞减少症)疑似",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级:紧急就医",
+          "value": "紧急就医",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议·PET-18",
+          "value": "高度传染且致死率高；立即隔离、消毒环境，送医做白细胞计数与抗原检测。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.93,
+      "priority": 15,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "鉴别诊断",
+        "宠物健康"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "PET-21",
+      "name": "猫便秘/巨结肠倾向",
+      "conditions": [
+        {
+          "key": "物种",
+          "op": "==",
+          "value": "猫",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "症状",
+          "op": "contains",
+          "value": "排便困难",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "症状",
+          "op": "contains",
+          "value": "呕吐",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "结论:便秘/巨结肠倾向",
+          "value": "便秘/巨结肠倾向",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级:就医",
+          "value": "就医",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议·PET-21",
+          "value": "增加饮水与膳食纤维，观察排便频率；超过 48 小时未排便需就医灌肠评估。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.8,
+      "priority": 9,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "鉴别诊断",
+        "宠物健康"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "PET-04",
+      "name": "犬细小病毒疑似",
+      "conditions": [
+        {
+          "key": "物种",
+          "op": "==",
+          "value": "狗",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "症状",
+          "op": "contains",
+          "value": "呕吐",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "症状",
+          "op": "contains",
+          "value": "腹泻",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "症状",
+          "op": "contains",
+          "value": "便血",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "精神状态",
+          "op": "==",
+          "value": "萎靡",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "结论:犬细小病毒疑似",
+          "value": "犬细小病毒疑似",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级:紧急就医",
+          "value": "紧急就医",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议·PET-04",
+          "value": "细小致死率高；立即隔离、禁食禁水并送医做抗原检测与输液治疗。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.95,
+      "priority": 18,
+      "description": "幼犬高危，呕吐+腹泻+便血+沉郁",
+      "enabled": true,
+      "tags": [
+        "鉴别诊断",
+        "宠物健康"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "PET-05",
+      "name": "犬急性出血性肠胃炎",
+      "conditions": [
+        {
+          "key": "物种",
+          "op": "==",
+          "value": "狗",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "症状",
+          "op": "contains",
+          "value": "便血",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "症状",
+          "op": "contains",
+          "value": "呕吐",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "持续时长",
+          "op": "==",
+          "value": "少于1天",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "结论:急性出血性肠胃炎",
+          "value": "急性出血性肠胃炎",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级:就医",
+          "value": "就医",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议·PET-05",
+          "value": "禁食 4 小时并尽快就医，带上新鲜粪便样本以便化验。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.85,
+      "priority": 11,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "鉴别诊断",
+        "宠物健康"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "PET-06",
+      "name": "犬饮食不当/抢食性呕吐",
+      "conditions": [
+        {
+          "key": "物种",
+          "op": "==",
+          "value": "狗",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "症状",
+          "op": "contains",
+          "value": "呕吐",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "持续时长",
+          "op": "==",
+          "value": "少于1天",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "精神状态",
+          "op": "==",
+          "value": "活泼",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "结论:饮食不当/抢食性呕吐",
+          "value": "饮食不当/抢食性呕吐",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级:观察",
+          "value": "观察",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议·PET-06",
+          "value": "暂停喂食 4 小时，之后少量清淡饮食；使用慢食碗，避免饭后剧烈运动。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.78,
+      "priority": 5,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "鉴别诊断",
+        "宠物健康"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "PET-10",
+      "name": "犬瘟热疑似",
+      "conditions": [
+        {
+          "key": "物种",
+          "op": "==",
+          "value": "狗",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "症状",
+          "op": "contains",
+          "value": "发热",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "症状",
+          "op": "contains",
+          "value": "咳嗽",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "症状",
+          "op": "contains",
+          "value": "眼睛分泌物",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "精神状态",
+          "op": "==",
+          "value": "萎靡",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "结论:犬瘟热疑似",
+          "value": "犬瘟热疑似",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级:紧急就医",
+          "value": "紧急就医",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议·PET-10",
+          "value": "犬瘟致死率高；立即隔离并就医，检测犬瘟抗原、评估神经症状。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.93,
+      "priority": 16,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "鉴别诊断",
+        "宠物健康"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "PET-11",
+      "name": "犬窝咳(传染性支气管炎)",
+      "conditions": [
+        {
+          "key": "物种",
+          "op": "==",
+          "value": "狗",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "症状",
+          "op": "contains",
+          "value": "咳嗽",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "精神状态",
+          "op": "==",
+          "value": "活泼",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "食欲",
+          "op": "==",
+          "value": "正常",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "结论:犬窝咳(传染性支气管炎)",
+          "value": "犬窝咳(传染性支气管炎)",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级:就医",
+          "value": "就医",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议·PET-11",
+          "value": "避免犬只聚集，佩戴胸背代替颈圈；就医评估是否需要抗感染与雾化。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.84,
+      "priority": 9,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "鉴别诊断",
+        "宠物健康"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "PET-22",
+      "name": "犬关节/骨科问题",
+      "conditions": [
+        {
+          "key": "物种",
+          "op": "==",
+          "value": "狗",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "症状",
+          "op": "contains",
+          "value": "跛行",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "结论:关节/骨科问题",
+          "value": "关节/骨科问题",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级:就医",
+          "value": "就医",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议·PET-22",
+          "value": "限制运动并观察是否负重；建议 X 光检查，控制体重减轻关节负担。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.76,
+      "priority": 7,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "鉴别诊断",
+        "宠物健康"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "PET-07",
+      "name": "长期食欲废绝",
+      "conditions": [
+        {
+          "key": "食欲",
+          "op": "==",
+          "value": "废绝",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "持续时长",
+          "op": "==",
+          "value": "超过3天",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "结论:长期食欲废绝",
+          "value": "长期食欲废绝",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级:就医",
+          "value": "就医",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议·PET-07",
+          "value": "猫长期不食易诱发脂肪肝；请尽快就医排查口腔、肝肾与感染因素。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.88,
+      "priority": 12,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "鉴别诊断",
+        "宠物健康"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "PET-08",
+      "name": "严重感染/全身炎症风险",
+      "conditions": [
+        {
+          "key": "症状",
+          "op": "contains",
+          "value": "发热",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "精神状态",
+          "op": "==",
+          "value": "极度沉郁",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "结论:严重感染/全身炎症风险",
+          "value": "严重感染/全身炎症风险",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级:紧急就医",
+          "value": "紧急就医",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议·PET-08",
+          "value": "高热合并精神极度沉郁提示重症；测量肛温并立即送医，切勿自行喂退烧药。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.95,
+      "priority": 18,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "鉴别诊断",
+        "宠物健康"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "PET-12",
+      "name": "真菌/螨虫性皮肤病",
+      "conditions": [
+        {
+          "key": "症状",
+          "op": "contains",
+          "value": "皮肤病",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "持续时长",
+          "op": "==",
+          "value": "1-3天",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "结论:真菌/螨虫性皮肤病",
+          "value": "真菌/螨虫性皮肤病",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级:就医",
+          "value": "就医",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议·PET-12",
+          "value": "做伍德氏灯与皮肤刮片检查；环境消毒，避免自行使用人用激素药膏。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.8,
+      "priority": 8,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "鉴别诊断",
+        "宠物健康"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "PET-13",
+      "name": "耳螨感染",
+      "conditions": [
+        {
+          "key": "症状",
+          "op": "contains",
+          "value": "耳螨",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "结论:耳螨感染",
+          "value": "耳螨感染",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级:就医",
+          "value": "就医",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议·PET-13",
+          "value": "耳道镜检确认后使用宠物专用滴耳液；不要用棉签深入耳道，多宠家庭需同步治疗。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.9,
+      "priority": 10,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "鉴别诊断",
+        "宠物健康"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "PET-14",
+      "name": "肠道寄生虫",
+      "conditions": [
+        {
+          "key": "症状",
+          "op": "contains",
+          "value": "寄生虫",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "食欲",
+          "op": "==",
+          "value": "下降",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "结论:肠道寄生虫",
+          "value": "肠道寄生虫",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级:就医",
+          "value": "就医",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议·PET-14",
+          "value": "采集粪便做虫卵检查，按体重规范驱虫；之后每月定期预防。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.86,
+      "priority": 9,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "鉴别诊断",
+        "宠物健康"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "PET-16",
+      "name": "呼吸困难(急症)",
+      "conditions": [
+        {
+          "key": "症状",
+          "op": "contains",
+          "value": "呼吸困难",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "结论:呼吸困难(急症)",
+          "value": "呼吸困难(急症)",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级:紧急就医",
+          "value": "紧急就医",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议·PET-16",
+          "value": "立即送医！途中保持安静通风、减少搬动，切勿强行灌药或捂住口鼻。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.97,
+      "priority": 22,
+      "description": "任何物种的呼吸窘迫都属于急症",
+      "enabled": true,
+      "tags": [
+        "鉴别诊断",
+        "宠物健康"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "PET-17",
+      "name": "抽搐/癫痫发作",
+      "conditions": [
+        {
+          "key": "症状",
+          "op": "contains",
+          "value": "抽搐",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "结论:抽搐/癫痫发作",
+          "value": "抽搐/癫痫发作",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级:紧急就医",
+          "value": "紧急就医",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议·PET-17",
+          "value": "移开周围硬物防摔伤，记录发作持续时间与表现，立即就医排查中毒/低血糖/癫痫。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.95,
+      "priority": 20,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "鉴别诊断",
+        "宠物健康"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "PET-19",
+      "name": "饮食性软便",
+      "conditions": [
+        {
+          "key": "症状",
+          "op": "contains",
+          "value": "腹泻",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "持续时长",
+          "op": "==",
+          "value": "少于1天",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "精神状态",
+          "op": "==",
+          "value": "活泼",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "食欲",
+          "op": "==",
+          "value": "正常",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "结论:饮食性软便",
+          "value": "饮食性软便",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级:观察",
+          "value": "观察",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议·PET-19",
+          "value": "暂停零食与换粮，给予易消化的处方粮；观察 24 小时，持续腹泻请就医。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.77,
+      "priority": 5,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "鉴别诊断",
+        "宠物健康"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "PET-20",
+      "name": "过敏性/异物性皮炎",
+      "conditions": [
+        {
+          "key": "症状",
+          "op": "contains",
+          "value": "皮肤病",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "症状",
+          "op": "contains",
+          "value": "瘙痒",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "结论:过敏性/异物性皮炎",
+          "value": "过敏性/异物性皮炎",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级:就医",
+          "value": "就医",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议·PET-20",
+          "value": "排查新食物、洗涤剂与草花粉；保持皮肤干燥，就医明确过敏原再用药。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.78,
+      "priority": 7,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "鉴别诊断",
+        "宠物健康"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "PET-23",
+      "name": "短期应激反应",
+      "conditions": [
+        {
+          "key": "精神状态",
+          "op": "==",
+          "value": "萎靡",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "食欲",
+          "op": "==",
+          "value": "下降",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "持续时长",
+          "op": "==",
+          "value": "少于1天",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "结论:短期应激反应",
+          "value": "短期应激反应",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级:观察",
+          "value": "观察",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议·PET-23",
+          "value": "提供安静隐蔽的环境、减少打扰；48 小时未恢复或加重请就医。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.7,
+      "priority": 4,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "鉴别诊断",
+        "宠物健康"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "PET-24",
+      "name": "误食异物/中毒疑似",
+      "conditions": [
+        {
+          "key": "症状",
+          "op": "contains",
+          "value": "流口水",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "症状",
+          "op": "contains",
+          "value": "呕吐",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "结论:误食异物/中毒疑似",
+          "value": "误食异物/中毒疑似",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级:紧急就医",
+          "value": "紧急就医",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议·PET-24",
+          "value": "保留呕吐物或可疑物样本，记录误食时间；催吐须遵医嘱，立即送医。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.9,
+      "priority": 17,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "鉴别诊断",
+        "宠物健康"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "PET-EGG-01",
+      "name": "【隐藏】SOLCAT 星际喵星人",
+      "conditions": [
+        {
+          "key": "彩蛋关键词",
+          "op": "==",
+          "value": "solcat喵",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "结论:SOLCAT 星际喵星人",
+          "value": "SOLCAT 星际喵星人",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级:娱乐",
+          "value": "娱乐",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议·PET-EGG-01",
+          "value": "隐藏结论已解锁：喵星能量核心稳定，建议投罐头三枚、顺毛七次。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.99,
+      "priority": 99,
+      "description": "输入暗号 solcat喵 解锁",
+      "enabled": true,
+      "tags": [
+        "鉴别诊断",
+        "宠物健康"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "PET-EGG-02",
+      "name": "【隐藏】开发者模式",
+      "conditions": [
+        {
+          "key": "开发者模式",
+          "op": "true",
+          "value": true,
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "结论:SOLCAT 开发者模式",
+          "value": "SOLCAT 开发者模式",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级:娱乐",
+          "value": "娱乐",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议·PET-EGG-02",
+          "value": "Konami 秘籍生效：全部规则与推理轨迹已展开。推理，是一件很酷的事。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.99,
+      "priority": 98,
+      "description": "Konami ↑↑↓↓←→←→BA 解锁",
+      "enabled": true,
+      "tags": [
+        "鉴别诊断",
+        "宠物健康"
+      ],
+      "fire_count": 0
+    }
+  ],
+  "egg": "SOLCAT-ES-2K26"
+}
