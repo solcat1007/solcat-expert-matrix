@@ -1,0 +1,1427 @@
+{
+  "name": "咖啡冲煮诊断专家系统",
+  "description": "基于 MYCIN 置信度的冲煮参数推理 · 26 条产生式规则",
+  "version": "2.1",
+  "author": "SOLCAT Expert Systems Lab",
+  "rules": [
+    {
+      "id": "CF-01",
+      "name": "浅烘手冲",
+      "conditions": [
+        {
+          "key": "烘焙",
+          "op": "contains",
+          "value": "浅烘",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "器具",
+          "op": "contains",
+          "value": "手冲V60",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "浅烘手冲方案",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:浅烘手冲方案",
+          "value": "浅烘手冲方案",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#CF-01",
+          "value": "浅烘豆用 92–94℃ 水温、中细研磨、粉水比 1:15，分段注水萃取 2:00–2:30，突出花果香与明亮酸质。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.93,
+      "priority": 26,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "标准方案",
+        "CF-01"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "CF-02",
+      "name": "深烘手冲",
+      "conditions": [
+        {
+          "key": "烘焙",
+          "op": "contains",
+          "value": "深烘",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "器具",
+          "op": "contains",
+          "value": "手冲V60",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "深烘手冲方案",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:深烘手冲方案",
+          "value": "深烘手冲方案",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#CF-02",
+          "value": "深烘豆用 85–88℃ 低温、中粗研磨、粉水比 1:15–1:16，避免过萃发苦，突出醇厚与巧克力感。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.91,
+      "priority": 25,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "CF-02",
+        "标准方案"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "CF-03",
+      "name": "意式浓缩",
+      "conditions": [
+        {
+          "key": "器具",
+          "op": "contains",
+          "value": "意式机",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "意式浓缩",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:意式浓缩",
+          "value": "意式浓缩",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#CF-03",
+          "value": "意式用细研磨、92℃、粉水比 1:2，25–30 秒萃取 25–30ml，观察流速与油脂（Crema）调整研磨。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.95,
+      "priority": 32,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "进阶方案",
+        "CF-03"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "CF-04",
+      "name": "法压壶",
+      "conditions": [
+        {
+          "key": "器具",
+          "op": "contains",
+          "value": "法压壶",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "法压壶冲煮",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:法压壶冲煮",
+          "value": "法压壶冲煮",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#CF-04",
+          "value": "法压用粗研磨、92℃、粉水比 1:15，浸泡 4 分钟后缓慢下压，避免搅拌过度和久泡产生苦涩。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.9,
+      "priority": 24,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "CF-04",
+        "标准方案"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "CF-05",
+      "name": "冷萃",
+      "conditions": [
+        {
+          "key": "器具",
+          "op": "contains",
+          "value": "冷萃",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "冷萃咖啡",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:冷萃咖啡",
+          "value": "冷萃咖啡",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#CF-05",
+          "value": "冷萃用中粗研磨、粉水比 1:12–1:15，冷水浸泡 12–16 小时冷藏，口感顺滑低酸，饮用可兑水稀释。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.92,
+      "priority": 26,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "标准方案",
+        "CF-05"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "CF-06",
+      "name": "摩卡壶",
+      "conditions": [
+        {
+          "key": "器具",
+          "op": "contains",
+          "value": "摩卡壶",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "摩卡壶冲煮",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:摩卡壶冲煮",
+          "value": "摩卡壶冲煮",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#CF-06",
+          "value": "摩卡壶用中细研磨、粉水比约 1:10，中小火加热至咖啡涌出即离火，避免大火烧焦产生焦苦味。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.88,
+      "priority": 22,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "标准方案",
+        "CF-06"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "CF-07",
+      "name": "爱乐压",
+      "conditions": [
+        {
+          "key": "器具",
+          "op": "contains",
+          "value": "爱乐压",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "爱乐压冲煮",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:爱乐压冲煮",
+          "value": "爱乐压冲煮",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#CF-07",
+          "value": "爱乐压用中细研磨、粉水比 1:14、85–92℃，浸泡 1–2 分钟后缓慢压滤，可玩转多种参数。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.87,
+      "priority": 21,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "CF-07",
+        "标准方案"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "CF-08",
+      "name": "花果香偏好",
+      "conditions": [
+        {
+          "key": "风味偏好",
+          "op": "contains",
+          "value": "花果香",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "烘焙",
+          "op": "contains",
+          "value": "浅烘",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "花果香风味",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:花果香风味",
+          "value": "花果香风味",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#CF-08",
+          "value": "选择埃塞俄比亚等浅烘豆，用手冲、92℃ 水温、较快流速，突出花香与柑橘调，避免深烘掩盖风味。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.89,
+      "priority": 23,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "CF-08",
+        "标准方案"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "CF-09",
+      "name": "醇厚低酸",
+      "conditions": [
+        {
+          "key": "风味偏好",
+          "op": "contains",
+          "value": "醇厚低酸",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "醇厚低酸风味",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:醇厚低酸风味",
+          "value": "醇厚低酸风味",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#CF-09",
+          "value": "选深烘或中深烘豆，用法压或意式，降低水温至 88℃，粉水比略浓（1:14），突出Body与甜感。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.9,
+      "priority": 24,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "CF-09",
+        "标准方案"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "CF-10",
+      "name": "果酸明亮",
+      "conditions": [
+        {
+          "key": "风味偏好",
+          "op": "contains",
+          "value": "果酸明亮",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "明亮果酸",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:明亮果酸",
+          "value": "明亮果酸",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#CF-10",
+          "value": "选肯尼亚等浅烘高酸豆，水温 93–94℃、稍粗研磨缩短萃取，突出黑加仑/柑橘的明亮酸质。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.88,
+      "priority": 22,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "CF-10",
+        "标准方案"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "CF-11",
+      "name": "坚果巧克力",
+      "conditions": [
+        {
+          "key": "风味偏好",
+          "op": "contains",
+          "value": "坚果巧克力",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "坚果巧克力风味",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:坚果巧克力风味",
+          "value": "坚果巧克力风味",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#CF-11",
+          "value": "选巴西/哥伦比亚中深烘豆，用 88–90℃ 水温、粉水比 1:15，平衡萃取带出坚果与可可甜感。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.87,
+      "priority": 21,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "标准方案",
+        "CF-11"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "CF-12",
+      "name": "研磨过细修正",
+      "conditions": [
+        {
+          "key": "研磨",
+          "op": "==",
+          "value": "细",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "器具",
+          "op": "contains",
+          "value": "手冲V60",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "过萃修正",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:过萃修正",
+          "value": "过萃修正",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#CF-12",
+          "value": "若咖啡苦涩、流速慢，说明研磨过细或水温过高导致过萃，应调粗研磨 1–2 格或降低水温 2℃。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.91,
+      "priority": 27,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "进阶方案",
+        "CF-12"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "CF-13",
+      "name": "研磨过粗修正",
+      "conditions": [
+        {
+          "key": "研磨",
+          "op": "==",
+          "value": "粗",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "萃取时间",
+          "op": "<=",
+          "value": 90,
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "欠萃修正",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:欠萃修正",
+          "value": "欠萃修正",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#CF-13",
+          "value": "若咖啡酸涩寡淡、流速快，说明研磨过粗或时间不足导致欠萃，应调细研磨或延长萃取时间。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.9,
+      "priority": 26,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "进阶方案",
+        "CF-13"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "CF-14",
+      "name": "干净平衡",
+      "conditions": [
+        {
+          "key": "风味偏好",
+          "op": "contains",
+          "value": "干净平衡",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "干净平衡风味",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:干净平衡风味",
+          "value": "干净平衡风味",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#CF-14",
+          "value": "用手冲 V60、中烘豆、1:15 粉水比、92℃ 水温，注意均匀注水与水路稳定，得到干净明亮的杯感。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.86,
+      "priority": 20,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "CF-14",
+        "标准方案"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "CF-15",
+      "name": "水温选择",
+      "conditions": [
+        {
+          "key": "水温档",
+          "op": "==",
+          "value": "90-93℃",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "水温控制",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:水温控制",
+          "value": "水温控制",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "快速建议",
+          "cf": 0.82,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#CF-15",
+          "value": "浅烘用高温（93℃）激发风味，深烘用低温（88℃）抑制苦味，中烘居中 90–92℃。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.88,
+      "priority": 20,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "快速建议",
+        "CF-15"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "CF-16",
+      "name": "粉水比浓淡",
+      "conditions": [
+        {
+          "key": "粉水比",
+          "op": ">=",
+          "value": 15,
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "粉水比调整",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:粉水比调整",
+          "value": "粉水比调整",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "快速建议",
+          "cf": 0.82,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#CF-16",
+          "value": "粉水比 1:15 为标准，1:12–1:14 偏浓（醇厚），1:16–1:18 偏淡（清爽），按口味微调。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.85,
+      "priority": 18,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "CF-16",
+        "快速建议"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "CF-17",
+      "name": "中烘百搭",
+      "conditions": [
+        {
+          "key": "烘焙",
+          "op": "contains",
+          "value": "中烘",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "中烘通用",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:中烘通用",
+          "value": "中烘通用",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "快速建议",
+          "cf": 0.82,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#CF-17",
+          "value": "中烘豆风味平衡，手冲/法压/意式皆宜，水温 90–92℃、粉水比 1:15，适合日常与入门。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.84,
+      "priority": 17,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "CF-17",
+        "快速建议"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "CF-18",
+      "name": "萃取时间监控",
+      "conditions": [
+        {
+          "key": "萃取时间",
+          "op": ">=",
+          "value": 120,
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "萃取时间",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:萃取时间",
+          "value": "萃取时间",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#CF-18",
+          "value": "手冲控制 2:00–2:30，意式 25–30s，法压 4min，冷萃 12h+；时间是判断萃取是否合适的关键指标。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.89,
+      "priority": 23,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "进阶方案",
+        "CF-18"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "CF-19",
+      "name": "新鲜度",
+      "conditions": [
+        {
+          "key": "器具",
+          "op": "contains",
+          "value": "手冲V60",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "咖啡豆新鲜度",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:咖啡豆新鲜度",
+          "value": "咖啡豆新鲜度",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "快速建议",
+          "cf": 0.82,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#CF-19",
+          "value": "咖啡豆建议烘焙后 7 天–2 个月内饮用，现磨现冲，研磨后 15 分钟内使用风味最佳。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.86,
+      "priority": 19,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "CF-19",
+        "快速建议"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "CF-20",
+      "name": "水质影响",
+      "conditions": [
+        {
+          "key": "器具",
+          "op": "contains",
+          "value": "手冲V60",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "冲煮水质",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:冲煮水质",
+          "value": "冲煮水质",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "快速建议",
+          "cf": 0.82,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#CF-20",
+          "value": "水质决定风味清晰度，用过滤水或矿泉水（TDS 50–150ppm），避免蒸馏水（过软）与硬水。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.85,
+      "priority": 18,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "快速建议",
+        "CF-20"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "CF-21",
+      "name": "意式流速过快",
+      "conditions": [
+        {
+          "key": "器具",
+          "op": "contains",
+          "value": "意式机",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "萃取时间",
+          "op": "<=",
+          "value": 20,
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "意式萃取不足（流速过快）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:意式萃取不足（流速过快）",
+          "value": "意式萃取不足（流速过快）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#CF-21",
+          "value": "意式以 25–30 秒出 25–30ml 为基准；若 20 秒内流完且味道尖酸稀薄，说明研磨过粗、粉量不足或存在通道效应：调细研磨 1–2 格、粉量提到 18g 并均匀布粉压平。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.9,
+      "priority": 31,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "进阶方案",
+        "CF-21"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "CF-22",
+      "name": "意式流速过慢",
+      "conditions": [
+        {
+          "key": "器具",
+          "op": "contains",
+          "value": "意式机",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "萃取时间",
+          "op": ">=",
+          "value": 40,
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "意式过萃（流速过慢）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:意式过萃（流速过慢）",
+          "value": "意式过萃（流速过慢）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#CF-22",
+          "value": "意式超过 40 秒仍缓慢滴滤、口感焦苦干涩，是研磨过细或粉量过多导致过萃：调粗研磨、减少粉量或略降水温，把时间拉回 25–30 秒区间。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.91,
+      "priority": 31,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "进阶方案",
+        "CF-22"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "CF-23",
+      "name": "深烘高温过萃",
+      "conditions": [
+        {
+          "key": "烘焙",
+          "op": "contains",
+          "value": "深烘",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "水温档",
+          "op": "==",
+          "value": "94-96℃",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "深烘豆高温过萃",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:深烘豆高温过萃",
+          "value": "深烘豆高温过萃",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#CF-23",
+          "value": "深烘豆本就易溶出，配 94–96℃ 高温容易发苦发涩、甜感尽失：把水温降到 85–88℃，用中粗研磨并缩短萃取，突出焦糖与可可的醇厚甜感。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.89,
+      "priority": 28,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "CF-23",
+        "进阶方案"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "CF-24",
+      "name": "摩卡壶焦苦",
+      "conditions": [
+        {
+          "key": "器具",
+          "op": "contains",
+          "value": "摩卡壶",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "研磨",
+          "op": "==",
+          "value": "细",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "摩卡壶焦苦",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:摩卡壶焦苦",
+          "value": "摩卡壶焦苦",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#CF-24",
+          "value": "摩卡壶用细研磨易堵筛孔、受热不均产生焦苦味：改中细偏粗研磨、粉水比约 1:10，水开后转小火，咖啡涌出带金色泡沫即离火，必要时垫隔热垫防糊底。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.86,
+      "priority": 24,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "CF-24",
+        "标准方案"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "CF-25",
+      "name": "粉水比过浓",
+      "conditions": [
+        {
+          "key": "粉水比",
+          "op": "<=",
+          "value": 12,
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "浓度过高需稀释",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:浓度过高需稀释",
+          "value": "浓度过高需稀释",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "快速建议",
+          "cf": 0.82,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#CF-25",
+          "value": "粉水比 1:10–1:12 属于高浓度（接近意式 / 冰拿铁基底），直接饮用会厚重逼仄：可兑热水或加冰稀释到 1:14–1:16，或改作奶咖基底使用。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.84,
+      "priority": 19,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "CF-25",
+        "快速建议"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "CF-EGG",
+      "name": "SOLCAT 咖啡（彩蛋）",
+      "conditions": [
+        {
+          "key": "关键词",
+          "op": "contains",
+          "value": "solcat咖啡",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "SOLCAT咖啡（传说级）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:SOLCAT咖啡（传说级）",
+          "value": "SOLCAT咖啡（传说级）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "彩蛋模式",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#CF-EGG",
+          "value": "恭喜解锁隐藏配方：SOLCAT 特调 —— 一份好奇、两份耐心、三份分享，冲出传说级好心情。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        },
+        {
+          "key": "彩蛋",
+          "value": "🏆 隐藏彩蛋已解锁：SOLCAT 咖啡 —— 生活就像一杯手冲，值得慢慢品。",
+          "cf": 1.0,
+          "action_type": "assert"
+        }
+      ],
+      "cf": 0.99,
+      "priority": 999,
+      "description": "隐藏彩蛋：输入 solcat咖啡 触发",
+      "enabled": true,
+      "tags": [
+        "彩蛋模式",
+        "CF-EGG"
+      ],
+      "fire_count": 0
+    }
+  ],
+  "egg": "SOLCAT-BREW-2K26",
+  "fact_config": {
+    "multi": [
+      {
+        "key": "器具",
+        "label": "冲煮器具（可多选）",
+        "options": [
+          "手冲V60",
+          "法压壶",
+          "意式机",
+          "摩卡壶",
+          "冷萃",
+          "爱乐压"
+        ]
+      },
+      {
+        "key": "烘焙",
+        "label": "烘焙程度",
+        "options": [
+          "浅烘",
+          "中烘",
+          "深烘"
+        ]
+      },
+      {
+        "key": "风味偏好",
+        "label": "风味偏好（可多选）",
+        "options": [
+          "花果香",
+          "坚果巧克力",
+          "果酸明亮",
+          "醇厚低酸",
+          "干净平衡"
+        ]
+      }
+    ],
+    "single": [
+      {
+        "key": "研磨",
+        "label": "研磨粗细",
+        "options": [
+          "细",
+          "中细",
+          "中",
+          "中粗",
+          "粗"
+        ]
+      },
+      {
+        "key": "水温档",
+        "label": "水温",
+        "options": [
+          "85-88℃",
+          "90-93℃",
+          "94-96℃"
+        ]
+      }
+    ],
+    "number": [
+      {
+        "key": "粉水比",
+        "label": "粉水比（1:x）",
+        "min": 10,
+        "max": 20
+      },
+      {
+        "key": "萃取时间",
+        "label": "萃取时间（秒）",
+        "min": 15,
+        "max": 600
+      }
+    ],
+    "text": [
+      {
+        "key": "关键词",
+        "label": "特殊关键词（可选）",
+        "placeholder": "有线索就填…"
+      }
+    ],
+    "demo": {
+      "器具": [
+        "手冲V60"
+      ],
+      "烘焙": [
+        "浅烘"
+      ],
+      "风味偏好": [
+        "花果香",
+        "果酸明亮"
+      ],
+      "研磨": "中细",
+      "水温档": "90-93℃",
+      "粉水比": 15,
+      "萃取时间": 150
+    }
+  },
+  "level_cf": {
+    "快速建议": 0.82,
+    "标准方案": 0.9,
+    "进阶方案": 0.96,
+    "彩蛋模式": 1.0
+  }
+}
