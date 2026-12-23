@@ -1,0 +1,1163 @@
+{
+  "name": "外语学习诊断专家系统",
+  "description": "基于 MYCIN 置信度的语言学习路径推理 · 20+ 产生式规则",
+  "version": "2.1",
+  "author": "SOLCAT Expert Systems Lab",
+  "rules": [
+    {
+      "id": "LA-01",
+      "name": "英语零基础起步",
+      "conditions": [
+        {
+          "key": "目标语言",
+          "op": "contains",
+          "value": "英语",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "水平",
+          "op": "==",
+          "value": "零基础",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "英语入门路径",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:英语入门路径",
+          "value": "英语入门路径",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#LA-01",
+          "value": "零基础先掌握音标与自然拼读，用高频 1000 词 + 简单语法（时态/句型）打底，每天 20 分钟听力磨耳朵。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.92,
+      "priority": 22,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "标准方案",
+        "LA-01"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "LA-02",
+      "name": "日语五十音",
+      "conditions": [
+        {
+          "key": "目标语言",
+          "op": "contains",
+          "value": "日语",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "水平",
+          "op": "==",
+          "value": "零基础",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "日语入门",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:日语入门",
+          "value": "日语入门",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#LA-02",
+          "value": "先攻克五十音图（平假名/片假名），配合《新编日语》或 App，注意发音与书写，再进入基础语法。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.94,
+      "priority": 24,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "标准方案",
+        "LA-02"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "LA-03",
+      "name": "应试考证",
+      "conditions": [
+        {
+          "key": "目的",
+          "op": "contains",
+          "value": "应试考证",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "考证备考",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:考证备考",
+          "value": "考证备考",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#LA-03",
+          "value": "明确考试题型与词汇大纲，制定倒推计划，真题为主、模拟为辅，每周一次模考复盘错题。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.93,
+      "priority": 28,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "进阶方案",
+        "LA-03"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "LA-04",
+      "name": "职场英语",
+      "conditions": [
+        {
+          "key": "目的",
+          "op": "contains",
+          "value": "职场工作",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "目标语言",
+          "op": "contains",
+          "value": "英语",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "职场英语",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:职场英语",
+          "value": "职场英语",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#LA-04",
+          "value": "聚焦行业词汇与场景表达（邮件/会议/汇报），用影子跟读练口语流利度，准备 30 秒自我介绍。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.91,
+      "priority": 26,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "进阶方案",
+        "LA-04"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "LA-05",
+      "name": "听力薄弱",
+      "conditions": [
+        {
+          "key": "弱项",
+          "op": "contains",
+          "value": "听力",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "听力突破",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:听力突破",
+          "value": "听力突破",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#LA-05",
+          "value": "采用精听（逐句听写）+ 泛听结合，从慢速材料起步，每天 15 分钟，注意连读弱读等语音现象。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.92,
+      "priority": 27,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "进阶方案",
+        "LA-05"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "LA-06",
+      "name": "口语开口",
+      "conditions": [
+        {
+          "key": "弱项",
+          "op": "contains",
+          "value": "口语",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "口语突破",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:口语突破",
+          "value": "口语突破",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#LA-06",
+          "value": "用影子跟读 + 自言自语复述练口型，找语伴或语言交换 App 每周实战 2 次，不要怕犯错。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.9,
+      "priority": 25,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "进阶方案",
+        "LA-06"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "LA-07",
+      "name": "词汇记忆",
+      "conditions": [
+        {
+          "key": "弱项",
+          "op": "contains",
+          "value": "词汇",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "词汇记忆",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:词汇记忆",
+          "value": "词汇记忆",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#LA-07",
+          "value": "用词根词缀 + 间隔重复（Anki）记忆，每天 20 个新词 + 复习，结合例句语境而非孤立背单词。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.88,
+      "priority": 22,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "标准方案",
+        "LA-07"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "LA-08",
+      "name": "语法梳理",
+      "conditions": [
+        {
+          "key": "弱项",
+          "op": "contains",
+          "value": "语法",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "语法学习",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:语法学习",
+          "value": "语法学习",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#LA-08",
+          "value": "语法先搭框架（主谓宾时态）再补细节，用图表归纳，配合练习巩固，避免死记硬背规则。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.87,
+      "priority": 21,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "标准方案",
+        "LA-08"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "LA-09",
+      "name": "阅读原著",
+      "conditions": [
+        {
+          "key": "目的",
+          "op": "contains",
+          "value": "阅读原著",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "原著阅读",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:原著阅读",
+          "value": "原著阅读",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#LA-09",
+          "value": "选略低于当前水平的分级读物，每天读 15 分钟，遇到生词先猜义不影响理解就跳过，保持阅读节奏。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.89,
+      "priority": 23,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "标准方案",
+        "LA-09"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "LA-10",
+      "name": "影视歌曲",
+      "conditions": [
+        {
+          "key": "目的",
+          "op": "contains",
+          "value": "影视歌曲",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "影视歌曲学习",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:影视歌曲学习",
+          "value": "影视歌曲学习",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "快速建议",
+          "cf": 0.82,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#LA-10",
+          "value": "用带双语字幕的影视/歌曲，先无字幕看大意，再精听台词，跟唱模仿发音语调，寓教于乐。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.85,
+      "priority": 18,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "快速建议",
+        "LA-10"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "LA-11",
+      "name": "旅行速成",
+      "conditions": [
+        {
+          "key": "目的",
+          "op": "contains",
+          "value": "旅行",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "目标月数",
+          "op": "<=",
+          "value": 2,
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "旅行语言",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:旅行语言",
+          "value": "旅行语言",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "快速建议",
+          "cf": 0.82,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#LA-11",
+          "value": "出行前 1–2 个月掌握 100 句高频场景用语（问路/点餐/购物），用短语手册 + 翻译 App 应急。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.86,
+      "priority": 20,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "快速建议",
+        "LA-11"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "LA-12",
+      "name": "韩语入门",
+      "conditions": [
+        {
+          "key": "目标语言",
+          "op": "contains",
+          "value": "韩语",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "水平",
+          "op": "==",
+          "value": "零基础",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "韩语入门",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:韩语入门",
+          "value": "韩语入门",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#LA-12",
+          "value": "先学韩文（谚文）字母，发音规则较规律约 1 周可掌握，再学敬语体系与基础词尾变化。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.91,
+      "priority": 23,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "标准方案",
+        "LA-12"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "LA-13",
+      "name": "法语入门",
+      "conditions": [
+        {
+          "key": "目标语言",
+          "op": "contains",
+          "value": "法语",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "法语入门",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:法语入门",
+          "value": "法语入门",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#LA-13",
+          "value": "先学发音与联诵规则，注意阴阳性名词，用《法语渐进》打基础，每天跟读录音纠正语音。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.9,
+      "priority": 22,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "标准方案",
+        "LA-13"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "LA-14",
+      "name": "德语学习",
+      "conditions": [
+        {
+          "key": "目标语言",
+          "op": "contains",
+          "value": "德语",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "德语入门",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:德语入门",
+          "value": "德语入门",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#LA-14",
+          "value": "德语名词三性（阴/阳/中）与四格是重点，先掌握发音与基本句型，用系统教材循序渐进。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.89,
+      "priority": 21,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "标准方案",
+        "LA-14"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "LA-15",
+      "name": "西班牙语",
+      "conditions": [
+        {
+          "key": "目标语言",
+          "op": "contains",
+          "value": "西班牙语",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "西语入门",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:西语入门",
+          "value": "西语入门",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#LA-15",
+          "value": "西语发音规则简单、拼读一致，先掌握动词变位与名词性数配合，用《现代西班牙语》起步。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.88,
+      "priority": 20,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "标准方案",
+        "LA-15"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "LA-16",
+      "name": "碎片时间",
+      "conditions": [
+        {
+          "key": "每日时长",
+          "op": "==",
+          "value": "少于30分钟",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "碎片化学习",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:碎片化学习",
+          "value": "碎片化学习",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "快速建议",
+          "cf": 0.82,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#LA-16",
+          "value": "每天少于 30 分钟时，用 App 做 10 分钟词汇 + 10 分钟听力，重在高频重复与坚持。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.84,
+      "priority": 17,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "快速建议",
+        "LA-16"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "LA-17",
+      "name": "长期规划",
+      "conditions": [
+        {
+          "key": "目标月数",
+          "op": ">=",
+          "value": 6,
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "长期学习规划",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:长期学习规划",
+          "value": "长期学习规划",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#LA-17",
+          "value": "设定可达成的阶段目标（如 3 个月过初级），每周复盘进度，输入（听读）与输出（说写）各占一半。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.87,
+      "priority": 21,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "标准方案",
+        "LA-17"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "LA-18",
+      "name": "儿童启蒙",
+      "conditions": [
+        {
+          "key": "年龄",
+          "op": "<=",
+          "value": 10,
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "儿童外语启蒙",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:儿童外语启蒙",
+          "value": "儿童外语启蒙",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#LA-18",
+          "value": "儿童以听说为主、玩中学，用儿歌/绘本/动画培养语感，不急于读写与语法，保护兴趣。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.86,
+      "priority": 20,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "标准方案",
+        "LA-18"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "LA-19",
+      "name": "沉浸环境",
+      "conditions": [
+        {
+          "key": "水平",
+          "op": "==",
+          "value": "中级",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "沉浸式学习",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:沉浸式学习",
+          "value": "沉浸式学习",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#LA-19",
+          "value": "把手机/社媒语言设为目标语言，加入语言社群，每天用目标语言思考 5 分钟，创造微沉浸环境。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.88,
+      "priority": 22,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "进阶方案",
+        "LA-19"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "LA-20",
+      "name": "写作训练",
+      "conditions": [
+        {
+          "key": "弱项",
+          "op": "contains",
+          "value": "写作",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "写作提升",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:写作提升",
+          "value": "写作提升",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "快速建议",
+          "cf": 0.82,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#LA-20",
+          "value": "从写日记/短文开始，用简单句表达清楚，借助语法检查工具，找人批改，积累常用句型模板。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.85,
+      "priority": 18,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "快速建议",
+        "LA-20"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "LA-EGG",
+      "name": "SOLCAT 法语（彩蛋）",
+      "conditions": [
+        {
+          "key": "关键词",
+          "op": "contains",
+          "value": "solcat法语",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "SOLCAT法语（传说级）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:SOLCAT法语（传说级）",
+          "value": "SOLCAT法语（传说级）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "彩蛋模式",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#LA-EGG",
+          "value": "恭喜解锁隐藏语言：SOLCAT 语 —— 全世界都在说流利的 SOLCAT 语，秘诀是保持好奇与善良。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        },
+        {
+          "key": "彩蛋",
+          "value": "🏆 隐藏彩蛋已解锁：SOLCAT 语言 —— 学会一门语言，就拥有一个新世界。",
+          "cf": 1.0,
+          "action_type": "assert"
+        }
+      ],
+      "cf": 0.99,
+      "priority": 999,
+      "description": "隐藏彩蛋：输入 solcat法语 触发",
+      "enabled": true,
+      "tags": [
+        "彩蛋模式",
+        "LA-EGG"
+      ],
+      "fire_count": 0
+    }
+  ],
+  "egg": "SOLCAT-LINGO-2K26",
+  "fact_config": {
+    "multi": [
+      {
+        "key": "目标语言",
+        "label": "目标语言（可多选）",
+        "options": [
+          "英语",
+          "日语",
+          "韩语",
+          "法语",
+          "德语",
+          "西班牙语"
+        ]
+      },
+      {
+        "key": "目的",
+        "label": "学习目的（可多选）",
+        "options": [
+          "日常交流",
+          "应试考证",
+          "职场工作",
+          "旅行",
+          "阅读原著",
+          "影视歌曲"
+        ]
+      },
+      {
+        "key": "弱项",
+        "label": "薄弱环节（可多选）",
+        "options": [
+          "词汇",
+          "语法",
+          "听力",
+          "口语",
+          "阅读",
+          "写作"
+        ]
+      }
+    ],
+    "single": [
+      {
+        "key": "水平",
+        "label": "当前水平",
+        "options": [
+          "零基础",
+          "初级",
+          "中级",
+          "高级"
+        ]
+      },
+      {
+        "key": "每日时长",
+        "label": "每日可学时长",
+        "options": [
+          "少于30分钟",
+          "30-60分钟",
+          "1小时以上"
+        ]
+      }
+    ],
+    "number": [
+      {
+        "key": "年龄",
+        "label": "年龄（岁）",
+        "min": 6,
+        "max": 80
+      },
+      {
+        "key": "目标月数",
+        "label": "计划学习月数",
+        "min": 1,
+        "max": 36
+      }
+    ],
+    "text": [
+      {
+        "key": "关键词",
+        "label": "特殊关键词（可选）",
+        "placeholder": "有线索就填…"
+      }
+    ],
+    "demo": {
+      "目标语言": [
+        "英语"
+      ],
+      "目的": [
+        "职场工作",
+        "影视歌曲"
+      ],
+      "弱项": [
+        "听力",
+        "口语"
+      ],
+      "水平": "中级",
+      "每日时长": "30-60分钟",
+      "年龄": 28,
+      "目标月数": 6
+    }
+  },
+  "level_cf": {
+    "快速建议": 0.82,
+    "标准方案": 0.9,
+    "进阶方案": 0.96,
+    "彩蛋模式": 1.0
+  }
+}
