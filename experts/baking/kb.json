@@ -1,0 +1,1337 @@
+{
+  "name": "烘焙翻车诊断专家系统",
+  "description": "基于 MYCIN 置信度的烘焙翻车归因推理 · 22 条产生式规则",
+  "version": "2.1",
+  "author": "SOLCAT Expert Systems Lab",
+  "rules": [
+    {
+      "id": "BAK-01",
+      "name": "蛋白消泡塌陷",
+      "conditions": [
+        {
+          "key": "烘焙品类",
+          "op": "contains",
+          "value": "戚风蛋糕",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "翻车现象",
+          "op": "contains",
+          "value": "塌陷回缩",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "烤制阶段",
+          "op": "contains",
+          "value": "搅拌",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "蛋白霜消泡致塌陷",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:蛋白霜消泡致塌陷",
+          "value": "蛋白霜消泡致塌陷",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#BAK-01",
+          "value": "蛋白霜打到中性偏干即停，翻拌 30 次内混匀、忌画圈搅拌；入炉前轻震排大气泡，消泡塌陷无法回天，只能下次改进手法。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.92,
+      "priority": 30,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "BAK-01",
+        "进阶方案"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "BAK-02",
+      "name": "出炉未倒扣回缩",
+      "conditions": [
+        {
+          "key": "烘焙品类",
+          "op": "contains",
+          "value": "戚风蛋糕",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "翻车现象",
+          "op": "contains",
+          "value": "塌陷回缩",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "烤制阶段",
+          "op": "contains",
+          "value": "出炉后",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "出炉未震模倒扣致回缩",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:出炉未震模倒扣致回缩",
+          "value": "出炉未震模倒扣致回缩",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#BAK-02",
+          "value": "出炉后先轻震两下排热气，随即倒扣至完全凉透再脱模；热气闷在中心会把组织压塌，戚风不倒扣必回缩。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.91,
+      "priority": 29,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "BAK-02",
+        "标准方案"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "BAK-03",
+      "name": "炉温过高外焦内湿",
+      "conditions": [
+        {
+          "key": "翻车现象",
+          "op": "contains",
+          "value": "底部湿心",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "烤箱温度",
+          "op": ">=",
+          "value": 190,
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "炉温偏高表面结壳锁湿",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:炉温偏高表面结壳锁湿",
+          "value": "炉温偏高表面结壳锁湿",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#BAK-03",
+          "value": "降温 10–20℃ 延长烘烤时间，牙签插入抽出无湿面糊才算烤透；表面已上色就盖锡纸继续烤，别急着出炉。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.89,
+      "priority": 28,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "标准方案",
+        "BAK-03"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "BAK-04",
+      "name": "炉温不足不上色",
+      "conditions": [
+        {
+          "key": "翻车现象",
+          "op": "contains",
+          "value": "不上色",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "烤箱温度",
+          "op": "<=",
+          "value": 150,
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "炉温不够美拉德反应弱",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:炉温不够美拉德反应弱",
+          "value": "炉温不够美拉德反应弱",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "快速建议",
+          "cf": 0.82,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#BAK-04",
+          "value": "上色靠 150℃ 以上的美拉德反应：温度不够烤再久也只是烤干不烤色，先校准烤箱实际温度，再调高 10–15℃。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.87,
+      "priority": 27,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "BAK-04",
+        "快速建议"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "BAK-05",
+      "name": "搅拌起筋组织粗糙",
+      "conditions": [
+        {
+          "key": "烤制阶段",
+          "op": "contains",
+          "value": "搅拌",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "翻车现象",
+          "op": "contains",
+          "value": "组织粗糙",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "面糊起筋组织变粗",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:面糊起筋组织变粗",
+          "value": "面糊起筋组织变粗",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#BAK-05",
+          "value": "蛋糕类用低筋粉切拌/翻拌，避免画圈久搅；起筋的成品又硬又粗无法补救，记住「拌到无干粉即停」。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.9,
+      "priority": 26,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "BAK-05",
+        "标准方案"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "BAK-06",
+      "name": "酵母失活不膨发",
+      "conditions": [
+        {
+          "key": "烘焙品类",
+          "op": "contains",
+          "value": "面包",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "烤制阶段",
+          "op": "contains",
+          "value": "发酵",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "翻车现象",
+          "op": "contains",
+          "value": "变形",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "酵母失活面团不膨发",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:酵母失活面团不膨发",
+          "value": "酵母失活面团不膨发",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#BAK-06",
+          "value": "酵母先用 35℃ 左右温水加糖活化 10 分钟，冒泡才能用；水温超 40℃ 会烫死酵母，过期或烫死的直接换新重发。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.93,
+      "priority": 25,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "BAK-06",
+        "进阶方案"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "BAK-07",
+      "name": "发酵不足组织密",
+      "conditions": [
+        {
+          "key": "烘焙品类",
+          "op": "contains",
+          "value": "面包",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "翻车现象",
+          "op": "contains",
+          "value": "组织粗糙",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "发酵不足组织紧实",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:发酵不足组织紧实",
+          "value": "发酵不足组织紧实",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#BAK-07",
+          "value": "一发发到两倍大（戳洞不回缩）、二发到 1.5–2 倍再入炉；组织密实像馒头多半是没发到位，宁可多等 20 分钟。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.9,
+      "priority": 24,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "BAK-07",
+        "标准方案"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "BAK-08",
+      "name": "发酵过度酸塌",
+      "conditions": [
+        {
+          "key": "烘焙品类",
+          "op": "contains",
+          "value": "面包",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "翻车现象",
+          "op": "contains",
+          "value": "塌陷回缩",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "发酵过度酸味塌陷",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:发酵过度酸味塌陷",
+          "value": "发酵过度酸味塌陷",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#BAK-08",
+          "value": "面团发酸、按压不回弹就是发过了：减酵母或缩短一发时间；塌陷的过度面团救不回来，掺新面重揉是唯一出路。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.88,
+      "priority": 23,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "标准方案",
+        "BAK-08"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "BAK-09",
+      "name": "黄油过硬乳化失败",
+      "conditions": [
+        {
+          "key": "黄油状态",
+          "op": "contains",
+          "value": "过硬结块",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "烤制阶段",
+          "op": "contains",
+          "value": "搅拌",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "黄油未软化打不进空气",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:黄油未软化打不进空气",
+          "value": "黄油未软化打不进空气",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "快速建议",
+          "cf": 0.82,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#BAK-09",
+          "value": "黄油回软到手指轻按即陷（约 20℃）再打发；过硬打不进空气成品发硬，应急可微波 5 秒软化边角，但别化成液体。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.89,
+      "priority": 22,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "快速建议",
+        "BAK-09"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "BAK-10",
+      "name": "饼干摊平保形",
+      "conditions": [
+        {
+          "key": "烘焙品类",
+          "op": "contains",
+          "value": "饼干",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "翻车现象",
+          "op": "contains",
+          "value": "变形",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "黄油过软面团摊开",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:黄油过软面团摊开",
+          "value": "黄油过软面团摊开",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "快速建议",
+          "cf": 0.82,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#BAK-10",
+          "value": "饼干摊平三查：黄油是否过软出油、糖粉是否受潮、烤盘是否带余温；黄油回硬、面团冷藏 30 分钟再烤即可保形。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.87,
+      "priority": 21,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "快速建议",
+        "BAK-10"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "BAK-11",
+      "name": "马卡龙空心",
+      "conditions": [
+        {
+          "key": "烘焙品类",
+          "op": "contains",
+          "value": "马卡龙",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "翻车现象",
+          "op": "contains",
+          "value": "空心",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "蛋白霜过打晾皮不足致空心",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:蛋白霜过打晾皮不足致空心",
+          "value": "蛋白霜过打晾皮不足致空心",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#BAK-11",
+          "value": "蛋白霜打到硬性即停别打过，压拌到位呈缎带状，晾皮到表面不粘手结薄壳，150℃ 烤 14–16 分钟；空心多是壳太厚或炉温波动。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.86,
+      "priority": 20,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "进阶方案",
+        "BAK-11"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "BAK-12",
+      "name": "马卡龙无裙边",
+      "conditions": [
+        {
+          "key": "烘焙品类",
+          "op": "contains",
+          "value": "马卡龙",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "翻车现象",
+          "op": "contains",
+          "value": "表面开裂",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "蛋白霜不足或炉温低裙边失败",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:蛋白霜不足或炉温低裙边失败",
+          "value": "蛋白霜不足或炉温低裙边失败",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#BAK-12",
+          "value": "无裙边查三点：蛋白霜是否硬性发泡、晾皮是否到位、炉温是否偏低（建议 150–160℃）；三者齐备裙边自然出现。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.88,
+      "priority": 19,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "BAK-12",
+        "标准方案"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "BAK-13",
+      "name": "泡芙出炉塌陷",
+      "conditions": [
+        {
+          "key": "烘焙品类",
+          "op": "contains",
+          "value": "泡芙",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "翻车现象",
+          "op": "contains",
+          "value": "塌陷回缩",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "泡芙未烤透出炉塌陷",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:泡芙未烤透出炉塌陷",
+          "value": "泡芙未烤透出炉塌陷",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#BAK-13",
+          "value": "泡芙烤到表面深金再出炉，中途严禁开炉门；出炉立刻戳小孔回炉焖 5 分钟排汽，壳薄壁软必塌。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.9,
+      "priority": 18,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "标准方案",
+        "BAK-13"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "BAK-14",
+      "name": "泡芙面糊偏稀",
+      "conditions": [
+        {
+          "key": "烘焙品类",
+          "op": "contains",
+          "value": "泡芙",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "翻车现象",
+          "op": "contains",
+          "value": "变形",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "烫面糊含水偏多撑不起蒸汽",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:烫面糊含水偏多撑不起蒸汽",
+          "value": "烫面糊含水偏多撑不起蒸汽",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#BAK-14",
+          "value": "鸡蛋分次加到「倒三角」状态即停；糊太稀撑不起蒸汽必然摊平，烫面步骤要让面粉完全糊化再下一步。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.89,
+      "priority": 17,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "BAK-14",
+        "标准方案"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "BAK-15",
+      "name": "底部沉积层",
+      "conditions": [
+        {
+          "key": "翻车现象",
+          "op": "contains",
+          "value": "底部湿心",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "烤制阶段",
+          "op": "contains",
+          "value": "搅拌",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "重质面糊消泡底部沉积",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:重质面糊消泡底部沉积",
+          "value": "重质面糊消泡底部沉积",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "快速建议",
+          "cf": 0.82,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#BAK-15",
+          "value": "「布丁层」是重料下沉：拌合时间压到最短，模具轻震排汽后立即进炉，别让面糊在台面上等待消泡。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.85,
+      "priority": 16,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "快速建议",
+        "BAK-15"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "BAK-16",
+      "name": "高温表面爆裂",
+      "conditions": [
+        {
+          "key": "翻车现象",
+          "op": "contains",
+          "value": "表面开裂",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "烤箱温度",
+          "op": ">=",
+          "value": 180,
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "初期炉温过高表面爆裂",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:初期炉温过高表面爆裂",
+          "value": "初期炉温过高表面爆裂",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "快速建议",
+          "cf": 0.82,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#BAK-16",
+          "value": "爆裂口多是前 10 分钟炉温过高：降 10℃ 或改放中下层；面包割包深度一致让裂口可控，磅蛋糕顶裂属正常现象。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.84,
+      "priority": 15,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "快速建议",
+        "BAK-16"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "BAK-17",
+      "name": "面包热脱模缩腰",
+      "conditions": [
+        {
+          "key": "烘焙品类",
+          "op": "contains",
+          "value": "面包",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "翻车现象",
+          "op": "contains",
+          "value": "塌陷回缩",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "烤制阶段",
+          "op": "contains",
+          "value": "出炉后",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "面包闷模冷却腰部回缩",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:面包闷模冷却腰部回缩",
+          "value": "面包闷模冷却腰部回缩",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#BAK-17",
+          "value": "面包出炉立即脱模侧躺晾凉，闷在模具里水汽回软、腰部必缩；吐司凉透再切，热切会压烂组织。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.88,
+      "priority": 14,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "BAK-17",
+        "标准方案"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "BAK-18",
+      "name": "磅蛋糕油水分离",
+      "conditions": [
+        {
+          "key": "烘焙品类",
+          "op": "contains",
+          "value": "磅蛋糕",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "翻车现象",
+          "op": "contains",
+          "value": "组织粗糙",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "黄油乳化不足油脂沉底",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:黄油乳化不足油脂沉底",
+          "value": "黄油乳化不足油脂沉底",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "快速建议",
+          "cf": 0.82,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#BAK-18",
+          "value": "黄油分 3–4 次加入糖蛋、每次打匀再加下一轮；冷藏蛋液易油水分离，可分次掺少量面粉稳定乳化，失败的成品油脂会渗出结块。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.83,
+      "priority": 13,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "快速建议",
+        "BAK-18"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "BAK-19",
+      "name": "挞皮入炉回缩",
+      "conditions": [
+        {
+          "key": "烘焙品类",
+          "op": "contains",
+          "value": "挞皮",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "翻车现象",
+          "op": "contains",
+          "value": "变形",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "松弛不足挞皮入炉回缩",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:松弛不足挞皮入炉回缩",
+          "value": "松弛不足挞皮入炉回缩",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#BAK-19",
+          "value": "挞皮整型只按压不拉伸，冷藏松弛 30–60 分钟再盲烤，压重石防鼓起；回缩源于面筋被拉伸后的回弹，松弛到位就服帖。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.87,
+      "priority": 12,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "标准方案",
+        "BAK-19"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "BAK-20",
+      "name": "高温长烤过色",
+      "conditions": [
+        {
+          "key": "烤箱温度",
+          "op": ">=",
+          "value": 200,
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "烘烤时长",
+          "op": ">=",
+          "value": 45,
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "高温长烤外层过深",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:高温长烤外层过深",
+          "value": "高温长烤外层过深",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "快速建议",
+          "cf": 0.82,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#BAK-20",
+          "value": "烤程 45 分钟以上别用 200℃：降 170–180℃ 慢烤、靠时间熟化，上色满意后及时盖锡纸防焦化。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.85,
+      "priority": 11,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "快速建议",
+        "BAK-20"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "BAK-21",
+      "name": "小炉高温过冲",
+      "conditions": [
+        {
+          "key": "烤箱温度",
+          "op": ">=",
+          "value": 210,
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "烤制阶段",
+          "op": "contains",
+          "value": "烘烤中",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "小型烤箱高温段过冲",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:小型烤箱高温段过冲",
+          "value": "小型烤箱高温段过冲",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#BAK-21",
+          "value": "小型台式炉 210℃ 以上热惯性大、实际炉温常冲高 15–25℃：预热到位后回落调温，前 10 分钟盯炉，过色即盖锡纸。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.86,
+      "priority": 10,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "BAK-21",
+        "进阶方案"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "BAK-EGG",
+      "name": "SOLCAT 甜点大师（彩蛋）",
+      "conditions": [
+        {
+          "key": "关键词",
+          "op": "contains",
+          "value": "solcat面包房",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "SOLCAT面包房（传说级）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:SOLCAT面包房（传说级）",
+          "value": "SOLCAT面包房（传说级）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "彩蛋模式",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#BAK-EGG",
+          "value": "恭喜解锁隐藏配方：SOLCAT 烘焙心法 —— 发酵交给时间，火候交给耐心；翻车不是失败，是下一炉的预习。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        },
+        {
+          "key": "彩蛋",
+          "value": "🏆 隐藏彩蛋已解锁：SOLCAT 甜点大师 —— 翻车皆预习，出炉皆修行。",
+          "cf": 1.0,
+          "action_type": "assert"
+        }
+      ],
+      "cf": 0.99,
+      "priority": 999,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "彩蛋模式",
+        "BAK-EGG"
+      ],
+      "fire_count": 0
+    }
+  ],
+  "egg": "SOLCAT-BAKING-2K26",
+  "fact_config": {
+    "multi": [
+      {
+        "key": "烘焙品类",
+        "label": "烘焙品类（可多选）",
+        "options": [
+          "戚风蛋糕",
+          "面包",
+          "饼干",
+          "马卡龙",
+          "泡芙",
+          "挞皮",
+          "磅蛋糕"
+        ]
+      },
+      {
+        "key": "翻车现象",
+        "label": "翻车现象（可多选）",
+        "options": [
+          "塌陷回缩",
+          "组织粗糙",
+          "表面开裂",
+          "不上色",
+          "底部湿心",
+          "空心",
+          "变形"
+        ]
+      }
+    ],
+    "single": [
+      {
+        "key": "烤制阶段",
+        "label": "翻车阶段",
+        "options": [
+          "打发",
+          "搅拌",
+          "发酵",
+          "烘烤中",
+          "出炉后"
+        ]
+      },
+      {
+        "key": "黄油状态",
+        "label": "黄油状态",
+        "options": [
+          "过硬结块",
+          "软化适中",
+          "过软出油"
+        ]
+      }
+    ],
+    "number": [
+      {
+        "key": "烤箱温度",
+        "label": "烤箱设定温度（℃）",
+        "min": 100,
+        "max": 250
+      },
+      {
+        "key": "烘烤时长",
+        "label": "烘烤时长（分钟）",
+        "min": 5,
+        "max": 120
+      }
+    ],
+    "text": [
+      {
+        "key": "关键词",
+        "label": "特殊关键词（可选）",
+        "placeholder": "有线索就填…"
+      }
+    ],
+    "demo": {
+      "烘焙品类": [
+        "戚风蛋糕"
+      ],
+      "翻车现象": [
+        "塌陷回缩"
+      ],
+      "烤制阶段": "出炉后",
+      "黄油状态": "软化适中",
+      "烤箱温度": 170,
+      "烘烤时长": 40
+    }
+  },
+  "level_cf": {
+    "快速建议": 0.82,
+    "标准方案": 0.9,
+    "进阶方案": 0.96,
+    "彩蛋模式": 1.0
+  }
+}
