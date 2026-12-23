@@ -1,0 +1,1601 @@
+{
+  "name": "摄影参数诊断专家系统",
+  "description": "基于 MYCIN 置信度的拍摄参数推理 · 26 条产生式规则",
+  "version": "2.2",
+  "author": "SOLCAT Expert Systems Lab",
+  "rules": [
+    {
+      "id": "PH-01",
+      "name": "大光圈人像虚化",
+      "conditions": [
+        {
+          "key": "场景",
+          "op": "contains",
+          "value": "人像",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "焦距",
+          "op": ">=",
+          "value": 50,
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "相机",
+          "op": "==",
+          "value": "全画幅",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "大光圈人像",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:大光圈人像",
+          "value": "大光圈人像",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#PH-01",
+          "value": "使用 f/1.4–f/2.8 大光圈，焦距 50mm 以上，对焦眼睛，可获得浅景深背景虚化。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.93,
+      "priority": 22,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "PH-01",
+        "标准方案"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "PH-02",
+      "name": "逆光人像补光",
+      "conditions": [
+        {
+          "key": "场景",
+          "op": "contains",
+          "value": "人像",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "光线",
+          "op": "contains",
+          "value": "逆光",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "逆光人像",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:逆光人像",
+          "value": "逆光人像",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#PH-02",
+          "value": "逆光下用点测光对准面部，增加 +0.7~+1.3EV 曝光补偿，或用反光板/闪光灯给面部补光。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.94,
+      "priority": 30,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "进阶方案",
+        "PH-02"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "PH-03",
+      "name": "室内弱光人像",
+      "conditions": [
+        {
+          "key": "场景",
+          "op": "contains",
+          "value": "人像",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "光线",
+          "op": "contains",
+          "value": "室内灯光",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "室内人像",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:室内人像",
+          "value": "室内人像",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#PH-03",
+          "value": "开大光圈至 f/2 以下，适当提高 ISO 至 1600–3200，使用镜头防抖，快门不低于 1/60s。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.88,
+      "priority": 20,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "PH-03",
+        "标准方案"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "PH-04",
+      "name": "风光全景深",
+      "conditions": [
+        {
+          "key": "场景",
+          "op": "contains",
+          "value": "风光",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "三脚架",
+          "op": "==",
+          "value": "是",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "风光全景深",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:风光全景深",
+          "value": "风光全景深",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#PH-04",
+          "value": "使用 f/8–f/11 小光圈、低 ISO、三脚架配合，必要时用景深合成保证前后景清晰。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.95,
+      "priority": 32,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "PH-04",
+        "进阶方案"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "PH-05",
+      "name": "广角风光",
+      "conditions": [
+        {
+          "key": "场景",
+          "op": "contains",
+          "value": "风光",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "焦距",
+          "op": "<=",
+          "value": 24,
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "广角风光",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:广角风光",
+          "value": "广角风光",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#PH-05",
+          "value": "焦距 24mm 以下，光圈 f/8–f/11，水平校正避免建筑倾斜，前景加入参照物增强纵深。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.9,
+      "priority": 24,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "标准方案",
+        "PH-05"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "PH-06",
+      "name": "偏振镜压天空",
+      "conditions": [
+        {
+          "key": "场景",
+          "op": "contains",
+          "value": "风光",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "光线",
+          "op": "contains",
+          "value": "强光",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "偏振镜风光",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:偏振镜风光",
+          "value": "偏振镜风光",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "快速建议",
+          "cf": 0.82,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#PH-06",
+          "value": "强光下使用 CPL 偏振镜旋转至天空最暗，压暗蓝天、消除水面反光，注意会损失约 1–2 档光。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.86,
+      "priority": 18,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "快速建议",
+        "PH-06"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "PH-07",
+      "name": "长曝光夜景",
+      "conditions": [
+        {
+          "key": "场景",
+          "op": "contains",
+          "value": "夜景",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "三脚架",
+          "op": "==",
+          "value": "是",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "长曝光夜景",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:长曝光夜景",
+          "value": "长曝光夜景",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#PH-07",
+          "value": "上三脚架，ISO 100、f/8–f/11、快门 10–30s，使用快门线或延时拍摄，电动车流光轨。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.96,
+      "priority": 33,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "PH-07",
+        "进阶方案"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "PH-08",
+      "name": "手持夜景",
+      "conditions": [
+        {
+          "key": "场景",
+          "op": "contains",
+          "value": "夜景",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "三脚架",
+          "op": "==",
+          "value": "否",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "手持夜景",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:手持夜景",
+          "value": "手持夜景",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "快速建议",
+          "cf": 0.82,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#PH-08",
+          "value": "无三脚架时开最大光圈、ISO 3200–6400、开启机身/镜头防抖，快门不低于安全快门（1/焦距）。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.85,
+      "priority": 21,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "PH-08",
+        "快速建议"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "PH-09",
+      "name": "银河星野",
+      "conditions": [
+        {
+          "key": "场景",
+          "op": "contains",
+          "value": "星空",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "三脚架",
+          "op": "==",
+          "value": "是",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "焦距",
+          "op": "<=",
+          "value": 24,
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "银河星野摄影",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:银河星野摄影",
+          "value": "银河星野摄影",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#PH-09",
+          "value": "焦距 24mm 以下大光圈 f/2.8，ISO 3200–6400，单张曝光 15–20s（500 法则），远离光污染，手指按住取景。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.97,
+      "priority": 35,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "PH-09",
+        "进阶方案"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "PH-10",
+      "name": "运动冻结",
+      "conditions": [
+        {
+          "key": "场景",
+          "op": "contains",
+          "value": "运动",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "环境亮度EV",
+          "op": ">=",
+          "value": 8,
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "运动抓拍",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:运动抓拍",
+          "value": "运动抓拍",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#PH-10",
+          "value": "光线充足时用 1/1000s 以上高速快门冻结动作，开启连拍与连续自动对焦，提前预留构图空间。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.92,
+      "priority": 27,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "标准方案",
+        "PH-10"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "PH-11",
+      "name": "运动追焦",
+      "conditions": [
+        {
+          "key": "场景",
+          "op": "contains",
+          "value": "运动",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "光线",
+          "op": "contains",
+          "value": "弱光",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "追焦摄影",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:追焦摄影",
+          "value": "追焦摄影",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#PH-11",
+          "value": "弱光下用 1/60–1/250s 慢速快门配合追焦，沿主体运动方向平稳摇镜，背景拉丝突出速度感。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.87,
+      "priority": 25,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "PH-11",
+        "进阶方案"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "PH-12",
+      "name": "微距景深",
+      "conditions": [
+        {
+          "key": "场景",
+          "op": "contains",
+          "value": "微距",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "焦距",
+          "op": ">=",
+          "value": 60,
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "微距摄影",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:微距摄影",
+          "value": "微距摄影",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#PH-12",
+          "value": "微距下景深极浅，用 f/8–f/16 为保证清晰可多张景深合成；对焦主体最关键的平面（如昆虫眼睛）。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.9,
+      "priority": 26,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "标准方案",
+        "PH-12"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "PH-13",
+      "name": "街拍扫街",
+      "conditions": [
+        {
+          "key": "场景",
+          "op": "contains",
+          "value": "街拍",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "焦距",
+          "op": "<=",
+          "value": 35,
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "街拍",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:街拍",
+          "value": "街拍",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "快速建议",
+          "cf": 0.82,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#PH-13",
+          "value": "焦距 28–35mm 小广角，光圈 f/5.6、快门 1/250s，预设对焦距离，守株待兔抓拍决定性瞬间。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.85,
+      "priority": 19,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "快速建议",
+        "PH-13"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "PH-14",
+      "name": "建筑透视",
+      "conditions": [
+        {
+          "key": "场景",
+          "op": "contains",
+          "value": "建筑",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "焦距",
+          "op": "<=",
+          "value": 24,
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "建筑摄影",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:建筑摄影",
+          "value": "建筑摄影",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#PH-14",
+          "value": "24mm 以下广角需注意透视畸变，保持相机水平或使用移轴镜头，后期做垂直校正。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.88,
+      "priority": 23,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "标准方案",
+        "PH-14"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "PH-15",
+      "name": "美食俯拍",
+      "conditions": [
+        {
+          "key": "场景",
+          "op": "contains",
+          "value": "美食",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "光线",
+          "op": "contains",
+          "value": "顺光",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "美食摄影",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:美食摄影",
+          "value": "美食摄影",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "快速建议",
+          "cf": 0.82,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#PH-15",
+          "value": "顺光或侧光下 45°/90° 俯拍，光圈 f/4–f/5.6，注意摆盘与留白，避免顶部直射硬光。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.84,
+      "priority": 17,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "PH-15",
+        "快速建议"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "PH-16",
+      "name": "宠物抓拍",
+      "conditions": [
+        {
+          "key": "场景",
+          "op": "contains",
+          "value": "宠物",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "宠物摄影",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:宠物摄影",
+          "value": "宠物摄影",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#PH-16",
+          "value": "快门 1/500s 以上，对焦眼部，用食物或玩具吸引注意力，蹲下与宠物平视拍摄。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.86,
+      "priority": 22,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "标准方案",
+        "PH-16"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "PH-17",
+      "name": "手机人像模式",
+      "conditions": [
+        {
+          "key": "场景",
+          "op": "contains",
+          "value": "人像",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "相机",
+          "op": "==",
+          "value": "手机",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "手机人像",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:手机人像",
+          "value": "手机人像",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "快速建议",
+          "cf": 0.82,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#PH-17",
+          "value": "使用手机人像模式，注意距离主体 1–2 米，避开杂乱背景，点击屏幕对焦后轻按快门。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.83,
+      "priority": 16,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "PH-17",
+        "快速建议"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "PH-18",
+      "name": "RAW 后期空间",
+      "conditions": [
+        {
+          "key": "拍RAW",
+          "op": "==",
+          "value": "是",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "光线",
+          "op": "contains",
+          "value": "逆光",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "RAW 拍摄",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:RAW 拍摄",
+          "value": "RAW 拍摄",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#PH-18",
+          "value": "逆光等大光比场景务必拍 RAW，可后期找回高光与阴影细节，白平衡也可无损调整。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.89,
+      "priority": 24,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "进阶方案",
+        "PH-18"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "PH-19",
+      "name": "阴天柔光人像",
+      "conditions": [
+        {
+          "key": "场景",
+          "op": "contains",
+          "value": "人像",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "光线",
+          "op": "contains",
+          "value": "阴天",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "阴天柔光人像",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:阴天柔光人像",
+          "value": "阴天柔光人像",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "快速建议",
+          "cf": 0.82,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#PH-19",
+          "value": "阴天是天然柔光箱，适合人像；适度增加 +0.3EV 补偿提亮面色，注意保持眼神光。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.85,
+      "priority": 18,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "快速建议",
+        "PH-19"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "PH-20",
+      "name": "长焦远摄",
+      "conditions": [
+        {
+          "key": "焦距",
+          "op": ">=",
+          "value": 200,
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "场景",
+          "op": "contains",
+          "value": "运动",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "长焦远摄",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:长焦远摄",
+          "value": "长焦远摄",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#PH-20",
+          "value": "焦距 200mm 以上适合赛事/生态，快门不低于 1/500s，开启防抖，注意呼吸与松动，可用三脚架。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.88,
+      "priority": 23,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "PH-20",
+        "标准方案"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "PH-21",
+      "name": "极暗手持极限",
+      "conditions": [
+        {
+          "key": "环境亮度EV",
+          "op": "<=",
+          "value": 3,
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "三脚架",
+          "op": "==",
+          "value": "否",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "极暗手持",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:极暗手持",
+          "value": "极暗手持",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#PH-21",
+          "value": "EV≤3 的极暗环境手持，用最大光圈 + 高 ISO + 防抖，快门贴近安全快门，靠墙或屏住呼吸稳定机身。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.86,
+      "priority": 22,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "进阶方案",
+        "PH-21"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "PH-22",
+      "name": "强光建筑HDR",
+      "conditions": [
+        {
+          "key": "场景",
+          "op": "contains",
+          "value": "建筑",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "光线",
+          "op": "contains",
+          "value": "强光",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "强光建筑高反差",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:强光建筑高反差",
+          "value": "强光建筑高反差",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#PH-22",
+          "value": "正午强光下建筑明暗反差极大，单张易死白或死黑：用三脚架拍 3-5 张不同曝光的包围照片后期合成 HDR，或装渐变灰滤镜压暗天空；也可等侧光时段让立面立体感更强。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.88,
+      "priority": 26,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "PH-22",
+        "进阶方案"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "PH-23",
+      "name": "弱光宠物抓拍",
+      "conditions": [
+        {
+          "key": "场景",
+          "op": "contains",
+          "value": "宠物",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "光线",
+          "op": "contains",
+          "value": "弱光",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "弱光宠物抓拍",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:弱光宠物抓拍",
+          "value": "弱光宠物抓拍",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#PH-23",
+          "value": "室内弱光拍好动的宠物，开最大光圈并把 ISO 提到 1600-3200，快门保持 1/500s 以上冻结动作；用窗边自然光、与宠物视线平视，对焦眼部连拍。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.86,
+      "priority": 24,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "标准方案",
+        "PH-23"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "PH-24",
+      "name": "APS-C人像虚化",
+      "conditions": [
+        {
+          "key": "场景",
+          "op": "contains",
+          "value": "人像",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "相机",
+          "op": "==",
+          "value": "APS-C",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "APS-C 人像虚化",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:APS-C 人像虚化",
+          "value": "APS-C 人像虚化",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#PH-24",
+          "value": "APS-C 画幅有约 1.5 倍等效系数，用 50mm 定焦（等效 75mm）配合 f/1.8 大光圈、靠近主体并拉开背景距离，可获得接近全画幅的浅景深；对焦眼睛、注意合焦平面。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.85,
+      "priority": 21,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "PH-24",
+        "标准方案"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "PH-25",
+      "name": "M43远摄生态",
+      "conditions": [
+        {
+          "key": "场景",
+          "op": "contains",
+          "value": "运动",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "相机",
+          "op": "==",
+          "value": "M43",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "M43 长焦生态",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:M43 长焦生态",
+          "value": "M43 长焦生态",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#PH-25",
+          "value": "M43 系统 2 倍等效系数让 200mm 镜头等效 400mm，打鸟/赛事远摄轻便又够长：快门 1/1000s 以上、开启防抖与连拍，对焦动物眼部，构图预留飞掠空间。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.87,
+      "priority": 25,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "进阶方案",
+        "PH-25"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "PH-26",
+      "name": "手机夜景堆栈",
+      "conditions": [
+        {
+          "key": "场景",
+          "op": "contains",
+          "value": "夜景",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "相机",
+          "op": "==",
+          "value": "手机",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "手机夜景",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:手机夜景",
+          "value": "手机夜景",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "快速建议",
+          "cf": 0.82,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#PH-26",
+          "value": "手机拍夜景用夜景模式多帧堆栈，固定手机等待 2-5 秒曝光，轻点画面锁定对焦并适当降低曝光避免灯光过曝；借助栏杆或迷你三脚架稳定，避开直射光源眩光。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.84,
+      "priority": 20,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "快速建议",
+        "PH-26"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "PH-EGG",
+      "name": "SOLCAT 光影法则（彩蛋）",
+      "conditions": [
+        {
+          "key": "关键词",
+          "op": "contains",
+          "value": "solcat光影",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "SOLCAT光影（传说级）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:SOLCAT光影（传说级）",
+          "value": "SOLCAT光影（传说级）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "彩蛋模式",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#PH-EGG",
+          "value": "恭喜解锁隐藏法则：最好的相机是你此刻带着的那台，最好的光线是你能等到的那一束。继续拍！",
+          "cf": 1.0,
+          "action_type": "recommend"
+        },
+        {
+          "key": "彩蛋",
+          "value": "🏆 隐藏彩蛋已解锁：SOLCAT 光影法则 —— 光线是摄影的画笔，耐心是摄影的底片。",
+          "cf": 1.0,
+          "action_type": "assert"
+        }
+      ],
+      "cf": 0.99,
+      "priority": 999,
+      "description": "隐藏彩蛋：输入 solcat光影 触发",
+      "enabled": true,
+      "tags": [
+        "彩蛋模式",
+        "PH-EGG"
+      ],
+      "fire_count": 0
+    }
+  ],
+  "egg": "SOLCAT-LIGHT-2K26",
+  "fact_config": {
+    "multi": [
+      {
+        "key": "场景",
+        "label": "拍摄场景（可多选）",
+        "options": [
+          "人像",
+          "风光",
+          "夜景",
+          "运动",
+          "微距",
+          "街拍",
+          "星空",
+          "建筑",
+          "美食",
+          "宠物"
+        ]
+      },
+      {
+        "key": "光线",
+        "label": "光线条件（可多选）",
+        "options": [
+          "强光",
+          "弱光",
+          "逆光",
+          "顺光",
+          "阴天",
+          "室内灯光"
+        ]
+      }
+    ],
+    "single": [
+      {
+        "key": "三脚架",
+        "label": "是否使用三脚架",
+        "options": [
+          "是",
+          "否"
+        ]
+      },
+      {
+        "key": "相机",
+        "label": "相机类型",
+        "options": [
+          "全画幅",
+          "APS-C",
+          "M43",
+          "手机"
+        ]
+      },
+      {
+        "key": "拍RAW",
+        "label": "是否拍摄 RAW",
+        "options": [
+          "是",
+          "否"
+        ]
+      }
+    ],
+    "number": [
+      {
+        "key": "焦距",
+        "label": "焦距（mm）",
+        "min": 8,
+        "max": 600
+      },
+      {
+        "key": "环境亮度EV",
+        "label": "环境亮度EV（1暗-15亮）",
+        "min": 1,
+        "max": 15
+      }
+    ],
+    "text": [
+      {
+        "key": "关键词",
+        "label": "特殊关键词（可选）",
+        "placeholder": "有线索就填…"
+      }
+    ],
+    "demo": {
+      "场景": [
+        "人像",
+        "逆光"
+      ],
+      "光线": [
+        "逆光"
+      ],
+      "三脚架": "否",
+      "相机": "全画幅",
+      "拍RAW": "是",
+      "焦距": 85,
+      "环境亮度EV": 8
+    }
+  },
+  "level_cf": {
+    "快速建议": 0.82,
+    "标准方案": 0.9,
+    "进阶方案": 0.96,
+    "彩蛋模式": 1.0
+  }
+}
