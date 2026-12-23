@@ -1,0 +1,1529 @@
+{
+  "name": "数据库故障诊断专家系统",
+  "description": "DBA 排障助手 · 故障定位 / 排查步骤 / 修复与预防",
+  "version": "2.1",
+  "author": "SOLCAT Expert Systems Lab",
+  "rules": [
+    {
+      "id": "DBA-01",
+      "name": "连接池耗尽",
+      "conditions": [
+        {
+          "key": "症状",
+          "op": "contains",
+          "value": "连接数打满",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "症状",
+          "op": "contains",
+          "value": "连接池耗尽",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "数据库连接池耗尽",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:数据库连接池耗尽",
+          "value": "数据库连接池耗尽",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "紧急处理",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#DBA-01",
+          "value": "【排查】检查应用连接池配置(maxActive/maxLifetime)与数据库 max_connections、SHOW PROCESSLIST；【修复】调大连接池上限、及时关闭连接、引入连接复用；【预防】设置连接泄漏检测与告警，压测验证峰值连接数。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.93,
+      "priority": 60,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "紧急处理",
+        "DBA-01"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "DBA-02",
+      "name": "服务未启动或崩溃",
+      "conditions": [
+        {
+          "key": "症状",
+          "op": "contains",
+          "value": "连接被拒绝",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "症状",
+          "op": "contains",
+          "value": "服务无法启动",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "数据库服务未启动或进程崩溃",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:数据库服务未启动或进程崩溃",
+          "value": "数据库服务未启动或进程崩溃",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "紧急处理",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#DBA-02",
+          "value": "【排查】systemctl status 查服务状态、查看 error log 与 dmesg OOM 记录；【修复】按日志修复配置后重启服务，必要时从备份恢复；【预防】配置 systemd 自动拉起与磁盘/内存告警。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.94,
+      "priority": 62,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "DBA-02",
+        "紧急处理"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "DBA-03",
+      "name": "端口被网络阻断",
+      "conditions": [
+        {
+          "key": "症状",
+          "op": "contains",
+          "value": "端口不可达",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "症状",
+          "op": "contains",
+          "value": "连接超时",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "网络或防火墙阻断数据库端口",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:网络或防火墙阻断数据库端口",
+          "value": "网络或防火墙阻断数据库端口",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "优先排查",
+          "cf": 0.92,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#DBA-03",
+          "value": "【排查】telnet/nc 探测端口、检查 iptables/security group、确认 bind-address；【修复】放行端口、修正监听地址；【预防】网络变更前后做连通性校验。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.86,
+      "priority": 45,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "优先排查",
+        "DBA-03"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "DBA-04",
+      "name": "账号权限配置错误",
+      "conditions": [
+        {
+          "key": "症状",
+          "op": "contains",
+          "value": "权限不足",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "账号权限或认证配置错误",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:账号权限或认证配置错误",
+          "value": "账号权限或认证配置错误",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "常规排查",
+          "cf": 0.85,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#DBA-04",
+          "value": "【排查】核对用户授权 GRANT/SHOW GRANTS、检查 host 白名单与认证插件；【修复】按最小权限重新授权；【预防】权限变更纳入审计与版本管理。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.85,
+      "priority": 30,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "常规排查",
+        "DBA-04"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "DBA-05",
+      "name": "索引失效",
+      "conditions": [
+        {
+          "key": "症状",
+          "op": "contains",
+          "value": "慢查询激增",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "症状",
+          "op": "contains",
+          "value": "索引失效",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "索引缺失或失效导致慢查询",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:索引缺失或失效导致慢查询",
+          "value": "索引缺失或失效导致慢查询",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "优先排查",
+          "cf": 0.92,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#DBA-05",
+          "value": "【排查】EXPLAIN 分析执行计划、检查 WHERE 隐式转换与函数使用、ANALYZE TABLE 更新统计信息；【修复】补充合适索引、改写 SQL；【预防】上线前 SQL 审核与慢查询基线告警。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.92,
+      "priority": 58,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "DBA-05",
+        "优先排查"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "DBA-06",
+      "name": "全表扫描",
+      "conditions": [
+        {
+          "key": "症状",
+          "op": "contains",
+          "value": "慢查询激增",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "症状",
+          "op": "contains",
+          "value": "全表扫描",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "全表扫描导致性能下降",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:全表扫描导致性能下降",
+          "value": "全表扫描导致性能下降",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "优先排查",
+          "cf": 0.92,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#DBA-06",
+          "value": "【排查】EXPLAIN 确认 type=ALL、检查是否有可用索引、统计信息是否过期；【修复】建立索引或分区、优化查询条件；【预防】大表变更走在线 DDL 并监控扫描行数。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.9,
+      "priority": 55,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "优先排查",
+        "DBA-06"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "DBA-07",
+      "name": "慢查询引发CPU飙高",
+      "conditions": [
+        {
+          "key": "症状",
+          "op": "contains",
+          "value": "CPU飙高",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "症状",
+          "op": "contains",
+          "value": "慢查询激增",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "慢查询导致 CPU 飙高",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:慢查询导致 CPU 飙高",
+          "value": "慢查询导致 CPU 飙高",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "优先排查",
+          "cf": 0.92,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#DBA-07",
+          "value": "【排查】top/pt-tools 定位高 CPU 线程、抓取 slow log 与 processlist；【修复】限流或 Kill 问题 SQL、优化索引与 SQL；【预防】设置查询超时与资源组隔离。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.91,
+      "priority": 57,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "DBA-07",
+        "优先排查"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "DBA-08",
+      "name": "事务死锁",
+      "conditions": [
+        {
+          "key": "症状",
+          "op": "contains",
+          "value": "死锁报错",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "事务死锁",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:事务死锁",
+          "value": "事务死锁",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "优先排查",
+          "cf": 0.92,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#DBA-08",
+          "value": "【排查】SHOW ENGINE INNODB STATUS 查看死锁日志、分析加锁顺序；【修复】统一业务加锁顺序、拆大事务、重试机制；【预防】监控死锁次数并设置告警。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.94,
+      "priority": 56,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "DBA-08",
+        "优先排查"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "DBA-09",
+      "name": "在线DDL锁表",
+      "conditions": [
+        {
+          "key": "症状",
+          "op": "contains",
+          "value": "锁等待超时",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "操作场景",
+          "op": "==",
+          "value": "在线DDL",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "在线 DDL 引发长事务锁表",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:在线 DDL 引发长事务锁表",
+          "value": "在线 DDL 引发长事务锁表",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "优先排查",
+          "cf": 0.92,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#DBA-09",
+          "value": "【排查】查看 information_schema.innodb_trx 长事务、检查 DDL 进度；【修复】调度低峰执行、使用 Online DDL/pt-osc；【预防】变更窗口审批与 MDL 锁监控。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.92,
+      "priority": 54,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "优先排查",
+        "DBA-09"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "DBA-10",
+      "name": "大事务锁表",
+      "conditions": [
+        {
+          "key": "症状",
+          "op": "contains",
+          "value": "锁等待超时",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "操作场景",
+          "op": "==",
+          "value": "批量导入",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "批量导入大事务导致锁等待",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:批量导入大事务导致锁等待",
+          "value": "批量导入大事务导致锁等待",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "优先排查",
+          "cf": 0.92,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#DBA-10",
+          "value": "【排查】检查未提交事务、批量任务大小与锁等待；【修复】分批提交、降低单事务行数；【预防】批量作业限流并避开业务高峰。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.9,
+      "priority": 53,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "DBA-10",
+        "优先排查"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "DBA-11",
+      "name": "高峰主从延迟",
+      "conditions": [
+        {
+          "key": "症状",
+          "op": "contains",
+          "value": "主从延迟",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "操作场景",
+          "op": "==",
+          "value": "业务高峰",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "业务高峰主从复制延迟",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:业务高峰主从复制延迟",
+          "value": "业务高峰主从复制延迟",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "常规排查",
+          "cf": 0.85,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#DBA-11",
+          "value": "【排查】SHOW SLAVE STATUS 看 Seconds_Behind_Master、对比主库写入速率；【修复】读分流、并行复制、提升从库性能；【预防】延迟阈值告警与读写分离策略。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.88,
+      "priority": 50,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "常规排查",
+        "DBA-11"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "DBA-12",
+      "name": "大库复制延迟",
+      "conditions": [
+        {
+          "key": "症状",
+          "op": "contains",
+          "value": "主从延迟",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "数据量级",
+          "op": "==",
+          "value": "大于1TB",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "大数据量导致主从复制延迟",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:大数据量导致主从复制延迟",
+          "value": "大数据量导致主从复制延迟",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "常规排查",
+          "cf": 0.85,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#DBA-12",
+          "value": "【排查】检查单表大小、binlog 格式与大事务、从库 IO/CPU；【修复】分库分表、开启并行复制、优化大事务；【预防】大表治理与复制延迟监控。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.86,
+      "priority": 49,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "DBA-12",
+        "常规排查"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "DBA-13",
+      "name": "binlog写满",
+      "conditions": [
+        {
+          "key": "症状",
+          "op": "contains",
+          "value": "复制中断",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "症状",
+          "op": "contains",
+          "value": "binlog写满",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "binlog 写满导致复制中断",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:binlog 写满导致复制中断",
+          "value": "binlog 写满导致复制中断",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "紧急处理",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#DBA-13",
+          "value": "【排查】df -h 查看磁盘、检查 expire_logs_days 与 binlog 保留策略；【修复】清理过期 binlog、扩容磁盘；【预防】设置 binlog 保留时长与磁盘水位告警。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.94,
+      "priority": 61,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "紧急处理",
+        "DBA-13"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "DBA-14",
+      "name": "主从数据冲突",
+      "conditions": [
+        {
+          "key": "症状",
+          "op": "contains",
+          "value": "复制中断",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "症状",
+          "op": "contains",
+          "value": "数据不一致",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "主从数据冲突导致复制停止",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:主从数据冲突导致复制停止",
+          "value": "主从数据冲突导致复制停止",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "紧急处理",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#DBA-14",
+          "value": "【排查】查看复制报错 SQL 与冲突记录、核对主从数据；【修复】按策略跳过冲突或修复数据后重启复制；【预防】禁止从库写入、启用只读与冲突检测。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.92,
+      "priority": 59,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "DBA-14",
+        "紧急处理"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "DBA-15",
+      "name": "磁盘满致备份失败",
+      "conditions": [
+        {
+          "key": "症状",
+          "op": "contains",
+          "value": "磁盘空间不足",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "症状",
+          "op": "contains",
+          "value": "备份失败",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "磁盘空间不足导致备份失败",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:磁盘空间不足导致备份失败",
+          "value": "磁盘空间不足导致备份失败",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "紧急处理",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#DBA-15",
+          "value": "【排查】df -h 检查备份目录、查看备份日志报错；【修复】清理旧备份、扩容或改用远程存储；【预防】备份空间水位告警与定期清理策略。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.93,
+      "priority": 60,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "DBA-15",
+        "紧急处理"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "DBA-16",
+      "name": "磁盘空间耗尽",
+      "conditions": [
+        {
+          "key": "症状",
+          "op": "contains",
+          "value": "磁盘空间不足",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "症状",
+          "op": "contains",
+          "value": "binlog写满",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "磁盘空间耗尽",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:磁盘空间耗尽",
+          "value": "磁盘空间耗尽",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "紧急处理",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#DBA-16",
+          "value": "【排查】df/du 定位大文件、检查 binlog/临时表/慢日志；【修复】清理可删文件并扩容、临时调小保留周期；【预防】多级磁盘告警与容量规划。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.95,
+      "priority": 63,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "紧急处理",
+        "DBA-16"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "DBA-17",
+      "name": "备份权限不足",
+      "conditions": [
+        {
+          "key": "症状",
+          "op": "contains",
+          "value": "备份失败",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "症状",
+          "op": "contains",
+          "value": "权限不足",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "备份账号权限不足",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:备份账号权限不足",
+          "value": "备份账号权限不足",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "常规排查",
+          "cf": 0.85,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#DBA-17",
+          "value": "【排查】查看备份日志权限错误、核对备份账号所需权限；【修复】授予 BACKUP/LOCK TABLES/SELECT 等必要权限；【预防】备份账号单独管理并定期演练恢复。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.87,
+      "priority": 40,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "DBA-17",
+        "常规排查"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "DBA-18",
+      "name": "升级备份兼容问题",
+      "conditions": [
+        {
+          "key": "症状",
+          "op": "contains",
+          "value": "备份文件损坏",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "操作场景",
+          "op": "==",
+          "value": "版本升级",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "版本升级导致备份兼容性问题",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:版本升级导致备份兼容性问题",
+          "value": "版本升级导致备份兼容性问题",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "常规排查",
+          "cf": 0.85,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#DBA-18",
+          "value": "【排查】核对新旧版本备份工具与格式、查看升级文档；【修复】升级前后使用兼容模式导出导入并验证；【预防】升级前做备份可恢复性演练。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.85,
+      "priority": 38,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "常规排查",
+        "DBA-18"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "DBA-19",
+      "name": "内存不足OOM",
+      "conditions": [
+        {
+          "key": "症状",
+          "op": "contains",
+          "value": "内存溢出OOM",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "症状",
+          "op": "contains",
+          "value": "Swap频繁",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "内存不足导致 OOM",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:内存不足导致 OOM",
+          "value": "内存不足导致 OOM",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "紧急处理",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#DBA-19",
+          "value": "【排查】dmesg 查 OOM killer、检查 buffer pool 与 Swap 使用；【修复】调低缓冲池、扩容内存、优化查询；【预防】内存水位告警与 Swap 监控。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.94,
+      "priority": 60,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "DBA-19",
+        "紧急处理"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "DBA-20",
+      "name": "Redis缓存击穿",
+      "conditions": [
+        {
+          "key": "数据库类型",
+          "op": "==",
+          "value": "Redis",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "症状",
+          "op": "contains",
+          "value": "缓存击穿",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "Redis 缓存击穿",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:Redis 缓存击穿",
+          "value": "Redis 缓存击穿",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "优先排查",
+          "cf": 0.92,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#DBA-20",
+          "value": "【排查】监控 key 访问与击穿日志、检查热点 key 过期策略；【修复】互斥锁重建、热点 key 永不过期、布隆过滤；【预防】热点探测与多级缓存。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.91,
+      "priority": 52,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "DBA-20",
+        "优先排查"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "DBA-21",
+      "name": "Redis缓存雪崩",
+      "conditions": [
+        {
+          "key": "数据库类型",
+          "op": "==",
+          "value": "Redis",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "症状",
+          "op": "contains",
+          "value": "缓存雪崩",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "Redis 缓存雪崩",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:Redis 缓存雪崩",
+          "value": "Redis 缓存雪崩",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "优先排查",
+          "cf": 0.92,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#DBA-21",
+          "value": "【排查】检查大量 key 同时过期、Redis 是否不可用；【修复】过期时间加随机值、服务降级与熔断、集群高可用；【预防】错峰过期与降级预案演练。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.92,
+      "priority": 53,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "DBA-21",
+        "优先排查"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "DBA-22",
+      "name": "字符集不一致",
+      "conditions": [
+        {
+          "key": "症状",
+          "op": "contains",
+          "value": "乱码",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "字符集/编码配置不一致导致乱码",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:字符集/编码配置不一致导致乱码",
+          "value": "字符集/编码配置不一致导致乱码",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "常规排查",
+          "cf": 0.85,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#DBA-22",
+          "value": "【排查】检查库/表/字段/连接字符集与客户端编码；【修复】统一 utf8mb4 并转换已有数据；【预防】建库规范与连接串显式指定编码。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.88,
+      "priority": 35,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "常规排查",
+        "DBA-22"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "DBA-23",
+      "name": "主从切换数据不一致",
+      "conditions": [
+        {
+          "key": "症状",
+          "op": "contains",
+          "value": "数据不一致",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "操作场景",
+          "op": "==",
+          "value": "主从切换",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "主从切换导致数据不一致",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:主从切换导致数据不一致",
+          "value": "主从切换导致数据不一致",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "优先排查",
+          "cf": 0.92,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#DBA-23",
+          "value": "【排查】对比切换前后位点与数据、检查半同步配置；【修复】按不一致范围修复数据、校正复制拓扑；【预防】切换前校验延迟与数据一致性。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.89,
+      "priority": 51,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "DBA-23",
+        "优先排查"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "DBA-24",
+      "name": "数据表损坏",
+      "conditions": [
+        {
+          "key": "症状",
+          "op": "contains",
+          "value": "表损坏",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "数据表/索引损坏",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:数据表/索引损坏",
+          "value": "数据表/索引损坏",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "优先排查",
+          "cf": 0.92,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#DBA-24",
+          "value": "【排查】CHECK TABLE 检查、查看错误日志；【修复】REPAIR/OPTIMIZE TABLE 或从备份重建；【预防】定期一致性校验与 UPS 保障。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.9,
+      "priority": 48,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "DBA-24",
+        "优先排查"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "DBA-25",
+      "name": "缓冲池配置不足",
+      "conditions": [
+        {
+          "key": "症状",
+          "op": "contains",
+          "value": "内存溢出OOM",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "数据量级",
+          "op": "==",
+          "value": "大于1TB",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "大数据量缓冲池配置不足",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:大数据量缓冲池配置不足",
+          "value": "大数据量缓冲池配置不足",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "常规排查",
+          "cf": 0.85,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#DBA-25",
+          "value": "【排查】检查 innodb_buffer_pool_size 命中率与数据量级；【修复】调大缓冲池比例至内存 60-75%、预热热数据；【预防】容量评估与命中率监控。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.86,
+      "priority": 44,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "常规排查",
+        "DBA-25"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "DBA-EGG",
+      "name": "SQLCAT-DBA 隐藏协议",
+      "conditions": [
+        {
+          "key": "关键词",
+          "op": "contains",
+          "value": "SQLCAT-DBA",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "数据库诊断隐藏模式已激活",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:数据库诊断隐藏模式已激活",
+          "value": "数据库诊断隐藏模式已激活",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "彩蛋模式",
+          "cf": 0.98,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#DBA-EGG",
+          "value": "★ 你发现了 SOLCAT 数据库诊断隐藏协议：所有故障终将被定位，索引永不止息。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        },
+        {
+          "key": "彩蛋",
+          "value": "★ 你发现了 SOLCAT 数据库诊断隐藏协议：所有故障终将被定位，索引永不止息。",
+          "cf": 1.0,
+          "action_type": "assert"
+        }
+      ],
+      "cf": 0.98,
+      "priority": 99,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "DBA-EGG",
+        "彩蛋模式"
+      ],
+      "fire_count": 0
+    }
+  ],
+  "egg": "SOLCAT-ES-2K26",
+  "fact_config": {
+    "multi": [
+      {
+        "key": "症状",
+        "label": "观察到的数据库症状（可多选）",
+        "options": [
+          "连接被拒绝",
+          "连接数打满",
+          "连接超时",
+          "慢查询激增",
+          "CPU飙高",
+          "死锁报错",
+          "锁等待超时",
+          "主从延迟",
+          "复制中断",
+          "磁盘空间不足",
+          "索引失效",
+          "全表扫描",
+          "内存溢出OOM",
+          "Swap频繁",
+          "备份失败",
+          "备份文件损坏",
+          "乱码",
+          "数据不一致",
+          "服务无法启动",
+          "端口不可达",
+          "权限不足",
+          "表损坏",
+          "binlog写满",
+          "连接池耗尽",
+          "缓存击穿",
+          "缓存雪崩"
+        ]
+      }
+    ],
+    "single": [
+      {
+        "key": "数据库类型",
+        "label": "数据库类型",
+        "options": [
+          "MySQL",
+          "PostgreSQL",
+          "Redis",
+          "MongoDB",
+          "Oracle",
+          "SQL Server"
+        ]
+      },
+      {
+        "key": "版本",
+        "label": "主要版本",
+        "options": [
+          "MySQL 5.7",
+          "MySQL 8.0",
+          "PG 12",
+          "PG 14",
+          "Redis 6.x",
+          "Redis 7.x",
+          "其他"
+        ]
+      },
+      {
+        "key": "数据量级",
+        "label": "数据量级",
+        "options": [
+          "小于1GB",
+          "1-100GB",
+          "100GB-1TB",
+          "大于1TB"
+        ]
+      },
+      {
+        "key": "操作场景",
+        "label": "当前操作场景",
+        "options": [
+          "日常查询",
+          "批量导入",
+          "业务高峰",
+          "在线DDL",
+          "备份窗口",
+          "主从切换",
+          "版本升级"
+        ]
+      }
+    ],
+    "number": [
+      {
+        "key": "持续分钟",
+        "label": "故障持续时长（分钟，选填）",
+        "min": 0,
+        "max": 100000
+      }
+    ],
+    "text": [
+      {
+        "key": "关键词",
+        "label": "特殊关键词（可选）",
+        "placeholder": "隐藏协议口令…"
+      }
+    ],
+    "demo": {
+      "症状": [
+        "慢查询激增",
+        "索引失效",
+        "CPU飙高"
+      ],
+      "数据库类型": "MySQL",
+      "版本": "MySQL 8.0",
+      "数据量级": "100GB-1TB",
+      "操作场景": "业务高峰"
+    }
+  },
+  "level_cf": {
+    "紧急处理": 1.0,
+    "优先排查": 0.92,
+    "常规排查": 0.85,
+    "观察": 0.78,
+    "彩蛋模式": 0.98
+  }
+}
