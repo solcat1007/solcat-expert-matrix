@@ -1,0 +1,1315 @@
+{
+  "name": "葡萄酒品鉴与侍酒诊断专家系统",
+  "description": "基于 MYCIN 置信度的葡萄酒品鉴研判 · 22 条产生式规则",
+  "version": "2.1",
+  "author": "SOLCAT Expert Systems Lab",
+  "rules": [
+    {
+      "id": "WINE-01",
+      "name": "单宁未柔化酸涩",
+      "conditions": [
+        {
+          "key": "类型",
+          "op": "contains",
+          "value": "红葡萄酒",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "现象",
+          "op": "contains",
+          "value": "酸涩刺口",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "醒酒",
+          "op": "==",
+          "value": "未醒酒",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "单宁未柔化（需醒酒）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:单宁未柔化（需醒酒）",
+          "value": "单宁未柔化（需醒酒）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#WINE-01",
+          "value": "红葡萄酒入口酸涩刺口、单宁如砂纸，多是年轻酒单宁尚未聚合：开瓶后醒酒 30–60 分钟让单宁与空气结合柔化，或搭配高蛋白/高脂食物缓冲；若醒后仍尖锐，说明酒体骨架尚未到适饮期。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.92,
+      "priority": 30,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "进阶方案",
+        "WINE-01"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "WINE-02",
+      "name": "醋酸菌污染",
+      "conditions": [
+        {
+          "key": "现象",
+          "op": "contains",
+          "value": "有醋味",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "醋酸菌污染（酒已变质）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:醋酸菌污染（酒已变质）",
+          "value": "醋酸菌污染（酒已变质）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#WINE-02",
+          "value": "明显醋味、挥发酸刺鼻甚至带指甲油味，是醋酸菌在有氧环境大量繁殖的标志：酒已变质，不建议继续饮用；检查瓶塞是否松动、是否长期直立存放或开瓶放置过久。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.96,
+      "priority": 29,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "WINE-02",
+        "进阶方案"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "WINE-03",
+      "name": "过度氧化",
+      "conditions": [
+        {
+          "key": "现象",
+          "op": "contains",
+          "value": "氧化味",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "储存",
+          "op": "==",
+          "value": "暴晒",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "酒液过度氧化",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:酒液过度氧化",
+          "value": "酒液过度氧化",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#WINE-03",
+          "value": "酒色褐变、果香尽失并出现坚果/酱油般的氧化味，多因高温暴晒或瓶塞失效长期渗入氧气：这类酒已过巅峰，尽快饮用不宜再存；日常务必避光、恒温（12–15℃）、卧放保存。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.93,
+      "priority": 28,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "WINE-03",
+        "进阶方案"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "WINE-04",
+      "name": "还原态硫化物",
+      "conditions": [
+        {
+          "key": "现象",
+          "op": "contains",
+          "value": "硫磺味",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "还原态硫化物（二氧化硫过量）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:还原态硫化物（二氧化硫过量）",
+          "value": "还原态硫化物（二氧化硫过量）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#WINE-04",
+          "value": "杯中出现硫磺、臭鸡蛋或火柴味，多为还原态硫化物或游离二氧化硫偏高：醒酒 20–30 分钟或充分摇杯让其挥发即可明显改善；若刺鼻不散则是酿造缺陷，属批次问题可向酒商反馈。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.87,
+      "priority": 27,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "WINE-04",
+        "标准方案"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "WINE-05",
+      "name": "侍酒温度过低",
+      "conditions": [
+        {
+          "key": "类型",
+          "op": "contains",
+          "value": "白葡萄酒",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "现象",
+          "op": "contains",
+          "value": "香气寡淡",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "温度",
+          "op": "<=",
+          "value": 8,
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "侍酒温度过低（香气被封闭）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:侍酒温度过低（香气被封闭）",
+          "value": "侍酒温度过低（香气被封闭）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#WINE-05",
+          "value": "白葡萄酒冰过头（低于 8℃）会把香气分子锁住，喝起来寡淡如水：从冰箱取出后回温 10–15 分钟，白葡萄酒适饮温度约 8–12℃，过度冰镇是家庭侍酒最常见的扣分点。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.9,
+      "priority": 26,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "WINE-05",
+        "标准方案"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "WINE-06",
+      "name": "侍酒温度过高",
+      "conditions": [
+        {
+          "key": "类型",
+          "op": "contains",
+          "value": "红葡萄酒",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "现象",
+          "op": "contains",
+          "value": "香气寡淡",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "温度",
+          "op": ">=",
+          "value": 22,
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "侍酒温度过高（酒精盖香）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:侍酒温度过高（酒精盖香）",
+          "value": "侍酒温度过高（酒精盖香）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#WINE-06",
+          "value": "红葡萄酒室温超过 22℃ 时酒精会挥发盖过果香，显得松散刺喉：短暂冰镇 15 分钟降至 15–18℃ 再饮，酒体越轻盈越要偏冷，侍酒温度对表现的影响常被低估。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.89,
+      "priority": 25,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "WINE-06",
+        "标准方案"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "WINE-07",
+      "name": "起泡酒走气",
+      "conditions": [
+        {
+          "key": "类型",
+          "op": "contains",
+          "value": "起泡酒",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "现象",
+          "op": "contains",
+          "value": "气泡不足",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "起泡酒二氧化碳流失",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:起泡酒二氧化碳流失",
+          "value": "起泡酒二氧化碳流失",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#WINE-07",
+          "value": "起泡酒气泡稀疏、口感扁平，多因开瓶前剧烈晃动、存放直立或开瓶太久：充分冰镇至 6–8℃ 后缓慢开瓶，开瓶后尽快饮用；气泡是起泡酒的灵魂，走气的酒风骨尽失。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.88,
+      "priority": 24,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "WINE-07",
+        "标准方案"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "WINE-08",
+      "name": "高酒精挂杯",
+      "conditions": [
+        {
+          "key": "现象",
+          "op": "contains",
+          "value": "挂杯明显",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "酒精度",
+          "op": ">=",
+          "value": 14,
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "高酒精高甘油（挂杯正常）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:高酒精高甘油（挂杯正常）",
+          "value": "高酒精高甘油（挂杯正常）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "快速建议",
+          "cf": 0.82,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#WINE-08",
+          "value": "摇杯后杯壁酒泪明显，通常意味着酒精度或甘油含量较高（本例酒精度偏高），是酒体饱满的表征而非品质高低：挂杯好看不等于好喝，判断优劣仍要综合香气、酸度与余味。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.81,
+      "priority": 23,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "快速建议",
+        "WINE-08"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "WINE-09",
+      "name": "年轻酒体寡淡",
+      "conditions": [
+        {
+          "key": "现象",
+          "op": "contains",
+          "value": "酒体寡淡",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "酒龄",
+          "op": "<=",
+          "value": 2,
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "年轻酒体或品种特性",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:年轻酒体或品种特性",
+          "value": "年轻酒体或品种特性",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "快速建议",
+          "cf": 0.82,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#WINE-09",
+          "value": "酒龄两三年内口感寡淡、层次单薄，多是尚未发展出陈年香气或本身就是清淡品种：不必慌，选对杯型、控制温度即可；若追求复杂度可选择更有陈年潜力的产区与年份。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.82,
+      "priority": 22,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "快速建议",
+        "WINE-09"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "WINE-10",
+      "name": "酚类苦味",
+      "conditions": [
+        {
+          "key": "类型",
+          "op": "contains",
+          "value": "红葡萄酒",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "现象",
+          "op": "contains",
+          "value": "苦味突出",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "单宁酚类苦味",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:单宁酚类苦味",
+          "value": "单宁酚类苦味",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#WINE-10",
+          "value": "红葡萄酒尾段苦味突出，多来自葡萄皮/籽的单宁与酚类过度萃取：选轻柔萃取的酒款或搭配食物缓解，避免空腹与高温侍酒；苦味若伴随粗糙涩感，常是萃取过度的信号。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.84,
+      "priority": 21,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "WINE-10",
+        "标准方案"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "WINE-11",
+      "name": "软木塞污染TCA",
+      "conditions": [
+        {
+          "key": "现象",
+          "op": "contains",
+          "value": "软木塞霉味",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "软木塞污染（TCA）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:软木塞污染（TCA）",
+          "value": "软木塞污染（TCA）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#WINE-11",
+          "value": "湿纸板、霉味或潮湿地下室气味，是 2,4,6-三氯苯甲醚（TCA）污染的典型特征：果香被彻底压制，属不可修复的瓶塞缺陷；可向购买渠道凭瓶塞反馈换货，换一瓶通常就能解决。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.94,
+      "priority": 20,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "进阶方案",
+        "WINE-11"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "WINE-12",
+      "name": "过了适饮期",
+      "conditions": [
+        {
+          "key": "酒龄",
+          "op": ">=",
+          "value": 20,
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "过了适饮期的老酒",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:过了适饮期的老酒",
+          "value": "过了适饮期的老酒",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#WINE-12",
+          "value": "酒龄二十年以上的酒即便保存得当也已越过巅峰，果香衰退、结构与风味趋于平淡：这类老酒重在风味体验而非品质评判，开瓶即饮、无需再醒，且不宜继续长期存放。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.86,
+      "priority": 19,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "WINE-12",
+        "标准方案"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "WINE-13",
+      "name": "冰箱串味低温",
+      "conditions": [
+        {
+          "key": "储存",
+          "op": "==",
+          "value": "冰箱",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "现象",
+          "op": "contains",
+          "value": "香气寡淡",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "冰箱异味污染或温度过低",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:冰箱异味污染或温度过低",
+          "value": "冰箱异味污染或温度过低",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "快速建议",
+          "cf": 0.82,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#WINE-13",
+          "value": "长期放冰箱的酒香气寡淡还可能带上串味：冰箱温度通常低于 5℃ 且气味混杂、压缩机震动伤酒，短期冰镇可以，长期存放请改用恒温酒柜或阴凉避光处卧放。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.83,
+      "priority": 18,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "WINE-13",
+        "快速建议"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "WINE-14",
+      "name": "甜酒配餐失衡",
+      "conditions": [
+        {
+          "key": "类型",
+          "op": "contains",
+          "value": "甜酒",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "场合",
+          "op": "==",
+          "value": "日常佐餐",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "甜度与配餐失衡",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:甜度与配餐失衡",
+          "value": "甜度与配餐失衡",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "快速建议",
+          "cf": 0.82,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#WINE-14",
+          "value": "甜酒当作日常佐餐酒越喝越腻、甜度盖过菜肴：甜酒更适合搭配甜点、蓝纹奶酪或作为餐后酒，且酒要比甜点更甜才平衡；佐餐请选干型高酸酒款。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.8,
+      "priority": 17,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "WINE-14",
+        "快速建议"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "WINE-15",
+      "name": "收藏环境不达标",
+      "conditions": [
+        {
+          "key": "场合",
+          "op": "==",
+          "value": "收藏",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "储存",
+          "op": "==",
+          "value": "常温室内",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "收藏环境不达标",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:收藏环境不达标",
+          "value": "收藏环境不达标",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#WINE-15",
+          "value": "以常温室内环境收藏陈年酒风险很高：理想条件是恒温 12–15℃、湿度约 70%、避光避震、卧放保持瓶塞湿润；温度波动与直立存放是毁掉收藏潜力的两大元凶。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.87,
+      "priority": 16,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "WINE-15",
+        "标准方案"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "WINE-16",
+      "name": "过度醒酒",
+      "conditions": [
+        {
+          "key": "醒酒",
+          "op": "==",
+          "value": "过度醒酒",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "过度醒酒导致香气消散",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:过度醒酒导致香气消散",
+          "value": "过度醒酒导致香气消散",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#WINE-16",
+          "value": "醒酒数小时后香气反而消散、口感松散，是过度氧化的开始：多数酒醒 30–90 分钟足够，老酒更要缩短醒酒时间、开瓶即饮；拿不准时宁可少醒，现开现喝往往最稳妥。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.85,
+      "priority": 15,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "WINE-16",
+        "标准方案"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "WINE-17",
+      "name": "加强酒高度数",
+      "conditions": [
+        {
+          "key": "类型",
+          "op": "contains",
+          "value": "加强酒",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "酒精度",
+          "op": ">=",
+          "value": 18,
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "加强酒高酒精需小口慢饮",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:加强酒高酒精需小口慢饮",
+          "value": "加强酒高酒精需小口慢饮",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "快速建议",
+          "cf": 0.82,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#WINE-17",
+          "value": "加强酒酒精度常在 18% 以上，入口甜美却后劲强：用小杯小口品饮、搭配坚果或奶酪，避免当作普通佐餐酒豪饮；其高酒精来自发酵中途加白兰地，属工艺特性而非缺陷。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.8,
+      "priority": 14,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "快速建议",
+        "WINE-17"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "WINE-18",
+      "name": "桃红酒侍酒温度偏高",
+      "conditions": [
+        {
+          "key": "类型",
+          "op": "contains",
+          "value": "桃红",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "温度",
+          "op": ">=",
+          "value": 16,
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "桃红酒侍酒温度偏高",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:桃红酒侍酒温度偏高",
+          "value": "桃红酒侍酒温度偏高",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "快速建议",
+          "cf": 0.82,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#WINE-18",
+          "value": "桃红酒在 16℃ 以上会失去清新果香、显得温吞：冰镇至 8–12℃ 最能凸显其草莓与柑橘气息；桃红酒讲究清爽易饮，温度是它最容易忽视的加分项。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.8,
+      "priority": 13,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "快速建议",
+        "WINE-18"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "WINE-19",
+      "name": "老酒需轻柔醒酒",
+      "conditions": [
+        {
+          "key": "酒龄",
+          "op": ">=",
+          "value": 10,
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "类型",
+          "op": "contains",
+          "value": "红葡萄酒",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "老酒需缓慢轻柔醒酒",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:老酒需缓慢轻柔醒酒",
+          "value": "老酒需缓慢轻柔醒酒",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "快速建议",
+          "cf": 0.82,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#WINE-19",
+          "value": "十年以上的红葡萄酒香气脆弱，猛烈摇晃或长时间醒酒会加速香气流失：开瓶后静置 15–30 分钟、缓慢品饮即可，先用小杯试饮确认状态，好酒经不起粗暴对待。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.78,
+      "priority": 12,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "快速建议",
+        "WINE-19"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "WINE-20",
+      "name": "聚会起泡酒温度不足",
+      "conditions": [
+        {
+          "key": "场合",
+          "op": "==",
+          "value": "聚会",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "类型",
+          "op": "contains",
+          "value": "起泡酒",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "聚会起泡酒冰镇不足",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:聚会起泡酒冰镇不足",
+          "value": "聚会起泡酒冰镇不足",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "快速建议",
+          "cf": 0.82,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#WINE-20",
+          "value": "聚会场合起泡酒若未充分冰镇，气泡躁动、口感粗糙：提前在冰桶中冰镇至 6–8℃ 再开瓶，人多时备足数量、随开随喝；冰透的起泡酒是烘托气氛最省心的选择。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.78,
+      "priority": 11,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "WINE-20",
+        "快速建议"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "WINE-21",
+      "name": "白葡萄酒酸度过高",
+      "conditions": [
+        {
+          "key": "现象",
+          "op": "contains",
+          "value": "酸涩刺口",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "类型",
+          "op": "contains",
+          "value": "白葡萄酒",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "酸度过高（未到平衡）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:酸度过高（未到平衡）",
+          "value": "酸度过高（未到平衡）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#WINE-21",
+          "value": "白葡萄酒酸涩刺口、难以入口，常见于寒冷产区年轻酒或温度过低放大酸感：先回温到 10–12℃ 再试，搭配油脂丰富的菜肴平衡酸度；尖锐酸若始终不化，说明酒尚未到适饮窗口。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.83,
+      "priority": 10,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "WINE-21",
+        "标准方案"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "WINE-EGG",
+      "name": "SOLCAT 酒窖master（彩蛋）",
+      "conditions": [
+        {
+          "key": "关键词",
+          "op": "contains",
+          "value": "solcat酒窖",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "SOLCAT酒窖（传说级）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:SOLCAT酒窖（传说级）",
+          "value": "SOLCAT酒窖（传说级）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "彩蛋模式",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#WINE-EGG",
+          "value": "恭喜解锁隐藏酒窖：SOLCAT 品酒心法 —— 一杯见风土，一口识年份；好酒不贪杯，懂酒更懂人。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        },
+        {
+          "key": "彩蛋",
+          "value": "🏆 隐藏彩蛋已解锁：SOLCAT 酒窖master —— 一杯见风土，一口识年份。",
+          "cf": 1.0,
+          "action_type": "assert"
+        }
+      ],
+      "cf": 0.99,
+      "priority": 999,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "WINE-EGG",
+        "彩蛋模式"
+      ],
+      "fire_count": 0
+    }
+  ],
+  "egg": "SOLCAT-WINE-2K26",
+  "fact_config": {
+    "multi": [
+      {
+        "key": "类型",
+        "label": "酒款类型（可多选）",
+        "options": [
+          "红葡萄酒",
+          "白葡萄酒",
+          "起泡酒",
+          "桃红",
+          "甜酒",
+          "加强酒"
+        ]
+      },
+      {
+        "key": "现象",
+        "label": "品鉴现象（可多选）",
+        "options": [
+          "酸涩刺口",
+          "香气寡淡",
+          "有醋味",
+          "氧化味",
+          "硫磺味",
+          "气泡不足",
+          "挂杯明显",
+          "酒体寡淡",
+          "苦味突出",
+          "软木塞霉味"
+        ]
+      }
+    ],
+    "single": [
+      {
+        "key": "醒酒",
+        "label": "醒酒状态",
+        "options": [
+          "未醒酒",
+          "已醒酒",
+          "过度醒酒",
+          "无需醒酒"
+        ]
+      },
+      {
+        "key": "储存",
+        "label": "储存方式",
+        "options": [
+          "恒温酒柜",
+          "常温室内",
+          "冰箱",
+          "暴晒"
+        ]
+      },
+      {
+        "key": "场合",
+        "label": "饮用场合",
+        "options": [
+          "日常佐餐",
+          "宴请",
+          "收藏",
+          "聚会"
+        ]
+      }
+    ],
+    "number": [
+      {
+        "key": "酒精度",
+        "label": "酒精度（%vol）",
+        "min": 5,
+        "max": 22
+      },
+      {
+        "key": "温度",
+        "label": "侍酒温度（℃）",
+        "min": 0,
+        "max": 30
+      },
+      {
+        "key": "酒龄",
+        "label": "酒龄（年）",
+        "min": 0,
+        "max": 50
+      }
+    ],
+    "text": [
+      {
+        "key": "关键词",
+        "label": "特殊关键词（可选）",
+        "placeholder": "有线索就填…"
+      }
+    ],
+    "demo": {
+      "类型": [
+        "红葡萄酒"
+      ],
+      "现象": [
+        "酸涩刺口"
+      ],
+      "醒酒": "未醒酒",
+      "储存": "恒温酒柜",
+      "场合": "日常佐餐",
+      "酒精度": 13,
+      "温度": 16,
+      "酒龄": 3
+    }
+  },
+  "level_cf": {
+    "快速建议": 0.82,
+    "标准方案": 0.9,
+    "进阶方案": 0.96,
+    "彩蛋模式": 1.0
+  }
+}
