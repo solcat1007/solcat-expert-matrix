@@ -1,0 +1,1427 @@
+{
+  "name": "茶叶冲泡诊断专家系统",
+  "description": "基于 MYCIN 置信度的冲泡参数推理 · 26 条产生式规则",
+  "version": "2.2",
+  "author": "SOLCAT Expert Systems Lab",
+  "rules": [
+    {
+      "id": "TE-01",
+      "name": "绿茶玻璃杯",
+      "conditions": [
+        {
+          "key": "茶类",
+          "op": "contains",
+          "value": "绿茶",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "器具",
+          "op": "contains",
+          "value": "玻璃杯",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "绿茶冲泡",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:绿茶冲泡",
+          "value": "绿茶冲泡",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#TE-01",
+          "value": "绿茶用 80–85℃ 水温、玻璃杯 1:50 茶水比，先注水后投茶（上投法）或先投茶，浸泡 30 秒，保留嫩香与鲜爽。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.94,
+      "priority": 26,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "TE-01",
+        "标准方案"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "TE-02",
+      "name": "嫩芽低温",
+      "conditions": [
+        {
+          "key": "茶类",
+          "op": "contains",
+          "value": "绿茶",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "水温档",
+          "op": "==",
+          "value": "80℃以下",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "嫩芽茶冲泡",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:嫩芽茶冲泡",
+          "value": "嫩芽茶冲泡",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#TE-02",
+          "value": "龙井/碧螺春等嫩芽茶用 80℃ 以下水温，避免烫熟产生熟汤味，用玻璃杯观赏芽叶舒展。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.92,
+      "priority": 25,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "TE-02",
+        "进阶方案"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "TE-03",
+      "name": "乌龙茶盖碗",
+      "conditions": [
+        {
+          "key": "茶类",
+          "op": "contains",
+          "value": "乌龙茶",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "器具",
+          "op": "contains",
+          "value": "盖碗",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "乌龙茶冲泡",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:乌龙茶冲泡",
+          "value": "乌龙茶冲泡",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#TE-03",
+          "value": "乌龙茶用沸水 100℃、盖碗 1:20 茶水比，快速出汤（5–10 秒），闻香品韵，可冲泡 7–10 次。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.95,
+      "priority": 30,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "TE-03",
+        "进阶方案"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "TE-04",
+      "name": "普洱紫砂壶",
+      "conditions": [
+        {
+          "key": "茶类",
+          "op": "contains",
+          "value": "黑茶/普洱",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "器具",
+          "op": "contains",
+          "value": "紫砂壶",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "普洱冲泡",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:普洱冲泡",
+          "value": "普洱冲泡",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#TE-04",
+          "value": "普洱/黑茶用沸水、紫砂壶 1:20 茶水比，先洗茶醒茶，逐泡延长出汤时间，品陈香与回甘。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.94,
+      "priority": 29,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "进阶方案",
+        "TE-04"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "TE-05",
+      "name": "红茶冲泡",
+      "conditions": [
+        {
+          "key": "茶类",
+          "op": "contains",
+          "value": "红茶",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "红茶冲泡",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:红茶冲泡",
+          "value": "红茶冲泡",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#TE-05",
+          "value": "红茶用 90–95℃ 水温、盖碗或壶 1:30 茶水比，浸泡 20–30 秒，可加奶加糖调饮，暖胃香甜。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.91,
+      "priority": 24,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "TE-05",
+        "标准方案"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "TE-06",
+      "name": "白茶冲泡",
+      "conditions": [
+        {
+          "key": "茶类",
+          "op": "contains",
+          "value": "白茶",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "白茶冲泡",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:白茶冲泡",
+          "value": "白茶冲泡",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#TE-06",
+          "value": "白茶新茶用 85–90℃、老白茶可煮饮，盖碗 1:30，浸泡 30 秒起，品味毫香与清甜。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.89,
+      "priority": 22,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "TE-06",
+        "标准方案"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "TE-07",
+      "name": "花茶冲泡",
+      "conditions": [
+        {
+          "key": "茶类",
+          "op": "contains",
+          "value": "花茶",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "花茶冲泡",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:花茶冲泡",
+          "value": "花茶冲泡",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "快速建议",
+          "cf": 0.82,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#TE-07",
+          "value": "花茶用 85–90℃ 水温、玻璃杯 1:50，加盖闷 3–5 分钟让花香释放，欣赏花朵绽放。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.87,
+      "priority": 19,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "TE-07",
+        "快速建议"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "TE-08",
+      "name": "黄茶冲泡",
+      "conditions": [
+        {
+          "key": "茶类",
+          "op": "contains",
+          "value": "黄茶",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "黄茶冲泡",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:黄茶冲泡",
+          "value": "黄茶冲泡",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#TE-08",
+          "value": "黄茶（君山银针）用 85℃、玻璃杯冲泡，闷黄工艺带来甜醇，注意控制时间避免闷熟。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.88,
+      "priority": 21,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "TE-08",
+        "标准方案"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "TE-09",
+      "name": "清淡鲜爽",
+      "conditions": [
+        {
+          "key": "口味",
+          "op": "contains",
+          "value": "清淡鲜爽",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "清淡口",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:清淡口",
+          "value": "清淡口",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "快速建议",
+          "cf": 0.82,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#TE-09",
+          "value": "偏好清淡鲜爽选绿茶/白茶，水温稍低、茶水比偏淡（1:50）、浸泡时间短，突出清甜与鲜爽感。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.88,
+      "priority": 20,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "快速建议",
+        "TE-09"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "TE-10",
+      "name": "醇厚回甘",
+      "conditions": [
+        {
+          "key": "口味",
+          "op": "contains",
+          "value": "醇厚回甘",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "醇厚口",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:醇厚口",
+          "value": "醇厚口",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#TE-10",
+          "value": "偏好醇厚回甘选乌龙/普洱，沸水高温、茶水比偏浓（1:20）、多次冲泡，品味层次与喉韵。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.9,
+      "priority": 23,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "标准方案",
+        "TE-10"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "TE-11",
+      "name": "浓强刺激",
+      "conditions": [
+        {
+          "key": "口味",
+          "op": "contains",
+          "value": "浓强刺激",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "浓强口",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:浓强口",
+          "value": "浓强口",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#TE-11",
+          "value": "偏好浓强选普洱生茶/浓红茶，提高茶水比（1:20）、延长浸泡、沸水冲泡，注意适量饮用。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.87,
+      "priority": 21,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "标准方案",
+        "TE-11"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "TE-12",
+      "name": "花香果香",
+      "conditions": [
+        {
+          "key": "口味",
+          "op": "contains",
+          "value": "花香果香",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "花果香",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:花果香",
+          "value": "花果香",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "快速建议",
+          "cf": 0.82,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#TE-12",
+          "value": "偏好花果香选乌龙茶（如铁观音/大红袍）或花茶，高温激发香气，盖碗闻香，快速出汤。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.86,
+      "priority": 19,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "快速建议",
+        "TE-12"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "TE-13",
+      "name": "水温过高修正",
+      "conditions": [
+        {
+          "key": "茶类",
+          "op": "contains",
+          "value": "绿茶",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "水温档",
+          "op": "==",
+          "value": "沸水100℃",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "水温修正",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:水温修正",
+          "value": "水温修正",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#TE-13",
+          "value": "茶汤苦涩发黄多因水温过高或浸泡过久，绿茶应降温至 80℃、缩短浸泡时间。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.91,
+      "priority": 27,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "TE-13",
+        "进阶方案"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "TE-14",
+      "name": "多次冲泡",
+      "conditions": [
+        {
+          "key": "冲泡次数",
+          "op": ">=",
+          "value": 5,
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "多泡技巧",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:多泡技巧",
+          "value": "多泡技巧",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#TE-14",
+          "value": "优质茶叶可多次冲泡，每泡逐次延长 5–10 秒出汤时间，让滋味均匀释放，乌龙普洱可达 7–10 泡。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.88,
+      "priority": 22,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "TE-14",
+        "标准方案"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "TE-15",
+      "name": "紫砂壶养壶",
+      "conditions": [
+        {
+          "key": "器具",
+          "op": "contains",
+          "value": "紫砂壶",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "紫砂壶使用",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:紫砂壶使用",
+          "value": "紫砂壶使用",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "快速建议",
+          "cf": 0.82,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#TE-15",
+          "value": "紫砂壶适合乌龙/普洱，一壶事一茶，用后清洗晾干，长期养壶形成包浆，忌用洗洁精。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.85,
+      "priority": 18,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "快速建议",
+        "TE-15"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "TE-16",
+      "name": "盖碗出汤",
+      "conditions": [
+        {
+          "key": "器具",
+          "op": "contains",
+          "value": "盖碗",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "盖碗技巧",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:盖碗技巧",
+          "value": "盖碗技巧",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#TE-16",
+          "value": "盖碗冲泡讲究快出汤，注水后 5–10 秒即出，用拇指中指持碗、食指压盖，避免烫手。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.87,
+      "priority": 20,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "TE-16",
+        "标准方案"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "TE-17",
+      "name": "煮茶壶",
+      "conditions": [
+        {
+          "key": "器具",
+          "op": "contains",
+          "value": "煮茶壶",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "煮茶",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:煮茶",
+          "value": "煮茶",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#TE-17",
+          "value": "老白茶/黑茶适合煮饮，煮茶壶先煮水后投茶，沸腾后转小火煮 1–3 分钟，茶汤醇厚。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.86,
+      "priority": 20,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "TE-17",
+        "标准方案"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "TE-18",
+      "name": "浸泡时间",
+      "conditions": [
+        {
+          "key": "浸泡时间",
+          "op": ">=",
+          "value": 60,
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "浸泡控制",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:浸泡控制",
+          "value": "浸泡控制",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "快速建议",
+          "cf": 0.82,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#TE-18",
+          "value": "浸泡时间是关键：绿茶 30 秒、红茶 30 秒、乌龙 5–10 秒快出、普洱逐泡延长，久泡易苦涩。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.85,
+      "priority": 18,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "快速建议",
+        "TE-18"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "TE-19",
+      "name": "茶水比",
+      "conditions": [
+        {
+          "key": "茶水比",
+          "op": "==",
+          "value": "1:20",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "茶水比调整",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:茶水比调整",
+          "value": "茶水比调整",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "快速建议",
+          "cf": 0.82,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#TE-19",
+          "value": "茶水比 1:50 清淡、1:30 适中、1:20 浓郁，按口味与茶类调整，新手从中等浓度起步。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.84,
+      "priority": 17,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "快速建议",
+        "TE-19"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "TE-20",
+      "name": "醒茶",
+      "conditions": [
+        {
+          "key": "茶类",
+          "op": "contains",
+          "value": "乌龙茶",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "醒茶洗茶",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:醒茶洗茶",
+          "value": "醒茶洗茶",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "快速建议",
+          "cf": 0.82,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#TE-20",
+          "value": "乌龙/普洱第一泡快速润茶（洗茶）唤醒茶叶、洗去浮尘，弃去不饮，从第二泡开始品饮。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.86,
+      "priority": 19,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "TE-20",
+        "快速建议"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "TE-21",
+      "name": "飘逸杯快出",
+      "conditions": [
+        {
+          "key": "器具",
+          "op": "contains",
+          "value": "飘逸杯",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "飘逸杯便捷冲泡",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:飘逸杯便捷冲泡",
+          "value": "飘逸杯便捷冲泡",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#TE-21",
+          "value": "办公室用飘逸杯最省心：投茶后注水，按下滤键即快速出汤，茶水分离避免久泡苦涩；按茶类调水温（绿茶 80-85℃、乌龙红茶沸水），一杯多用、随泡随饮。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.86,
+      "priority": 23,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "TE-21",
+        "标准方案"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "TE-22",
+      "name": "绿茶中比润泡",
+      "conditions": [
+        {
+          "key": "茶类",
+          "op": "contains",
+          "value": "绿茶",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "茶水比",
+          "op": "==",
+          "value": "1:30",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "绿茶适中茶水比冲泡",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:绿茶适中茶水比冲泡",
+          "value": "绿茶适中茶水比冲泡",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#TE-22",
+          "value": "绿茶除 1:50 清淡外，用 1:30 适中茶水比更能泡出饱满鲜爽：85℃ 水温、玻璃杯浸泡 30-40 秒，芽叶舒展观赏性强；比 1:20 更不易苦涩，兼顾浓度与清甜。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.9,
+      "priority": 26,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "进阶方案",
+        "TE-22"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "TE-23",
+      "name": "老白茶煮饮",
+      "conditions": [
+        {
+          "key": "茶类",
+          "op": "contains",
+          "value": "白茶",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "器具",
+          "op": "contains",
+          "value": "煮茶壶",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "老白茶煮饮",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:老白茶煮饮",
+          "value": "老白茶煮饮",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#TE-23",
+          "value": "三年以上的老白茶（寿眉/贡眉）最适合煮饮：先泡后煮，煮茶壶水沸投茶转小火 1-3 分钟，煮出枣香药香、汤感醇厚；新白茶偏鲜爽不宜久煮，煮茶忌反复续水过度稀释。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.91,
+      "priority": 27,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "TE-23",
+        "进阶方案"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "TE-24",
+      "name": "红茶浓强调饮",
+      "conditions": [
+        {
+          "key": "茶类",
+          "op": "contains",
+          "value": "红茶",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "口味",
+          "op": "contains",
+          "value": "浓强刺激",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "红茶浓强/调饮",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:红茶浓强/调饮",
+          "value": "红茶浓强/调饮",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#TE-24",
+          "value": "偏好浓强口感可用 1:20 茶水比、95-100℃ 冲泡红茶，出汤后加奶加糖调饮不失茶骨；清饮则回到 1:30、90-95℃ 显甜醇。浓泡久浸易涩，出汤要快、杯底留余香。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.87,
+      "priority": 24,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "TE-24",
+        "标准方案"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "TE-25",
+      "name": "普洱耐泡醒茶",
+      "conditions": [
+        {
+          "key": "茶类",
+          "op": "contains",
+          "value": "黑茶/普洱",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "冲泡次数",
+          "op": ">=",
+          "value": 5,
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "普洱/黑茶多次冲泡",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:普洱/黑茶多次冲泡",
+          "value": "普洱/黑茶多次冲泡",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#TE-25",
+          "value": "普洱、黑茶耐泡可冲 7-10 道：沸水醒茶两遍去仓味，前几泡 5-10 秒快出，第五泡起逐次延长 5-10 秒；熟普醇滑、生普回甘，尾水转甜说明内含物释放充分。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.88,
+      "priority": 25,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "进阶方案",
+        "TE-25"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "TE-EGG",
+      "name": "SOLCAT 茶道（彩蛋）",
+      "conditions": [
+        {
+          "key": "关键词",
+          "op": "contains",
+          "value": "solcat茶道",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "SOLCAT茶道（传说级）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:SOLCAT茶道（传说级）",
+          "value": "SOLCAT茶道（传说级）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "彩蛋模式",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#TE-EGG",
+          "value": "恭喜解锁隐藏茶道：SOLCAT 一味 —— 茶不外求，心静则甘；一杯清茶，足以慰风尘。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        },
+        {
+          "key": "彩蛋",
+          "value": "🏆 隐藏彩蛋已解锁：SOLCAT 茶道 —— 喝茶是给忙碌生活按下的暂停键。",
+          "cf": 1.0,
+          "action_type": "assert"
+        }
+      ],
+      "cf": 0.99,
+      "priority": 999,
+      "description": "隐藏彩蛋：输入 solcat茶道 触发",
+      "enabled": true,
+      "tags": [
+        "彩蛋模式",
+        "TE-EGG"
+      ],
+      "fire_count": 0
+    }
+  ],
+  "egg": "SOLCAT-TEA-2K26",
+  "fact_config": {
+    "multi": [
+      {
+        "key": "茶类",
+        "label": "茶叶类别（可多选）",
+        "options": [
+          "绿茶",
+          "白茶",
+          "黄茶",
+          "乌龙茶",
+          "红茶",
+          "黑茶/普洱",
+          "花茶"
+        ]
+      },
+      {
+        "key": "器具",
+        "label": "冲泡器具（可多选）",
+        "options": [
+          "玻璃杯",
+          "盖碗",
+          "紫砂壶",
+          "飘逸杯",
+          "煮茶壶"
+        ]
+      },
+      {
+        "key": "口味",
+        "label": "口味偏好（可多选）",
+        "options": [
+          "清淡鲜爽",
+          "醇厚回甘",
+          "浓强刺激",
+          "花香果香"
+        ]
+      }
+    ],
+    "single": [
+      {
+        "key": "水温档",
+        "label": "水温",
+        "options": [
+          "80℃以下",
+          "80-85℃",
+          "90-95℃",
+          "沸水100℃"
+        ]
+      },
+      {
+        "key": "茶水比",
+        "label": "茶水比",
+        "options": [
+          "1:50",
+          "1:30",
+          "1:20"
+        ]
+      }
+    ],
+    "number": [
+      {
+        "key": "冲泡次数",
+        "label": "计划冲泡次数",
+        "min": 1,
+        "max": 10
+      },
+      {
+        "key": "浸泡时间",
+        "label": "浸泡时间（秒）",
+        "min": 5,
+        "max": 120
+      }
+    ],
+    "text": [
+      {
+        "key": "关键词",
+        "label": "特殊关键词（可选）",
+        "placeholder": "有线索就填…"
+      }
+    ],
+    "demo": {
+      "茶类": [
+        "绿茶"
+      ],
+      "器具": [
+        "玻璃杯"
+      ],
+      "口味": [
+        "清淡鲜爽"
+      ],
+      "水温档": "80-85℃",
+      "茶水比": "1:50",
+      "冲泡次数": 3,
+      "浸泡时间": 30
+    }
+  },
+  "level_cf": {
+    "快速建议": 0.82,
+    "标准方案": 0.9,
+    "进阶方案": 0.96,
+    "彩蛋模式": 1.0
+  }
+}
