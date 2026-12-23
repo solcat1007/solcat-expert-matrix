@@ -1,0 +1,1332 @@
+{
+  "name": "护肤与皮肤问题诊断专家系统",
+  "description": "基于 MYCIN 置信度的皮肤问题研判 · 22 条产生式规则",
+  "version": "2.1",
+  "author": "SOLCAT Expert Systems Lab",
+  "rules": [
+    {
+      "id": "SKIN-01",
+      "name": "油性肌肤过度清洁",
+      "conditions": [
+        {
+          "key": "肤质",
+          "op": "contains",
+          "value": "油性",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "清洁频次",
+          "op": ">=",
+          "value": 3,
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "油性肌肤过度清洁致屏障受损",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:油性肌肤过度清洁致屏障受损",
+          "value": "油性肌肤过度清洁致屏障受损",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#SKIN-01",
+          "value": "油性皮肤一天用洁面产品洗脸 3 次以上，会洗去过多皮脂、破坏皮肤屏障，反而刺激出更多油脂（反射性出油）：改为早晚各一次温和氨基酸洁面，并用 32–34℃ 的温水，洗后及时补水保湿；油皮的核心是控油+补水，不是把脸洗到『咯吱响』。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.93,
+      "priority": 30,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "SKIN-01",
+        "进阶方案"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "SKIN-02",
+      "name": "干性肌肤屏障受损",
+      "conditions": [
+        {
+          "key": "肤质",
+          "op": "contains",
+          "value": "干性",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "现象",
+          "op": "contains",
+          "value": "干燥脱皮",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "干性肌肤屏障受损致干燥脱皮",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:干性肌肤屏障受损致干燥脱皮",
+          "value": "干性肌肤屏障受损致干燥脱皮",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#SKIN-02",
+          "value": "干性皮肤出现干燥脱皮、紧绷起屑，多是皮脂分泌不足又清洁过度，角质层屏障受损使经皮水分流失（TEWL）升高：减少洁面频次、用含神经酰胺/角鲨烷的修复型面霜，避免含酒精与强表活产品；先修屏障，再谈美白抗老。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.91,
+      "priority": 29,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "进阶方案",
+        "SKIN-02"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "SKIN-03",
+      "name": "敏感肌刺激性泛红",
+      "conditions": [
+        {
+          "key": "肤质",
+          "op": "contains",
+          "value": "敏感性",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "现象",
+          "op": "contains",
+          "value": "泛红刺痛",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "敏感肌受刺激泛红刺痛",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:敏感肌受刺激泛红刺痛",
+          "value": "敏感肌受刺激泛红刺痛",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#SKIN-03",
+          "value": "敏感性皮肤泛红、刺痛、灼热，常因选用了含酒精、香精或高浓度功效成分的产品：立即停用刺激源，改用成分精简的舒缓产品（含积雪草、泛醇、马齿苋），以硬防晒代替刺激性防晒霜；敏感肌护理做减法，少即是多。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.92,
+      "priority": 28,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "SKIN-03",
+        "进阶方案"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "SKIN-04",
+      "name": "混合肌分区护理缺失",
+      "conditions": [
+        {
+          "key": "肤质",
+          "op": "contains",
+          "value": "混合性",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "现象",
+          "op": "contains",
+          "value": "油腻光亮",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "混合肌未按 T 区/两颊分区护理",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:混合肌未按 T 区/两颊分区护理",
+          "value": "混合肌未按 T 区/两颊分区护理",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#SKIN-04",
+          "value": "T 区油、两颊干的混合肌若全脸用同一种产品，容易 T 区更油、两颊更干：采用分区护理——T 区用清爽控油产品、两颊用保湿型，面膜也分开敷；混合肌没有『一瓶搞定』，分区才是正解。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.85,
+      "priority": 27,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "标准方案",
+        "SKIN-04"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "SKIN-05",
+      "name": "过度去角质致屏障脆弱",
+      "conditions": [
+        {
+          "key": "护理步骤",
+          "op": "==",
+          "value": "去角质",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "现象",
+          "op": "contains",
+          "value": "泛红刺痛",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "过度去角质致角质层变薄泛红",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:过度去角质致角质层变薄泛红",
+          "value": "过度去角质致角质层变薄泛红",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#SKIN-05",
+          "value": "频繁去角质（磨砂/高浓度酸）会让角质层变薄、出现泛红刺痛和红血丝：健康皮肤角质代谢周期约 28 天，去角质 1–2 周一次即可，敏感肌与屏障受损期应完全停用；角质不是敌人，别把脸当砂纸打磨。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.9,
+      "priority": 26,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "SKIN-05",
+        "进阶方案"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "SKIN-06",
+      "name": "补水不足致干燥细纹",
+      "conditions": [
+        {
+          "key": "现象",
+          "op": "contains",
+          "value": "干燥脱皮",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "补水频次",
+          "op": "<=",
+          "value": 2,
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "补水不足致干燥细纹粗糙",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:补水不足致干燥细纹粗糙",
+          "value": "补水不足致干燥细纹粗糙",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#SKIN-06",
+          "value": "皮肤缺水时角质层瘪塌，会显现干纹和粗糙：洁面后 3 分钟内趁皮肤微湿涂保湿产品锁水，搭配透明质酸等保湿剂与面霜封层；干纹是缺水信号，补水与锁水要同步进行，只拍水不锁水等于白补。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.88,
+      "priority": 25,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "标准方案",
+        "SKIN-06"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "SKIN-07",
+      "name": "水油失衡致油光",
+      "conditions": [
+        {
+          "key": "肤质",
+          "op": "contains",
+          "value": "油性",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "补水频次",
+          "op": "<=",
+          "value": 2,
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "只控油不补水致水油失衡",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:只控油不补水致水油失衡",
+          "value": "只控油不补水致水油失衡",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#SKIN-07",
+          "value": "油皮如果只控油不补水，皮肤会因缺水代偿性分泌更多油脂：补水同样重要，用清爽的保湿水/凝露补充水分再配合控油产品；水油平衡是油皮护理的底层逻辑，越控越油往往是因为越缺越出。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.86,
+      "priority": 24,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "SKIN-07",
+        "标准方案"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "SKIN-08",
+      "name": "补水过度致角质层过水合",
+      "conditions": [
+        {
+          "key": "补水频次",
+          "op": ">=",
+          "value": 8,
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "现象",
+          "op": "contains",
+          "value": "泛红刺痛",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "频繁湿敷/面膜致角质层过度水合",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:频繁湿敷/面膜致角质层过度水合",
+          "value": "频繁湿敷/面膜致角质层过度水合",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#SKIN-08",
+          "value": "补水频次过高（一天多次湿敷、面膜叠加）会让角质层过度水合、变得脆弱易敏：面膜每周 2–3 次、每次 15 分钟即可，不要天天湿敷；皮肤屏障怕『泡』，补水也要有度，适度才是养护。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.83,
+      "priority": 23,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "标准方案",
+        "SKIN-08"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "SKIN-09",
+      "name": "熬夜致肤色暗沉",
+      "conditions": [
+        {
+          "key": "睡眠时长",
+          "op": "<=",
+          "value": 5,
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "现象",
+          "op": "contains",
+          "value": "暗沉色斑",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "长期熬夜致肤色暗沉不均",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:长期熬夜致肤色暗沉不均",
+          "value": "长期熬夜致肤色暗沉不均",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#SKIN-09",
+          "value": "长期睡眠不足会降低皮肤微循环与夜间修复能力，表现为暗沉、肤色不均：尽量保证 7–8 小时睡眠，夜间使用含烟酰胺/维 C 衍生物的修护精华；再贵的精华也补不回熬夜欠下的睡眠债。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.84,
+      "priority": 22,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "SKIN-09",
+        "标准方案"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "SKIN-10",
+      "name": "防晒不足致光老化",
+      "conditions": [
+        {
+          "key": "防晒指数",
+          "op": "<=",
+          "value": 15,
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "现象",
+          "op": "contains",
+          "value": "细纹松弛",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "防晒不足累积致光老化细纹松弛",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:防晒不足累积致光老化细纹松弛",
+          "value": "防晒不足累积致光老化细纹松弛",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#SKIN-10",
+          "value": "UVA/UVB 是皮肤光老化的首要外因，SPF15 以下防护不足，长期积累会导致皱纹和松弛：日常用 SPF30+ PA+++ 防晒霜，户外每 2 小时补涂一次；防晒是性价比最高的抗老手段，胜过多数昂贵精华。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.9,
+      "priority": 21,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "SKIN-10",
+        "进阶方案"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "SKIN-11",
+      "name": "紫外线致晒斑色沉",
+      "conditions": [
+        {
+          "key": "防晒指数",
+          "op": "<=",
+          "value": 20,
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "现象",
+          "op": "contains",
+          "value": "暗沉色斑",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "紫外线刺激致晒斑与炎症色沉",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:紫外线刺激致晒斑与炎症色沉",
+          "value": "紫外线刺激致晒斑与炎症色沉",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#SKIN-11",
+          "value": "紫外线刺激黑色素生成，防晒不足会加重色斑和痘印色沉：坚持防晒的同时搭配烟酰胺、维 C、传明酸等成分抑制黑色素转运；想淡斑先防晒，不防晒的美白等于徒劳。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.89,
+      "priority": 20,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "SKIN-11",
+        "进阶方案"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "SKIN-12",
+      "name": "夏季防晒疏漏",
+      "conditions": [
+        {
+          "key": "季节",
+          "op": "==",
+          "value": "夏季",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "防晒指数",
+          "op": "<=",
+          "value": 15,
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "夏季 SPF 过低防晒疏漏",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:夏季 SPF 过低防晒疏漏",
+          "value": "夏季 SPF 过低防晒疏漏",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#SKIN-12",
+          "value": "夏季紫外线强烈，SPF15 以下难以应对，容易晒伤晒黑：选择 SPF50+ PA++++ 防晒霜，配合遮阳帽、太阳镜、防晒衣做硬防晒，避开 10:00–16:00 强光时段；夏天防晒要软硬兼施。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.82,
+      "priority": 19,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "SKIN-12",
+        "标准方案"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "SKIN-13",
+      "name": "晒后修复不足",
+      "conditions": [
+        {
+          "key": "季节",
+          "op": "==",
+          "value": "夏季",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "现象",
+          "op": "contains",
+          "value": "泛红刺痛",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "晒后泛红刺痛修复不足",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:晒后泛红刺痛修复不足",
+          "value": "晒后泛红刺痛修复不足",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#SKIN-13",
+          "value": "晒后皮肤泛红刺痛，说明已有轻度晒伤，需及时镇静修复：用含芦荟、泛醇的舒缓产品冷敷降温，避免热水洗脸和去角质，待泛红消退再恢复功效护肤；晒后 72 小时是修复黄金期。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.81,
+      "priority": 18,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "标准方案",
+        "SKIN-13"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "SKIN-14",
+      "name": "痤疮痘痘频发",
+      "conditions": [
+        {
+          "key": "现象",
+          "op": "contains",
+          "value": "痘痘频发",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "肤质",
+          "op": "contains",
+          "value": "油性",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "油性肌肤痘痘痤疮频发",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:油性肌肤痘痘痤疮频发",
+          "value": "油性肌肤痘痘痤疮频发",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#SKIN-14",
+          "value": "油性皮肤痘痘频发，多与毛囊皮脂角化异常、痤疮丙酸杆菌繁殖有关：温和清洁＋清爽保湿，点涂含过氧化苯甲酰/水杨酸的产品，严重时就医开具处方药；别用手挤，也别相信一夜祛痘的神话。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.92,
+      "priority": 17,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "SKIN-14",
+        "进阶方案"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "SKIN-15",
+      "name": "毛孔粗大",
+      "conditions": [
+        {
+          "key": "现象",
+          "op": "contains",
+          "value": "毛孔粗大",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "肤质",
+          "op": "contains",
+          "value": "油性",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "皮脂旺盛致毛孔粗大",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:皮脂旺盛致毛孔粗大",
+          "value": "皮脂旺盛致毛孔粗大",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#SKIN-15",
+          "value": "油性皮肤毛孔粗大，多是皮脂分泌旺盛撑大毛囊口：做好清洁和控油，搭配含视黄醇/水杨酸的产品改善角化，配合防晒防止毛孔周围胶原流失；毛孔虽不能真正缩小，但能看起来更细致。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.84,
+      "priority": 16,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "标准方案",
+        "SKIN-15"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "SKIN-16",
+      "name": "黑头粉刺",
+      "conditions": [
+        {
+          "key": "现象",
+          "op": "contains",
+          "value": "毛孔粗大",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "护理步骤",
+          "op": "==",
+          "value": "清洁",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "鼻部黑头开放粉刺",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:鼻部黑头开放粉刺",
+          "value": "鼻部黑头开放粉刺",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#SKIN-16",
+          "value": "鼻部黑头是开放粉刺，皮脂氧化后变黑，并不是脏东西：用含水杨酸的产品软化角栓、配合温和清洁，定期使用清洁面膜；挤和撕拉只会让毛孔更大，科学去黑头靠溶不靠挤。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.83,
+      "priority": 15,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "标准方案",
+        "SKIN-16"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "SKIN-17",
+      "name": "色斑痘印淡化",
+      "conditions": [
+        {
+          "key": "现象",
+          "op": "contains",
+          "value": "暗沉色斑",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "护理步骤",
+          "op": "==",
+          "value": "功效精华",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "暗沉色斑与痘印需长期护理",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:暗沉色斑与痘印需长期护理",
+          "value": "暗沉色斑与痘印需长期护理",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#SKIN-17",
+          "value": "暗沉色斑和炎症后色沉需要长期护理：白天严格防晒，晚上使用烟酰胺、维 C、壬二酸等成分，搭配保湿修护；痘印淡化通常以月为单位，急不得，坚持与防晒是关键。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.86,
+      "priority": 14,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "标准方案",
+        "SKIN-17"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "SKIN-18",
+      "name": "抗衰紧致护理",
+      "conditions": [
+        {
+          "key": "现象",
+          "op": "contains",
+          "value": "细纹松弛",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "护理步骤",
+          "op": "==",
+          "value": "功效精华",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "细纹松弛需抗衰紧致护理",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:细纹松弛需抗衰紧致护理",
+          "value": "细纹松弛需抗衰紧致护理",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#SKIN-18",
+          "value": "细纹松弛是胶原流失的表现：坚持防晒，夜间使用视黄醇（先建立耐受）与胜肽类产品刺激胶原生成，配合保湿；抗老是一场长跑，早防晒＋早用视黄醇的长期收益最大。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.85,
+      "priority": 13,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "标准方案",
+        "SKIN-18"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "SKIN-19",
+      "name": "冬季敏感泛红",
+      "conditions": [
+        {
+          "key": "现象",
+          "op": "contains",
+          "value": "泛红刺痛",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "季节",
+          "op": "==",
+          "value": "冬季",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "冬季温差致敏感肌泛红刺痛",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:冬季温差致敏感肌泛红刺痛",
+          "value": "冬季温差致敏感肌泛红刺痛",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#SKIN-19",
+          "value": "冬季低温干燥加上室内外温差大，敏感肌易泛红刺痛：加强保湿修复屏障，用面霜厚敷、减少清洁和功效成分叠加，外出戴口罩防风；冬天敏感肌要保暖＋修护，精简护肤。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.87,
+      "priority": 12,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "标准方案",
+        "SKIN-19"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "SKIN-20",
+      "name": "冬季干燥脱皮",
+      "conditions": [
+        {
+          "key": "季节",
+          "op": "==",
+          "value": "冬季",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "现象",
+          "op": "contains",
+          "value": "干燥脱皮",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "冬季干燥致皮肤脱皮紧绷",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:冬季干燥致皮肤脱皮紧绷",
+          "value": "冬季干燥致皮肤脱皮紧绷",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#SKIN-20",
+          "value": "冬季空气湿度低、皮脂分泌减少，干性皮肤更容易干燥脱皮：换成滋润型面霜，减少洗脸次数与清洁频次，使用加湿器；冬季保湿要加厚，从爽肤水升级到面霜＋护肤油。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.82,
+      "priority": 11,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "标准方案",
+        "SKIN-20"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "SKIN-21",
+      "name": "夜间修护缺失",
+      "conditions": [
+        {
+          "key": "时段",
+          "op": "==",
+          "value": "晨间",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "睡眠时长",
+          "op": "<=",
+          "value": 6,
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "重晨间轻夜间致修护缺失",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:重晨间轻夜间致修护缺失",
+          "value": "重晨间轻夜间致修护缺失",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "快速建议",
+          "cf": 0.82,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#SKIN-21",
+          "value": "只做晨间护理、忽视夜间修护，会让皮肤错过夜间修复黄金期（23:00–凌晨 2:00 生长激素分泌旺盛）：晚间认真清洁后使用修护精华与面霜，并尽量早睡；白天防护、晚上修护，缺一不可。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.8,
+      "priority": 10,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "快速建议",
+        "SKIN-21"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "SKIN-EGG",
+      "name": "SOLCAT 护肤台master（彩蛋）",
+      "conditions": [
+        {
+          "key": "关键词",
+          "op": "contains",
+          "value": "solcat护肤",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "SOLCAT护肤（传说级）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:SOLCAT护肤（传说级）",
+          "value": "SOLCAT护肤（传说级）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "彩蛋模式",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#SKIN-EGG",
+          "value": "恭喜解锁隐藏护肤台：SOLCAT 护肤心法 —— 清洁温和、保湿锁水、防晒不间断；成分循序渐进，屏障永远优先。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        },
+        {
+          "key": "彩蛋",
+          "value": "🏆 隐藏彩蛋已解锁：SOLCAT 护肤台master —— 清洁温和、保湿锁水、防晒不间断。",
+          "cf": 1.0,
+          "action_type": "assert"
+        }
+      ],
+      "cf": 0.99,
+      "priority": 999,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "SKIN-EGG",
+        "彩蛋模式"
+      ],
+      "fire_count": 0
+    }
+  ],
+  "egg": "SOLCAT-SKINCARE-2K26",
+  "fact_config": {
+    "multi": [
+      {
+        "key": "肤质",
+        "label": "肤质类型（可多选）",
+        "options": [
+          "油性",
+          "干性",
+          "混合性",
+          "敏感性",
+          "中性"
+        ]
+      },
+      {
+        "key": "现象",
+        "label": "皮肤现象（可多选）",
+        "options": [
+          "泛红刺痛",
+          "干燥脱皮",
+          "油腻光亮",
+          "痘痘频发",
+          "暗沉色斑",
+          "细纹松弛",
+          "毛孔粗大",
+          "瘙痒"
+        ]
+      }
+    ],
+    "single": [
+      {
+        "key": "护理步骤",
+        "label": "当前护理步骤",
+        "options": [
+          "清洁",
+          "补水保湿",
+          "防晒",
+          "功效精华",
+          "去角质"
+        ]
+      },
+      {
+        "key": "时段",
+        "label": "护理时段",
+        "options": [
+          "晨间",
+          "夜间"
+        ]
+      },
+      {
+        "key": "季节",
+        "label": "当前季节",
+        "options": [
+          "春季",
+          "夏季",
+          "秋季",
+          "冬季"
+        ]
+      }
+    ],
+    "number": [
+      {
+        "key": "清洁频次",
+        "label": "每日洁面次数（次）",
+        "min": 0,
+        "max": 5
+      },
+      {
+        "key": "防晒指数",
+        "label": "日常防晒 SPF 值",
+        "min": 0,
+        "max": 50
+      },
+      {
+        "key": "补水频次",
+        "label": "每周补水/面膜次数（次）",
+        "min": 0,
+        "max": 10
+      },
+      {
+        "key": "睡眠时长",
+        "label": "每日睡眠时长（小时）",
+        "min": 3,
+        "max": 12
+      }
+    ],
+    "text": [
+      {
+        "key": "关键词",
+        "label": "特殊关键词（可选）",
+        "placeholder": "有线索就填…"
+      }
+    ],
+    "demo": {
+      "肤质": [
+        "油性"
+      ],
+      "现象": [
+        "油腻光亮"
+      ],
+      "护理步骤": "清洁",
+      "时段": "晨间",
+      "季节": "夏季",
+      "清洁频次": 4,
+      "防晒指数": 30,
+      "补水频次": 5,
+      "睡眠时长": 7
+    }
+  },
+  "level_cf": {
+    "快速建议": 0.82,
+    "标准方案": 0.9,
+    "进阶方案": 0.96,
+    "彩蛋模式": 1.0
+  }
+}
