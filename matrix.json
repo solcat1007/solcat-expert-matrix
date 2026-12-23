@@ -1,0 +1,1896 @@
+{
+  "schema": "solcat-expert-matrix/1.0",
+  "owner": "solcat1007",
+  "matrix_repo": "solcat-expert-matrix",
+  "shared_engine_md5": "ae204bb4c610a4d6d6c82f3b742c7f1c",
+  "expert_count": 39,
+  "total_rules": 975,
+  "total_cases": 166000,
+  "stage_ladder": [
+    3600,
+    10000,
+    100000,
+    200000
+  ],
+  "experts": [
+    {
+      "slug": "aquarium",
+      "repo": "aquarium-expert",
+      "name": "水族箱生态诊断专家系统",
+      "description": "基于 MYCIN 置信度的水族生态推理 · 22 条产生式规则",
+      "domain": "",
+      "rules": 22,
+      "cases_total": 3600,
+      "shards": {},
+      "engine_md5": "ae204bb4c610a4d6d6c82f3b742c7f1c",
+      "files": {
+        ".gitignore": {
+          "size": 43,
+          "sha256": "856d3fdd756775132bb6e1d2eb1661655915aee74acafceb3dddc731017e2b2d"
+        },
+        "LICENSE": {
+          "size": 1099,
+          "sha256": "87be29e1d7bbbfc6fb4ff13ccc02cc4aebf954a04279c2c92fd47ff0faa64da6"
+        },
+        "PROJECT_DNA.md": {
+          "size": 3059,
+          "sha256": "5e45adbb2c997b4f77a62f58f78078ec0e24d3190f1156ff3450fa1475a77568"
+        },
+        "README.md": {
+          "size": 5358,
+          "sha256": "dde4f8be726409d1722488bdd539dc7e734b570273eb76b6d0efbf6032fc3d4c"
+        },
+        "cases.json": {
+          "size": 1823796,
+          "sha256": "60f17f7805358d64a592ee784ddc3193fcc50f07893cb82fa5d0f15ba10d81a8"
+        },
+        "cli.py": {
+          "size": 2495,
+          "sha256": "590372e8f2db7ae362cb4b884652c98b00ecf75753bee78ba7ecc47b5df54ff6"
+        },
+        "engine.js": {
+          "size": 12511,
+          "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
+        },
+        "engine/core.py": {
+          "size": 25190,
+          "sha256": "865e054dc925966111b76cb52e851e3205247cea9f97e42ebacd6348760f86e3"
+        },
+        "kb.json": {
+          "size": 31668,
+          "sha256": "69b0ad92bbec0549c15486ca039e1c395637ae96e0d8ff5dac6d026a6579626e"
+        },
+        "kb.py": {
+          "size": 14340,
+          "sha256": "26f9234e1c0e7123f43fe1daf56fddf7e1a4b60fda2d9f74ef3c41ce07d2e70d"
+        }
+      }
+    },
+    {
+      "slug": "astronomy",
+      "repo": "astronomy-expert",
+      "name": "天文观测诊断专家系统",
+      "description": "基于 MYCIN 置信度的观测条件推理 · 26 条产生式规则",
+      "domain": "",
+      "rules": 26,
+      "cases_total": 3600,
+      "shards": {},
+      "engine_md5": "ae204bb4c610a4d6d6c82f3b742c7f1c",
+      "files": {
+        ".gitignore": {
+          "size": 43,
+          "sha256": "856d3fdd756775132bb6e1d2eb1661655915aee74acafceb3dddc731017e2b2d"
+        },
+        "LICENSE": {
+          "size": 1099,
+          "sha256": "87be29e1d7bbbfc6fb4ff13ccc02cc4aebf954a04279c2c92fd47ff0faa64da6"
+        },
+        "README.md": {
+          "size": 5044,
+          "sha256": "c2f2f2aff05646c6139d3bb7b7ffe00e1c3c76b92d65ac5fe8c2191c7c75d8dd"
+        },
+        "cases.json": {
+          "size": 1769136,
+          "sha256": "bb6c2117aaadfe625c74f0911e833f359287073e1292df7e046de920229c825b"
+        },
+        "cli.py": {
+          "size": 2480,
+          "sha256": "c3b672d91b0bf1a2ff545c8a85aeaf6cd3d0854aa03dcc25a72a99c19ef77efb"
+        },
+        "engine.js": {
+          "size": 12511,
+          "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
+        },
+        "engine/core.py": {
+          "size": 25190,
+          "sha256": "865e054dc925966111b76cb52e851e3205247cea9f97e42ebacd6348760f86e3"
+        },
+        "kb.json": {
+          "size": 35433,
+          "sha256": "dc351a6c62a10474959ab9ca396deeac29734ee9278e47336dfddcd12f0251e2"
+        },
+        "kb.py": {
+          "size": 14775,
+          "sha256": "db5ce288db68e11677b43b516f8b13f12c823ecaff5996820ea5db9b06a8577c"
+        }
+      }
+    },
+    {
+      "slug": "baking",
+      "repo": "baking-expert",
+      "name": "烘焙翻车诊断专家系统",
+      "description": "基于 MYCIN 置信度的烘焙翻车归因推理 · 22 条产生式规则",
+      "domain": "",
+      "rules": 22,
+      "cases_total": 3600,
+      "shards": {},
+      "engine_md5": "ae204bb4c610a4d6d6c82f3b742c7f1c",
+      "files": {
+        ".gitignore": {
+          "size": 43,
+          "sha256": "856d3fdd756775132bb6e1d2eb1661655915aee74acafceb3dddc731017e2b2d"
+        },
+        "LICENSE": {
+          "size": 1099,
+          "sha256": "87be29e1d7bbbfc6fb4ff13ccc02cc4aebf954a04279c2c92fd47ff0faa64da6"
+        },
+        "README.md": {
+          "size": 3670,
+          "sha256": "c55e561f19a5c6e977dba01934dbb089b6d1e6204e4b94b5a1fbe2a8268ba045"
+        },
+        "cases.json": {
+          "size": 2040357,
+          "sha256": "22e4a7f8b6547f2fd18a42d409b0e00d76a9d9893bddc048c506477b9888818e"
+        },
+        "cli.py": {
+          "size": 2480,
+          "sha256": "384864f7a6097517cba761f380f672751530bdc491ec610e79582c5f5771cdcf"
+        },
+        "engine.js": {
+          "size": 12511,
+          "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
+        },
+        "engine/core.py": {
+          "size": 25190,
+          "sha256": "865e054dc925966111b76cb52e851e3205247cea9f97e42ebacd6348760f86e3"
+        },
+        "kb.json": {
+          "size": 33608,
+          "sha256": "c07b80833f20f7cf8ce0abd7b36836854b9b96fa58e11c6ab6283cf6d13d1760"
+        },
+        "kb.py": {
+          "size": 14446,
+          "sha256": "964c1939a32831582ce54541009415c15c8e14f7643b2c11bca2b3a0783705c6"
+        }
+      }
+    },
+    {
+      "slug": "beer",
+      "repo": "beer-expert",
+      "name": "精酿啤酒品鉴诊断专家系统",
+      "description": "基于 MYCIN 置信度的风格与风味研判 · 22 条产生式规则",
+      "domain": "",
+      "rules": 22,
+      "cases_total": 10000,
+      "shards": {},
+      "engine_md5": "ae204bb4c610a4d6d6c82f3b742c7f1c",
+      "files": {
+        "README.md": {
+          "size": 3809,
+          "sha256": "1dd704bb9eae66da148560cd449597f23409912492df22848084a4d12840cadc"
+        },
+        "cases.json": {
+          "size": 6348365,
+          "sha256": "0772b56037b66d309f34796ed5e155cdc8348d9821f3832d30f498f95d16949d"
+        },
+        "cli.py": {
+          "size": 2552,
+          "sha256": "ab47b6097cf8c777a5e017576b7bfdcd66623a391b404152df6c397610e944d1"
+        },
+        "engine.js": {
+          "size": 12511,
+          "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
+        },
+        "engine/core.py": {
+          "size": 25190,
+          "sha256": "865e054dc925966111b76cb52e851e3205247cea9f97e42ebacd6348760f86e3"
+        },
+        "kb.json": {
+          "size": 34936,
+          "sha256": "80844f39ce6183cff4dceae7011f6a4f007c6f64e60b421c0ee7b10c039197cf"
+        },
+        "kb.py": {
+          "size": 16030,
+          "sha256": "99b23581e603e30b71f2a36956004e1eb00e52469b078340d7866eade5404f6d"
+        }
+      }
+    },
+    {
+      "slug": "camping",
+      "repo": "camping-expert",
+      "name": "露营装备与故障研判专家系统",
+      "description": "基于 MYCIN 置信度的露营故障归因推理 · 22 条产生式规则",
+      "domain": "",
+      "rules": 22,
+      "cases_total": 3600,
+      "shards": {},
+      "engine_md5": "ae204bb4c610a4d6d6c82f3b742c7f1c",
+      "files": {
+        ".gitignore": {
+          "size": 43,
+          "sha256": "856d3fdd756775132bb6e1d2eb1661655915aee74acafceb3dddc731017e2b2d"
+        },
+        "LICENSE": {
+          "size": 1099,
+          "sha256": "87be29e1d7bbbfc6fb4ff13ccc02cc4aebf954a04279c2c92fd47ff0faa64da6"
+        },
+        "README.md": {
+          "size": 3819,
+          "sha256": "2c00bb5763e894ac467ff383cedba5befd8dbfefbebde297f4a32f301c8ab766"
+        },
+        "cases.json": {
+          "size": 2242430,
+          "sha256": "f12da47802cb291001e5d5b80acbec667752cbcd53de5a2b414c01cbbbb31e55"
+        },
+        "cli.py": {
+          "size": 2513,
+          "sha256": "3b4df24e2ed7d6fc83bbb292bb680b5b289d8c581e50d2bc6bcd07a8261641ad"
+        },
+        "engine.js": {
+          "size": 12511,
+          "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
+        },
+        "engine/core.py": {
+          "size": 25190,
+          "sha256": "865e054dc925966111b76cb52e851e3205247cea9f97e42ebacd6348760f86e3"
+        },
+        "kb.json": {
+          "size": 36517,
+          "sha256": "b50a8972f243ecd8c247e66133eba92f95ad80b58224152ba551d808f4c86d25"
+        },
+        "kb.py": {
+          "size": 15591,
+          "sha256": "e807e3f9180c1bd721b1de866fc83bb059e6dda3cae4e78e7f1b3d1e416814e0"
+        }
+      }
+    },
+    {
+      "slug": "car",
+      "repo": "car-expert",
+      "name": "汽车故障诊断专家系统",
+      "description": "由症状、车型、里程与发生场景出发，用产生式规则推理故障部件、紧急程度与维修建议",
+      "domain": "",
+      "rules": 32,
+      "cases_total": 3600,
+      "shards": {},
+      "engine_md5": "ae204bb4c610a4d6d6c82f3b742c7f1c",
+      "files": {
+        ".gitignore": {
+          "size": 43,
+          "sha256": "856d3fdd756775132bb6e1d2eb1661655915aee74acafceb3dddc731017e2b2d"
+        },
+        "LICENSE": {
+          "size": 1063,
+          "sha256": "d4f60140f4b5dbb2d90a9c03ef3e7c0814defb3e0f68d555579591db7cf9c36e"
+        },
+        "README.md": {
+          "size": 5968,
+          "sha256": "247f8555b4014abf266b7d567d4a1279e69c8065a7c5fd1bc7631b6502e4cd63"
+        },
+        "cases.json": {
+          "size": 1552990,
+          "sha256": "2f214f953a4dbe5170e1979196f21f39380823ef9432044de70b1c90f124df6b"
+        },
+        "cli.py": {
+          "size": 4538,
+          "sha256": "ded2ea0c8d1324954bf3efb3a13caac4ef1613ed1da375cb12e3313b952e5282"
+        },
+        "engine.js": {
+          "size": 12511,
+          "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
+        },
+        "engine/core.py": {
+          "size": 25190,
+          "sha256": "865e054dc925966111b76cb52e851e3205247cea9f97e42ebacd6348760f86e3"
+        },
+        "kb.json": {
+          "size": 35745,
+          "sha256": "40528ea6fc311db7c481da5cf2b52674b9c43df248c2e08eed2de6e77543e299"
+        },
+        "kb.py": {
+          "size": 13950,
+          "sha256": "c9a427bbc798b9a44921f1bf6cdf0faa3a03657b0945d32e09611b638d50762b"
+        }
+      }
+    },
+    {
+      "slug": "career",
+      "repo": "career-expert",
+      "name": "IT 职业规划专家系统",
+      "description": "基于技能、兴趣、经验、学历与期望，用 CF 不确定性推理推荐 IT 职业方向 —— 仅供参考",
+      "domain": "",
+      "rules": 27,
+      "cases_total": 3600,
+      "shards": {},
+      "engine_md5": "ae204bb4c610a4d6d6c82f3b742c7f1c",
+      "files": {
+        ".gitignore": {
+          "size": 43,
+          "sha256": "856d3fdd756775132bb6e1d2eb1661655915aee74acafceb3dddc731017e2b2d"
+        },
+        "LICENSE": {
+          "size": 1063,
+          "sha256": "d4f60140f4b5dbb2d90a9c03ef3e7c0814defb3e0f68d555579591db7cf9c36e"
+        },
+        "README.md": {
+          "size": 4332,
+          "sha256": "eb1def6be296d38acf4456f59cbdc215538d86e14e7fe540379ca1466f69b365"
+        },
+        "cases.json": {
+          "size": 2179023,
+          "sha256": "eb4315a539d330165e0468cd64c4c0fda763b8f36fe2ba7aff147fe3945b4753"
+        },
+        "cli.py": {
+          "size": 2576,
+          "sha256": "b1a8039f9b07680aeb5ba4faacdd69e73cb2e1e207ac538d013bfb729aa4a5f9"
+        },
+        "engine.js": {
+          "size": 12511,
+          "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
+        },
+        "engine/core.py": {
+          "size": 25190,
+          "sha256": "865e054dc925966111b76cb52e851e3205247cea9f97e42ebacd6348760f86e3"
+        },
+        "kb.json": {
+          "size": 35878,
+          "sha256": "e99fb088d1e7120c9b262ade0616f50eb358a1ff2b7c34985657714f7dd7d6fe"
+        },
+        "kb.py": {
+          "size": 15581,
+          "sha256": "362940f1d96781e2674fb3cfe3598fc715b42dccfb810670e670cf362e5c8b68"
+        }
+      }
+    },
+    {
+      "slug": "chef",
+      "repo": "chef-expert",
+      "name": "智能菜谱搭配专家系统",
+      "description": "根据手头食材、口味、场景与忌口，用 CF 不确定性推理推荐菜谱 —— 仅供参考，祝你吃得开心",
+      "domain": "",
+      "rules": 28,
+      "cases_total": 3600,
+      "shards": {},
+      "engine_md5": "ae204bb4c610a4d6d6c82f3b742c7f1c",
+      "files": {
+        ".gitignore": {
+          "size": 43,
+          "sha256": "856d3fdd756775132bb6e1d2eb1661655915aee74acafceb3dddc731017e2b2d"
+        },
+        "LICENSE": {
+          "size": 1063,
+          "sha256": "d4f60140f4b5dbb2d90a9c03ef3e7c0814defb3e0f68d555579591db7cf9c36e"
+        },
+        "README.md": {
+          "size": 4251,
+          "sha256": "ef1c1f2391a882aaa18cea6f4ff97b8699ee5c4ae3755ec6b326d98f3d3e1b79"
+        },
+        "cases.json": {
+          "size": 1906145,
+          "sha256": "83aa507146b33d941f58603791c0e97de321617e98d9be30be5b3c8bc2718002"
+        },
+        "cli.py": {
+          "size": 2250,
+          "sha256": "087b0aa0fbf9f94bd275c47de1fd12baf4fdeb0f8a953a47f7984cb32e146e66"
+        },
+        "engine.js": {
+          "size": 12511,
+          "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
+        },
+        "engine/core.py": {
+          "size": 25190,
+          "sha256": "865e054dc925966111b76cb52e851e3205247cea9f97e42ebacd6348760f86e3"
+        },
+        "kb.json": {
+          "size": 34892,
+          "sha256": "92b48e19c0ec2eb21ed1549ad4a198e9148158c33c953e45f60f1f0030f3cddc"
+        },
+        "kb.py": {
+          "size": 14197,
+          "sha256": "9c0a756c24a89f7fc629560edb9313e755716ecbc44ea0cc25c9dee5fc6534f6"
+        }
+      }
+    },
+    {
+      "slug": "chess",
+      "repo": "chess-expert",
+      "name": "国际象棋局面诊断专家系统",
+      "description": "基于 MYCIN 置信度的局面评估推理 · 28 条产生式规则",
+      "domain": "",
+      "rules": 28,
+      "cases_total": 3600,
+      "shards": {},
+      "engine_md5": "ae204bb4c610a4d6d6c82f3b742c7f1c",
+      "files": {
+        ".gitignore": {
+          "size": 43,
+          "sha256": "856d3fdd756775132bb6e1d2eb1661655915aee74acafceb3dddc731017e2b2d"
+        },
+        "LICENSE": {
+          "size": 1099,
+          "sha256": "87be29e1d7bbbfc6fb4ff13ccc02cc4aebf954a04279c2c92fd47ff0faa64da6"
+        },
+        "PROJECT_DNA.md": {
+          "size": 2556,
+          "sha256": "4a17df3c95e805d36e9c6238825189d048b7b39dbbfc92acb9943848a7814aa2"
+        },
+        "README.md": {
+          "size": 4959,
+          "sha256": "b66abaf3494b1679f44f2eff225c8254fac0950eb573f523bf747522ab88a783"
+        },
+        "cases.json": {
+          "size": 1455986,
+          "sha256": "db420bba751bd1441e08ee9c630c889f02ba6c50b11e6dd8c4f17903be0c5365"
+        },
+        "cli.py": {
+          "size": 2500,
+          "sha256": "823b2ca94fe035daeac0555e2d6210230bc6e0949297d84a6f62f5cb6049c3b1"
+        },
+        "engine.js": {
+          "size": 12511,
+          "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
+        },
+        "engine/core.py": {
+          "size": 25190,
+          "sha256": "865e054dc925966111b76cb52e851e3205247cea9f97e42ebacd6348760f86e3"
+        },
+        "kb.json": {
+          "size": 36689,
+          "sha256": "1b6998e413a6400cd1f1f2845637e985c9b50ac58c3b064722e6fc65ca0d0748"
+        },
+        "kb.py": {
+          "size": 14680,
+          "sha256": "a7d7a8de99d504f379b7eea3ef239a582d4926210e55eb6ef73a5463cd7db0c7"
+        }
+      }
+    },
+    {
+      "slug": "cocktail",
+      "repo": "cocktail-expert",
+      "name": "鸡尾酒调制与配方诊断专家系统",
+      "description": "基于 MYCIN 置信度的鸡尾酒调制研判 · 22 条产生式规则",
+      "domain": "",
+      "rules": 22,
+      "cases_total": 3600,
+      "shards": {},
+      "engine_md5": "ae204bb4c610a4d6d6c82f3b742c7f1c",
+      "files": {
+        ".gitignore": {
+          "size": 43,
+          "sha256": "856d3fdd756775132bb6e1d2eb1661655915aee74acafceb3dddc731017e2b2d"
+        },
+        "LICENSE": {
+          "size": 1099,
+          "sha256": "87be29e1d7bbbfc6fb4ff13ccc02cc4aebf954a04279c2c92fd47ff0faa64da6"
+        },
+        "README.md": {
+          "size": 3682,
+          "sha256": "dea653d0e5b4de5f3708c112a46eb45d50724a47f626dd8483d78cf238aab358"
+        },
+        "cases.json": {
+          "size": 2341143,
+          "sha256": "bab5ea432b841dfa37a4a5063a9709bead488ceb461eceb825e74079c7f985e3"
+        },
+        "cli.py": {
+          "size": 2549,
+          "sha256": "27c836cc3888c890ed6be53455ca495d24ffe2e4bf1956e25564b7424e65e9ad"
+        },
+        "engine.js": {
+          "size": 12511,
+          "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
+        },
+        "engine/core.py": {
+          "size": 25190,
+          "sha256": "865e054dc925966111b76cb52e851e3205247cea9f97e42ebacd6348760f86e3"
+        },
+        "kb.json": {
+          "size": 35210,
+          "sha256": "5b152cbc18d6824864865963b0d4220c410491d236e04fa073fdfe80dc9f2426"
+        },
+        "kb.py": {
+          "size": 16317,
+          "sha256": "234a038dd43fff67c22569c5b827313e4178dcb66579f4733a6d374e96cf4695"
+        }
+      }
+    },
+    {
+      "slug": "coffee",
+      "repo": "coffee-expert",
+      "name": "咖啡冲煮诊断专家系统",
+      "description": "基于 MYCIN 置信度的冲煮参数推理 · 26 条产生式规则",
+      "domain": "",
+      "rules": 26,
+      "cases_total": 3600,
+      "shards": {},
+      "engine_md5": "ae204bb4c610a4d6d6c82f3b742c7f1c",
+      "files": {
+        ".gitignore": {
+          "size": 43,
+          "sha256": "856d3fdd756775132bb6e1d2eb1661655915aee74acafceb3dddc731017e2b2d"
+        },
+        "LICENSE": {
+          "size": 1099,
+          "sha256": "87be29e1d7bbbfc6fb4ff13ccc02cc4aebf954a04279c2c92fd47ff0faa64da6"
+        },
+        "README.md": {
+          "size": 4961,
+          "sha256": "a2ed1efb6db5552e3697d3f3258360cf186c37ba4335b3a8ed6e9bee0555e7a5"
+        },
+        "cases.json": {
+          "size": 1716576,
+          "sha256": "10da1712916de8b4eb7ea95497ac994ad372279f56bfec64bafec638fee6cbc0"
+        },
+        "cli.py": {
+          "size": 2482,
+          "sha256": "027972e9c481248008a040dfcbaad9592d082b3362ba529c1a2911d5ccc4a090"
+        },
+        "engine.js": {
+          "size": 12511,
+          "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
+        },
+        "engine/core.py": {
+          "size": 25190,
+          "sha256": "865e054dc925966111b76cb52e851e3205247cea9f97e42ebacd6348760f86e3"
+        },
+        "kb.json": {
+          "size": 34327,
+          "sha256": "bbba8b6315c607baf0a63f81f92b208e11a13fecb503f474bf15914c6b34882a"
+        },
+        "kb.py": {
+          "size": 14387,
+          "sha256": "53a83419f42977b9af1216b606cd1aa9ca3473f5d643a698e16b1f5dbd1d09b3"
+        }
+      }
+    },
+    {
+      "slug": "dba",
+      "repo": "dba-expert",
+      "name": "数据库故障诊断专家系统",
+      "description": "DBA 排障助手 · 故障定位 / 排查步骤 / 修复与预防",
+      "domain": "",
+      "rules": 26,
+      "cases_total": 3600,
+      "shards": {},
+      "engine_md5": "ae204bb4c610a4d6d6c82f3b742c7f1c",
+      "files": {
+        ".gitignore": {
+          "size": 43,
+          "sha256": "856d3fdd756775132bb6e1d2eb1661655915aee74acafceb3dddc731017e2b2d"
+        },
+        "LICENSE": {
+          "size": 1099,
+          "sha256": "87be29e1d7bbbfc6fb4ff13ccc02cc4aebf954a04279c2c92fd47ff0faa64da6"
+        },
+        "README.md": {
+          "size": 5568,
+          "sha256": "5b2b88e678807a9eb5942dbb1a3a1204881b188a7383acd25a25e153c5f2c590"
+        },
+        "cases.json": {
+          "size": 2154597,
+          "sha256": "f563c8aa58d732a17b0aaadb577750457ee09737cf54b06403ab7e4d67e16fcb"
+        },
+        "cli.py": {
+          "size": 2551,
+          "sha256": "aeb3f518eee8c2a1cdec6946cd8cb868f1412da19de11439a3286a7b2ab30ec8"
+        },
+        "engine.js": {
+          "size": 12511,
+          "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
+        },
+        "engine/core.py": {
+          "size": 25190,
+          "sha256": "865e054dc925966111b76cb52e851e3205247cea9f97e42ebacd6348760f86e3"
+        },
+        "kb.json": {
+          "size": 39878,
+          "sha256": "cd0121238ca5bde271fdb5f7e0008167fb3e050a58e7b9edfc9e1183dfd92489"
+        },
+        "kb.py": {
+          "size": 18928,
+          "sha256": "dbaeeaa5e848bdfdb63b9241c0c58dad9d60d360c3e73480f37a0d8bce6b3f40"
+        }
+      }
+    },
+    {
+      "slug": "devops",
+      "repo": "devops-expert",
+      "name": "DevOps 故障排查专家系统",
+      "description": "研发效能助手 · 根因分析 / 处置步骤 / 回滚与修复",
+      "domain": "",
+      "rules": 26,
+      "cases_total": 3600,
+      "shards": {},
+      "engine_md5": "ae204bb4c610a4d6d6c82f3b742c7f1c",
+      "files": {
+        ".gitignore": {
+          "size": 43,
+          "sha256": "856d3fdd756775132bb6e1d2eb1661655915aee74acafceb3dddc731017e2b2d"
+        },
+        "LICENSE": {
+          "size": 1099,
+          "sha256": "87be29e1d7bbbfc6fb4ff13ccc02cc4aebf954a04279c2c92fd47ff0faa64da6"
+        },
+        "README.md": {
+          "size": 5579,
+          "sha256": "15f446e004340a04d9e429b3f052b2bb6e4950094efa49e9c1d3c840f9b84ae8"
+        },
+        "cases.json": {
+          "size": 2097809,
+          "sha256": "f2ba7c2b3089175777dd13bad2c61ca03c26bacdd4e73b79e94d7ded1d7dedad"
+        },
+        "cli.py": {
+          "size": 2535,
+          "sha256": "18a0565a50be727c96731ff0917a05fccc45306d8f9a8c5821377e24db1e4ea0"
+        },
+        "engine.js": {
+          "size": 12511,
+          "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
+        },
+        "engine/core.py": {
+          "size": 25190,
+          "sha256": "865e054dc925966111b76cb52e851e3205247cea9f97e42ebacd6348760f86e3"
+        },
+        "kb.json": {
+          "size": 38494,
+          "sha256": "e69916eb64a6e798968ccc26e2f2ccf330337e86239256504a04dd6900b0074f"
+        },
+        "kb.py": {
+          "size": 18181,
+          "sha256": "f6bd5c5700625bfda909564a15000924fe021cfb90aff1392bff0030269f4123"
+        }
+      }
+    },
+    {
+      "slug": "emergency",
+      "repo": "emergency-expert",
+      "name": "急救处置指导专家系统",
+      "description": "基于情况类型、意识、呼吸、出血、环境与物资，推理院前急救分级与处置步骤 —— 仅供科普，紧急情况立即拨打 120",
+      "domain": "",
+      "rules": 29,
+      "cases_total": 3600,
+      "shards": {},
+      "engine_md5": "ae204bb4c610a4d6d6c82f3b742c7f1c",
+      "files": {
+        ".gitignore": {
+          "size": 43,
+          "sha256": "856d3fdd756775132bb6e1d2eb1661655915aee74acafceb3dddc731017e2b2d"
+        },
+        "LICENSE": {
+          "size": 1099,
+          "sha256": "87be29e1d7bbbfc6fb4ff13ccc02cc4aebf954a04279c2c92fd47ff0faa64da6"
+        },
+        "README.md": {
+          "size": 4759,
+          "sha256": "84f61185ef5783fbfd8ab1db541f2c98663e7097da31453b9eac450eae4e4180"
+        },
+        "cases.json": {
+          "size": 2423480,
+          "sha256": "074284a37a6fe4098870697e3920cb2b387222c204497cb48f5d40567ef190e6"
+        },
+        "cli.py": {
+          "size": 2420,
+          "sha256": "9be3000bc94c4ebb995d7bfac530bcec9aec94429db2ba29f9f8fd05cbc40948"
+        },
+        "engine.js": {
+          "size": 12511,
+          "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
+        },
+        "engine/core.py": {
+          "size": 25190,
+          "sha256": "865e054dc925966111b76cb52e851e3205247cea9f97e42ebacd6348760f86e3"
+        },
+        "kb.json": {
+          "size": 35309,
+          "sha256": "83d54d71c695fcac83618d275fb975191abb079dc717393c51fc14ce54cbb2ac"
+        },
+        "kb.py": {
+          "size": 17493,
+          "sha256": "ebfd40b63945aab843ee065eb404c83cf2a90a4f40f1ec966b67e102f0269579"
+        }
+      }
+    },
+    {
+      "slug": "financial",
+      "repo": "financial-expert",
+      "name": "个人理财规划专家系统",
+      "description": "资产配置 · 风险偏好 · 储蓄保险 · 养老规划 · 25+ 产生式规则",
+      "domain": "",
+      "rules": 28,
+      "cases_total": 3600,
+      "shards": {},
+      "engine_md5": "ae204bb4c610a4d6d6c82f3b742c7f1c",
+      "files": {
+        ".gitignore": {
+          "size": 43,
+          "sha256": "856d3fdd756775132bb6e1d2eb1661655915aee74acafceb3dddc731017e2b2d"
+        },
+        "LICENSE": {
+          "size": 1099,
+          "sha256": "87be29e1d7bbbfc6fb4ff13ccc02cc4aebf954a04279c2c92fd47ff0faa64da6"
+        },
+        "README.md": {
+          "size": 4837,
+          "sha256": "777c9ab64f2427f1c7b44135367b8709ee7ca177165d2c7b241a8f111ec37c16"
+        },
+        "cases.json": {
+          "size": 2060831,
+          "sha256": "5edd32b3721b70b9652ff10429d2156c2571e04d5758c32726e5301ac4f4a6d0"
+        },
+        "cli.py": {
+          "size": 2386,
+          "sha256": "f7f61660aaf04132e82c6e760e4376c656b0c08fc14e780113a4418802e8f470"
+        },
+        "engine.js": {
+          "size": 12511,
+          "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
+        },
+        "engine/core.py": {
+          "size": 25190,
+          "sha256": "865e054dc925966111b76cb52e851e3205247cea9f97e42ebacd6348760f86e3"
+        },
+        "kb.json": {
+          "size": 40369,
+          "sha256": "b2464130af4d30eb055558ac8c15fc124d5db64ad072d63cf82adc74676896f9"
+        },
+        "kb.py": {
+          "size": 20054,
+          "sha256": "d8a412750d41c4a8f1ec83850f9bec337bf19ec3fef6d6eeedcd125023b06838"
+        }
+      }
+    },
+    {
+      "slug": "fishing",
+      "repo": "fishing-expert",
+      "name": "钓鱼鱼情研判专家系统",
+      "description": "基于 MYCIN 置信度的鱼情研判推理 · 22 条产生式规则",
+      "domain": "",
+      "rules": 22,
+      "cases_total": 3600,
+      "shards": {},
+      "engine_md5": "ae204bb4c610a4d6d6c82f3b742c7f1c",
+      "files": {
+        ".gitignore": {
+          "size": 43,
+          "sha256": "856d3fdd756775132bb6e1d2eb1661655915aee74acafceb3dddc731017e2b2d"
+        },
+        "LICENSE": {
+          "size": 1099,
+          "sha256": "87be29e1d7bbbfc6fb4ff13ccc02cc4aebf954a04279c2c92fd47ff0faa64da6"
+        },
+        "README.md": {
+          "size": 3601,
+          "sha256": "838c819b4e57daa54bd1f313be4389b07ccbf43ecd63df9fb7d1508860e8310d"
+        },
+        "cases.json": {
+          "size": 1683660,
+          "sha256": "a961037f9042ee547e22d185dae6ca921bbea28784519a481a980605ffa1ac55"
+        },
+        "cli.py": {
+          "size": 2495,
+          "sha256": "ae821d475e41b1a5643d4bafbaf527ad9b1f1448ebfc1f216a241c9a82a0b336"
+        },
+        "engine.js": {
+          "size": 12511,
+          "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
+        },
+        "engine/core.py": {
+          "size": 25190,
+          "sha256": "865e054dc925966111b76cb52e851e3205247cea9f97e42ebacd6348760f86e3"
+        },
+        "kb.json": {
+          "size": 30459,
+          "sha256": "454aaf703459915aa103cee89b8d072caca54a0401c940f93396801def9366da"
+        },
+        "kb.py": {
+          "size": 13663,
+          "sha256": "e11ef871d4fa387714647d6642c1d93b14b5843ac4908c016c94925a86223bc1"
+        }
+      }
+    },
+    {
+      "slug": "fitness",
+      "repo": "fitness-expert",
+      "name": "健身训练专家系统",
+      "description": "增肌 · 减脂 · 力量 · 康复 · 饮食搭配 · 25+ 产生式规则",
+      "domain": "",
+      "rules": 28,
+      "cases_total": 3600,
+      "shards": {},
+      "engine_md5": "ae204bb4c610a4d6d6c82f3b742c7f1c",
+      "files": {
+        ".gitignore": {
+          "size": 43,
+          "sha256": "856d3fdd756775132bb6e1d2eb1661655915aee74acafceb3dddc731017e2b2d"
+        },
+        "LICENSE": {
+          "size": 1099,
+          "sha256": "87be29e1d7bbbfc6fb4ff13ccc02cc4aebf954a04279c2c92fd47ff0faa64da6"
+        },
+        "README.md": {
+          "size": 4870,
+          "sha256": "522d443c22f5a3ff2b6127902f91c2eae77e91293f1541baf627aa04519401c3"
+        },
+        "cases.json": {
+          "size": 2275582,
+          "sha256": "7159afb1e464541b7f9615bb0e6bd7be340b23df94959ae007be6672c4004f5c"
+        },
+        "cli.py": {
+          "size": 2374,
+          "sha256": "d319f64fe667e01f7d929fa2dbb23e6efdf6866c2f1ea4c6fcacfcdb64b1f27e"
+        },
+        "engine.js": {
+          "size": 12511,
+          "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
+        },
+        "engine/core.py": {
+          "size": 25190,
+          "sha256": "865e054dc925966111b76cb52e851e3205247cea9f97e42ebacd6348760f86e3"
+        },
+        "kb.json": {
+          "size": 42858,
+          "sha256": "cc05d1fc850059278a04635b8f1ff10d156e063f5a08079d946984e80d9f1b41"
+        },
+        "kb.py": {
+          "size": 21398,
+          "sha256": "aca17bbe2ea16d3233586eef869630e991d185254c9cbf3eb8c1308bb66cb0c5"
+        }
+      }
+    },
+    {
+      "slug": "language",
+      "repo": "language-expert",
+      "name": "外语学习诊断专家系统",
+      "description": "基于 MYCIN 置信度的语言学习路径推理 · 20+ 产生式规则",
+      "domain": "",
+      "rules": 21,
+      "cases_total": 3600,
+      "shards": {},
+      "engine_md5": "ae204bb4c610a4d6d6c82f3b742c7f1c",
+      "files": {
+        ".gitignore": {
+          "size": 43,
+          "sha256": "856d3fdd756775132bb6e1d2eb1661655915aee74acafceb3dddc731017e2b2d"
+        },
+        "LICENSE": {
+          "size": 1099,
+          "sha256": "87be29e1d7bbbfc6fb4ff13ccc02cc4aebf954a04279c2c92fd47ff0faa64da6"
+        },
+        "README.md": {
+          "size": 4177,
+          "sha256": "be4f32dfb1e70429c9629af7bd5f4817b085ee96ee5300d56bcd8f6be76f84a3"
+        },
+        "cases.json": {
+          "size": 1422604,
+          "sha256": "1293599c57b61d9fd8a1087324eb81253efe6f2d5df65e2a7e73de420a29bde0"
+        },
+        "cli.py": {
+          "size": 2489,
+          "sha256": "7e761abefbbcbef4c08524acfd180a81c12d6c42e5f8e8ab8ad9f43637bed859"
+        },
+        "engine.js": {
+          "size": 12511,
+          "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
+        },
+        "engine/core.py": {
+          "size": 25190,
+          "sha256": "865e054dc925966111b76cb52e851e3205247cea9f97e42ebacd6348760f86e3"
+        },
+        "kb.json": {
+          "size": 27527,
+          "sha256": "4e44c898b738286a1ba1ebbc54322cfef08917195e52f2d87f75d8f6d32f37f7"
+        },
+        "kb.py": {
+          "size": 12434,
+          "sha256": "2a8d911fa1bf26bfcf5c22e9d3f112af3457560a7d763e82ae50b08bb9fd1fd1"
+        }
+      }
+    },
+    {
+      "slug": "legal",
+      "repo": "legal-expert",
+      "name": "法律咨询专家系统",
+      "description": "劳动争议 · 消费维权 · 婚姻家庭 · 交通事故 · 25+ 产生式规则",
+      "domain": "",
+      "rules": 29,
+      "cases_total": 3600,
+      "shards": {},
+      "engine_md5": "ae204bb4c610a4d6d6c82f3b742c7f1c",
+      "files": {
+        ".gitignore": {
+          "size": 43,
+          "sha256": "856d3fdd756775132bb6e1d2eb1661655915aee74acafceb3dddc731017e2b2d"
+        },
+        "LICENSE": {
+          "size": 1099,
+          "sha256": "87be29e1d7bbbfc6fb4ff13ccc02cc4aebf954a04279c2c92fd47ff0faa64da6"
+        },
+        "README.md": {
+          "size": 4921,
+          "sha256": "2b6a58bc392ce839d8c663dbfe2cdc62755057847d0b712be57b8e15ff4bf5b4"
+        },
+        "cases.json": {
+          "size": 2448380,
+          "sha256": "b9cc8588862e8220aa34ed2426ac3cf7dfe9a7c6d48375a5df251d944c3440af"
+        },
+        "cli.py": {
+          "size": 2374,
+          "sha256": "d6d141a3bf0fded23cc8ca8af60996236f14cb500372652870fdd8300a241d45"
+        },
+        "engine.js": {
+          "size": 12511,
+          "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
+        },
+        "engine/core.py": {
+          "size": 25190,
+          "sha256": "865e054dc925966111b76cb52e851e3205247cea9f97e42ebacd6348760f86e3"
+        },
+        "kb.json": {
+          "size": 47615,
+          "sha256": "d81bba07d8c58c4c18db61f02c7fd8e073c150199aab600d7694b3a4773b9d89"
+        },
+        "kb.py": {
+          "size": 22793,
+          "sha256": "51ecaadffa0c398b3530047b4fca83fccde05665845747ee188fca20d160556c"
+        }
+      }
+    },
+    {
+      "slug": "logic-puzzle",
+      "repo": "logic-puzzle-expert",
+      "name": "骑士与骗子",
+      "description": "A 说：我们俩都是骗子。用反证法与排除法确定两人身份",
+      "domain": "",
+      "rules": 21,
+      "cases_total": 3600,
+      "shards": {},
+      "engine_md5": "ae204bb4c610a4d6d6c82f3b742c7f1c",
+      "files": {
+        ".gitignore": {
+          "size": 43,
+          "sha256": "856d3fdd756775132bb6e1d2eb1661655915aee74acafceb3dddc731017e2b2d"
+        },
+        "LICENSE": {
+          "size": 1063,
+          "sha256": "d4f60140f4b5dbb2d90a9c03ef3e7c0814defb3e0f68d555579591db7cf9c36e"
+        },
+        "README.md": {
+          "size": 5609,
+          "sha256": "a24fa5920d2e1ed41effdb4c4008de8681190f714db0de87f03451d3fb3e1e49"
+        },
+        "cases.json": {
+          "size": 1296153,
+          "sha256": "02727734bd260f0c353e8f5ca55f3c4e1194652d29764c3d826558d68ae08268"
+        },
+        "cli.py": {
+          "size": 2387,
+          "sha256": "905a974d0ae4fb22f33bdb1d7eacf42c4c049e8e3bc5ff78cdd44f0c7ec6563d"
+        },
+        "engine.js": {
+          "size": 12511,
+          "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
+        },
+        "engine/core.py": {
+          "size": 25190,
+          "sha256": "865e054dc925966111b76cb52e851e3205247cea9f97e42ebacd6348760f86e3"
+        },
+        "kb.json": {
+          "size": 16731,
+          "sha256": "e4d6bdbdc7325ad908f09506066c0f18512103593c3827fbecf7fcc7818d28b2"
+        },
+        "kb.py": {
+          "size": 19735,
+          "sha256": "a21300ffaae7374c55d92a1d3490fb416345ac6c7f8735555720fd06018a6963"
+        }
+      }
+    },
+    {
+      "slug": "med",
+      "repo": "med-expert",
+      "name": "常见症状问诊专家系统",
+      "description": "基于 MYCIN 置信度的症状鉴别推理 · 20+ 产生式规则",
+      "domain": "",
+      "rules": 26,
+      "cases_total": 3600,
+      "shards": {},
+      "engine_md5": "ae204bb4c610a4d6d6c82f3b742c7f1c",
+      "files": {
+        ".gitignore": {
+          "size": 43,
+          "sha256": "856d3fdd756775132bb6e1d2eb1661655915aee74acafceb3dddc731017e2b2d"
+        },
+        "LICENSE": {
+          "size": 1063,
+          "sha256": "d4f60140f4b5dbb2d90a9c03ef3e7c0814defb3e0f68d555579591db7cf9c36e"
+        },
+        "README.md": {
+          "size": 4456,
+          "sha256": "df01a28e04246b50ee2a9c28ba433b681a5332f5958109ffc89ce2da76db5754"
+        },
+        "cases.json": {
+          "size": 1839055,
+          "sha256": "eab0e0978311966353c776014c0523305692a01f18c690935c2bb5b63ae91c6d"
+        },
+        "cli.py": {
+          "size": 2496,
+          "sha256": "6f80197acc3b73790987eba4e84019827ef0106636c5acc778e690de535c7dfc"
+        },
+        "engine.js": {
+          "size": 12511,
+          "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
+        },
+        "engine/core.py": {
+          "size": 25190,
+          "sha256": "865e054dc925966111b76cb52e851e3205247cea9f97e42ebacd6348760f86e3"
+        },
+        "kb.json": {
+          "size": 40187,
+          "sha256": "c9c30740ee74e1dc33f2422512bf5a41a4d906befa33e8b5352c11ee2aefe2d0"
+        },
+        "kb.py": {
+          "size": 16618,
+          "sha256": "7cde156fc6ca90d31178e267979573e9f35d4eb9620168220fe80babbfffcecf"
+        }
+      }
+    },
+    {
+      "slug": "music",
+      "repo": "music-expert",
+      "name": "音乐学习诊断专家系统",
+      "description": "基于 MYCIN 置信度的音乐学习路径推理 · 26 条产生式规则",
+      "domain": "",
+      "rules": 26,
+      "cases_total": 10000,
+      "shards": {},
+      "engine_md5": "ae204bb4c610a4d6d6c82f3b742c7f1c",
+      "files": {
+        ".gitignore": {
+          "size": 43,
+          "sha256": "856d3fdd756775132bb6e1d2eb1661655915aee74acafceb3dddc731017e2b2d"
+        },
+        "LICENSE": {
+          "size": 1099,
+          "sha256": "87be29e1d7bbbfc6fb4ff13ccc02cc4aebf954a04279c2c92fd47ff0faa64da6"
+        },
+        "README.md": {
+          "size": 4806,
+          "sha256": "bd0d56e5dadf42a353a7a7c077f4a3ca50cc66cbda69f265d03cc8b3b10193b0"
+        },
+        "cases.json": {
+          "size": 5080109,
+          "sha256": "38af63b3143ee26c478e518028fe8c55bd7b3b1858f1f88a7377042af0da6f61"
+        },
+        "cli.py": {
+          "size": 2486,
+          "sha256": "5dbbf43587aed3be42a91236da92eac28759e38886a19dc99e4ca606cc52746e"
+        },
+        "engine.js": {
+          "size": 12511,
+          "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
+        },
+        "engine/core.py": {
+          "size": 25190,
+          "sha256": "865e054dc925966111b76cb52e851e3205247cea9f97e42ebacd6348760f86e3"
+        },
+        "kb.json": {
+          "size": 35887,
+          "sha256": "7fc63a4b8bb44f626eaba133f5a18ec816e4a860a60e5d2ec9e4a4dc516023f7"
+        },
+        "kb.py": {
+          "size": 15181,
+          "sha256": "05c7810e90da39da45abeadbceb7567554a874e4657c9a49badc5f99bfdd5449"
+        }
+      }
+    },
+    {
+      "slug": "network",
+      "repo": "network-expert",
+      "name": "网络故障诊断专家系统",
+      "description": "网络排障助手 · 故障定位 / 诊断命令 / 修复建议",
+      "domain": "",
+      "rules": 26,
+      "cases_total": 3600,
+      "shards": {},
+      "engine_md5": "ae204bb4c610a4d6d6c82f3b742c7f1c",
+      "files": {
+        ".gitignore": {
+          "size": 43,
+          "sha256": "856d3fdd756775132bb6e1d2eb1661655915aee74acafceb3dddc731017e2b2d"
+        },
+        "LICENSE": {
+          "size": 1099,
+          "sha256": "87be29e1d7bbbfc6fb4ff13ccc02cc4aebf954a04279c2c92fd47ff0faa64da6"
+        },
+        "README.md": {
+          "size": 5521,
+          "sha256": "ef271e3fa95bee51f460b18a1b582d67be36b03feec62b287c360ace57b3bbc7"
+        },
+        "cases.json": {
+          "size": 2015431,
+          "sha256": "bff0340db2df5d01506231a2b1cc4ceb1b7bdc4f1c5b4f932c9e59a8e04aff28"
+        },
+        "cli.py": {
+          "size": 2539,
+          "sha256": "8a8a165c754f982575582a141b9fe3d2e41137a1c28d7db0f079a8e18dc6dde9"
+        },
+        "engine.js": {
+          "size": 12511,
+          "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
+        },
+        "engine/core.py": {
+          "size": 25190,
+          "sha256": "865e054dc925966111b76cb52e851e3205247cea9f97e42ebacd6348760f86e3"
+        },
+        "kb.json": {
+          "size": 37560,
+          "sha256": "9a1f138f087fd4c156fc0c51dfab00dceae97360f6ceb4b0a5f9f5dc340ee7b4"
+        },
+        "kb.py": {
+          "size": 17707,
+          "sha256": "c79db75f3ef8308f63a7236c4a40f85fd983fa453be8e1429048850a289e3f2b"
+        }
+      }
+    },
+    {
+      "slug": "nutrition",
+      "repo": "nutrition-expert",
+      "name": "营养膳食诊断专家系统",
+      "description": "基于 MYCIN 置信度的膳食搭配推理 · 26 条产生式规则",
+      "domain": "",
+      "rules": 26,
+      "cases_total": 3600,
+      "shards": {},
+      "engine_md5": "ae204bb4c610a4d6d6c82f3b742c7f1c",
+      "files": {
+        ".gitignore": {
+          "size": 43,
+          "sha256": "856d3fdd756775132bb6e1d2eb1661655915aee74acafceb3dddc731017e2b2d"
+        },
+        "LICENSE": {
+          "size": 1099,
+          "sha256": "87be29e1d7bbbfc6fb4ff13ccc02cc4aebf954a04279c2c92fd47ff0faa64da6"
+        },
+        "README.md": {
+          "size": 4744,
+          "sha256": "eeb998e017f5fdeb96c2f4edf208afee2cc487d92c85ed9816bed693480139b4"
+        },
+        "cases.json": {
+          "size": 1662044,
+          "sha256": "6d045c8ccc11fe60cf7bcfba1b435d333b51e88e401046469e232f0e6178e182"
+        },
+        "cli.py": {
+          "size": 2498,
+          "sha256": "8dd00d85e277f4d0fe94af3a2d74e17af0d559309e4965d1987266e2b1979743"
+        },
+        "engine.js": {
+          "size": 12511,
+          "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
+        },
+        "engine/core.py": {
+          "size": 25190,
+          "sha256": "865e054dc925966111b76cb52e851e3205247cea9f97e42ebacd6348760f86e3"
+        },
+        "kb.json": {
+          "size": 33548,
+          "sha256": "696b1653c0f249170a2a4e43b43d029cc8f69722ea0fac25dd5af958eda7556c"
+        },
+        "kb.py": {
+          "size": 14493,
+          "sha256": "d5a4a3a7ac5af561906d59d322ad64b2be2838b1f4982281c1825d87ff87bf7e"
+        }
+      }
+    },
+    {
+      "slug": "pc-build",
+      "repo": "pc-build-expert",
+      "name": "电脑装机兼容性诊断专家系统",
+      "description": "基于 MYCIN 置信度的装机兼容性研判 · 22 条产生式规则",
+      "domain": "",
+      "rules": 22,
+      "cases_total": 3600,
+      "shards": {},
+      "engine_md5": "ae204bb4c610a4d6d6c82f3b742c7f1c",
+      "files": {
+        "README.md": {
+          "size": 3816,
+          "sha256": "744667d1697947689385271171e67604596b412bc9c7c4ac94afc0312da23617"
+        },
+        "cases.json": {
+          "size": 2232837,
+          "sha256": "ee07b8057defecec4835c666078b096e184c469270379fab9f511ea3186a6adb"
+        },
+        "cli.py": {
+          "size": 2573,
+          "sha256": "05a9f1bec4312eb460c900f965d4adeded5526c2bbe63492d465aaaede00c62a"
+        },
+        "engine.js": {
+          "size": 12511,
+          "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
+        },
+        "engine/core.py": {
+          "size": 25190,
+          "sha256": "865e054dc925966111b76cb52e851e3205247cea9f97e42ebacd6348760f86e3"
+        },
+        "kb.json": {
+          "size": 35349,
+          "sha256": "41decb9efd6adc4295ff0375f42cc854008c7394de4a43262b520546de76cfa3"
+        },
+        "kb.py": {
+          "size": 16034,
+          "sha256": "ccf2f3b9f36acdc745ca3b09a78e4127a05e6ccf6218acadbf7905e3b654261c"
+        }
+      }
+    },
+    {
+      "slug": "perfume",
+      "repo": "perfume-expert",
+      "name": "香水选香与香调诊断专家系统",
+      "description": "基于 MYCIN 置信度的选香与香调研判 · 22 条产生式规则",
+      "domain": "",
+      "rules": 22,
+      "cases_total": 3600,
+      "shards": {},
+      "engine_md5": "ae204bb4c610a4d6d6c82f3b742c7f1c",
+      "files": {
+        "README.md": {
+          "size": 3768,
+          "sha256": "3e3da57a11336ba24a3a71e9a068262abfbb828bf2db503684f1e9d91e74afee"
+        },
+        "cases.json": {
+          "size": 2095733,
+          "sha256": "c4703d76fa91212855bfb621a581295eabfab496f84e3880d04511c0068117d3"
+        },
+        "cli.py": {
+          "size": 2570,
+          "sha256": "33261b6537981a592b8b92a3457200e1191b6b9714b041b892c7ccb7e6421c79"
+        },
+        "engine.js": {
+          "size": 12511,
+          "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
+        },
+        "engine/core.py": {
+          "size": 25190,
+          "sha256": "865e054dc925966111b76cb52e851e3205247cea9f97e42ebacd6348760f86e3"
+        },
+        "kb.json": {
+          "size": 33383,
+          "sha256": "bf061dc23f739a3ac45d7bb2f5c6c2aa0184d23a2566ebae2a035b293d601cf5"
+        },
+        "kb.py": {
+          "size": 15057,
+          "sha256": "7705bf0b733bbd273c7aaed3b3127690ac56396ad8d0987ed102e4acd7611f75"
+        }
+      }
+    },
+    {
+      "slug": "pet",
+      "repo": "pet-expert",
+      "name": "宠物健康问诊专家系统（猫狗）",
+      "description": "基于 CF 不确定性推理的猫狗常见疾病鉴别与护理分级 —— 仅供科普，不替代兽医诊断",
+      "domain": "",
+      "rules": 26,
+      "cases_total": 3600,
+      "shards": {},
+      "engine_md5": "ae204bb4c610a4d6d6c82f3b742c7f1c",
+      "files": {
+        ".gitignore": {
+          "size": 43,
+          "sha256": "856d3fdd756775132bb6e1d2eb1661655915aee74acafceb3dddc731017e2b2d"
+        },
+        "LICENSE": {
+          "size": 1063,
+          "sha256": "d4f60140f4b5dbb2d90a9c03ef3e7c0814defb3e0f68d555579591db7cf9c36e"
+        },
+        "README.md": {
+          "size": 4567,
+          "sha256": "fd55c90d7865ff4848acacddf793e324a7040f11650ef3c586bd0db116fded17"
+        },
+        "cases.json": {
+          "size": 1805201,
+          "sha256": "6700b60170a3439a57a4491656f27d77e749b186ae30289d0145e56949ec75c8"
+        },
+        "cli.py": {
+          "size": 2421,
+          "sha256": "b7d0bcbf33d5f0b2b188b250f8403efe45906814fab1603a8b46fd33ff89b0a9"
+        },
+        "engine.js": {
+          "size": 12511,
+          "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
+        },
+        "engine/core.py": {
+          "size": 25190,
+          "sha256": "865e054dc925966111b76cb52e851e3205247cea9f97e42ebacd6348760f86e3"
+        },
+        "kb.json": {
+          "size": 34802,
+          "sha256": "59db9b9a597c88279b5ea8b4df8ac1fd4cb4337ec95faf5f030e31d8a067bfd4"
+        },
+        "kb.py": {
+          "size": 15490,
+          "sha256": "f916519ae012c1e1ed0cb970165dc91395246d9f92acd32554ff8138cd3aa6ba"
+        }
+      }
+    },
+    {
+      "slug": "photo",
+      "repo": "photo-expert",
+      "name": "摄影参数诊断专家系统",
+      "description": "基于 MYCIN 置信度的拍摄参数推理 · 26 条产生式规则",
+      "domain": "",
+      "rules": 27,
+      "cases_total": 10000,
+      "shards": {},
+      "engine_md5": "ae204bb4c610a4d6d6c82f3b742c7f1c",
+      "files": {
+        ".gitignore": {
+          "size": 43,
+          "sha256": "856d3fdd756775132bb6e1d2eb1661655915aee74acafceb3dddc731017e2b2d"
+        },
+        "LICENSE": {
+          "size": 1099,
+          "sha256": "87be29e1d7bbbfc6fb4ff13ccc02cc4aebf954a04279c2c92fd47ff0faa64da6"
+        },
+        "README.md": {
+          "size": 4890,
+          "sha256": "9c0d3e2340d4fcaeaa48880a565c30d0837e6a894ba2116100d6b2c37cb60a6e"
+        },
+        "cases.json": {
+          "size": 4863484,
+          "sha256": "8e965c01c33dc043deb15556af928a51b7a9108200ed2a22a79eee973bad96a7"
+        },
+        "cli.py": {
+          "size": 2492,
+          "sha256": "27707bbdeb23cc7d6afbfe2ed73432b8c07bbc20a30908050273301aa0547203"
+        },
+        "engine.js": {
+          "size": 12511,
+          "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
+        },
+        "engine/core.py": {
+          "size": 25190,
+          "sha256": "865e054dc925966111b76cb52e851e3205247cea9f97e42ebacd6348760f86e3"
+        },
+        "kb.json": {
+          "size": 37896,
+          "sha256": "20c51cf6c68521c46c26988c892a0e1f969292189f89f96c2d08bcef69db7ac3"
+        },
+        "kb.py": {
+          "size": 14930,
+          "sha256": "e62b58cbdbb26c761fe0646bbf37af595d1ded23dbcde3630a726e8994d2c2d5"
+        }
+      }
+    },
+    {
+      "slug": "plant",
+      "repo": "plant-expert",
+      "name": "植物病虫害诊断专家系统",
+      "description": "病虫害 / 营养缺乏鉴别诊断 · 物理 / 生物 / 农药三级防治",
+      "domain": "",
+      "rules": 26,
+      "cases_total": 3600,
+      "shards": {},
+      "engine_md5": "ae204bb4c610a4d6d6c82f3b742c7f1c",
+      "files": {
+        ".gitignore": {
+          "size": 43,
+          "sha256": "856d3fdd756775132bb6e1d2eb1661655915aee74acafceb3dddc731017e2b2d"
+        },
+        "LICENSE": {
+          "size": 1063,
+          "sha256": "d4f60140f4b5dbb2d90a9c03ef3e7c0814defb3e0f68d555579591db7cf9c36e"
+        },
+        "README.md": {
+          "size": 4310,
+          "sha256": "e5e855b1984124ea85f25962e87581c438189cc988fd1c48f8eba1c207c92d60"
+        },
+        "cases.json": {
+          "size": 1752052,
+          "sha256": "8b3ae872a660b54b44ab9ea3507322169948898b64c67302ba6224b247a49ac9"
+        },
+        "cli.py": {
+          "size": 2493,
+          "sha256": "f9c3fdb142815533786720536204cdaa1df962e05143a693803aa5ea45173e3e"
+        },
+        "engine.js": {
+          "size": 12511,
+          "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
+        },
+        "engine/core.py": {
+          "size": 25190,
+          "sha256": "865e054dc925966111b76cb52e851e3205247cea9f97e42ebacd6348760f86e3"
+        },
+        "kb.json": {
+          "size": 38743,
+          "sha256": "1356e2ddb34cf6644fb0b5552d8ec4ffbaa6544df43c474bf7b6be05c67ab3f1"
+        },
+        "kb.py": {
+          "size": 16014,
+          "sha256": "82c1af1d706b48cc268348e792a269128672a8f24f06fd71d5ec6239f05df78e"
+        }
+      }
+    },
+    {
+      "slug": "prompt",
+      "repo": "prompt-expert",
+      "name": "AI 提示词工程诊断专家系统",
+      "description": "基于 MYCIN 置信度的提示词质量研判 · 22 条产生式规则",
+      "domain": "",
+      "rules": 22,
+      "cases_total": 3600,
+      "shards": {},
+      "engine_md5": "ae204bb4c610a4d6d6c82f3b742c7f1c",
+      "files": {
+        ".gitignore": {
+          "size": 43,
+          "sha256": "856d3fdd756775132bb6e1d2eb1661655915aee74acafceb3dddc731017e2b2d"
+        },
+        "LICENSE": {
+          "size": 1076,
+          "sha256": "7ded1d53a1f9094ed5dc924f67485f232f65fdee9c8d1d8b35359113a7e445ea"
+        },
+        "README.md": {
+          "size": 3853,
+          "sha256": "94423a9c3327528fd2c7ac3ceea26bc7530682e283126edb68dd9a8e7c046071"
+        },
+        "cases.json": {
+          "size": 2575414,
+          "sha256": "71210fd1ab1406d80d57563126d3957ea307dd5415de1a2e2d3575c64ce1e64e"
+        },
+        "cli.py": {
+          "size": 2582,
+          "sha256": "37a874407efe52e3d421901acc303f330e1e85d63b234037bf644176e2f61cb6"
+        },
+        "engine.js": {
+          "size": 12511,
+          "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
+        },
+        "engine/core.py": {
+          "size": 25190,
+          "sha256": "865e054dc925966111b76cb52e851e3205247cea9f97e42ebacd6348760f86e3"
+        },
+        "kb.json": {
+          "size": 36287,
+          "sha256": "f1583bf8aa43935f6222097a0d86bcefcc20d9dc064fdda971acdd5cf2b80d6c"
+        },
+        "kb.py": {
+          "size": 17095,
+          "sha256": "b13ef9a9d0ad1f386c0ee092ef4681724d44c63bf744e91c276fdb9688e2425d"
+        }
+      }
+    },
+    {
+      "slug": "psychology",
+      "repo": "psychology-expert",
+      "name": "心理调适专家系统",
+      "description": "基于困扰类型、持续时间、严重程度、生活事件与支持系统，推理可能状态与调适建议 —— 仅供科普，不替代专业帮助",
+      "domain": "",
+      "rules": 27,
+      "cases_total": 3600,
+      "shards": {},
+      "engine_md5": "ae204bb4c610a4d6d6c82f3b742c7f1c",
+      "files": {
+        ".gitignore": {
+          "size": 43,
+          "sha256": "856d3fdd756775132bb6e1d2eb1661655915aee74acafceb3dddc731017e2b2d"
+        },
+        "LICENSE": {
+          "size": 1099,
+          "sha256": "87be29e1d7bbbfc6fb4ff13ccc02cc4aebf954a04279c2c92fd47ff0faa64da6"
+        },
+        "README.md": {
+          "size": 4565,
+          "sha256": "f1346dc0605c4183f90aff49988499ad402095a9bc85e8cc9356e8db5f25ad1c"
+        },
+        "cases.json": {
+          "size": 2223364,
+          "sha256": "8c9e853414960dea3971ac419520d13a90057adb06352554f987f90839c6a55f"
+        },
+        "cli.py": {
+          "size": 2400,
+          "sha256": "61749570556723b85867c531b2ee0bcf94f64885d11b67fbaf57cd2b0cb85819"
+        },
+        "engine.js": {
+          "size": 12511,
+          "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
+        },
+        "engine/core.py": {
+          "size": 25190,
+          "sha256": "865e054dc925966111b76cb52e851e3205247cea9f97e42ebacd6348760f86e3"
+        },
+        "kb.json": {
+          "size": 31779,
+          "sha256": "efa4ce0b09d10e001f6cfe2ac67b4c0230e17647a37f826c332a8e289a3354e7"
+        },
+        "kb.py": {
+          "size": 16083,
+          "sha256": "e33c949ebe8256597a1b982feafc6e3c54272c5063a0adb81852c2501001bf1f"
+        }
+      }
+    },
+    {
+      "slug": "sec",
+      "repo": "sec-expert",
+      "name": "网络安全事件研判专家系统",
+      "description": "SOC 分析师助手 · 威胁研判 / 处置建议 / 推理轨迹",
+      "domain": "",
+      "rules": 25,
+      "cases_total": 3600,
+      "shards": {},
+      "engine_md5": "ae204bb4c610a4d6d6c82f3b742c7f1c",
+      "files": {
+        ".gitignore": {
+          "size": 43,
+          "sha256": "856d3fdd756775132bb6e1d2eb1661655915aee74acafceb3dddc731017e2b2d"
+        },
+        "LICENSE": {
+          "size": 1063,
+          "sha256": "d4f60140f4b5dbb2d90a9c03ef3e7c0814defb3e0f68d555579591db7cf9c36e"
+        },
+        "README.md": {
+          "size": 4376,
+          "sha256": "8929f15df7016eebe3acfb49a153ac13aaa8a385712b52204780aa26fca18f88"
+        },
+        "cases.json": {
+          "size": 1843261,
+          "sha256": "1cdf797e902fefb9058107a19f96d7c27c437c4a66cc33835f19185b5ce0bb41"
+        },
+        "cli.py": {
+          "size": 2496,
+          "sha256": "dd99a3f9d6e91a323e8495bcd7a52dededb843155b8a73c7223dbb8e31442376"
+        },
+        "engine.js": {
+          "size": 12511,
+          "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
+        },
+        "engine/core.py": {
+          "size": 25190,
+          "sha256": "865e054dc925966111b76cb52e851e3205247cea9f97e42ebacd6348760f86e3"
+        },
+        "kb.json": {
+          "size": 36706,
+          "sha256": "fe63c37c66c0c9caa69b55808d949a2a59a9b8f31efc7017be7af469fca5f525"
+        },
+        "kb.py": {
+          "size": 15950,
+          "sha256": "f8255639dbc21c91910821b7454d5c6646f48318beb1b7151255d14b05eb22c3"
+        }
+      }
+    },
+    {
+      "slug": "skincare",
+      "repo": "skincare-expert",
+      "name": "护肤与皮肤问题诊断专家系统",
+      "description": "基于 MYCIN 置信度的皮肤问题研判 · 22 条产生式规则",
+      "domain": "",
+      "rules": 22,
+      "cases_total": 3600,
+      "shards": {},
+      "engine_md5": "ae204bb4c610a4d6d6c82f3b742c7f1c",
+      "files": {
+        ".gitignore": {
+          "size": 43,
+          "sha256": "856d3fdd756775132bb6e1d2eb1661655915aee74acafceb3dddc731017e2b2d"
+        },
+        "LICENSE": {
+          "size": 1099,
+          "sha256": "87be29e1d7bbbfc6fb4ff13ccc02cc4aebf954a04279c2c92fd47ff0faa64da6"
+        },
+        "README.md": {
+          "size": 3778,
+          "sha256": "985d918e17ad3dfc1118f93ac59a1d82ef317a28370078a60b8cac47b9e4ee24"
+        },
+        "cases.json": {
+          "size": 2426654,
+          "sha256": "76a290bc464b7baa196e70a39657f9b8280bf663ad8f287f9c4f3e400f86a220"
+        },
+        "cli.py": {
+          "size": 2549,
+          "sha256": "fab98663ca34440c5a317327604692ee57e270466f553bc37f045807a4deeff4"
+        },
+        "engine.js": {
+          "size": 12511,
+          "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
+        },
+        "engine/core.py": {
+          "size": 25190,
+          "sha256": "865e054dc925966111b76cb52e851e3205247cea9f97e42ebacd6348760f86e3"
+        },
+        "kb.json": {
+          "size": 35745,
+          "sha256": "796dcaa34004e87c8a9604e4b565449f0a485629da0b14b8a57db8577a361b2f"
+        },
+        "kb.py": {
+          "size": 16650,
+          "sha256": "c73fa098978c18465a91f06f50e2f5b8298ff141d79584456027eee7a216ab2c"
+        }
+      }
+    },
+    {
+      "slug": "sleep",
+      "repo": "sleep-expert",
+      "name": "睡眠质量诊断专家系统",
+      "description": "基于 MYCIN 置信度的睡眠问题研判 · 22 条产生式规则",
+      "domain": "",
+      "rules": 22,
+      "cases_total": 10000,
+      "shards": {},
+      "engine_md5": "ae204bb4c610a4d6d6c82f3b742c7f1c",
+      "files": {
+        "README.md": {
+          "size": 3895,
+          "sha256": "de525580599845b5a34460ec2a5d6242772539d076b2db7011e9477a7e6461ec"
+        },
+        "cases.json": {
+          "size": 7386480,
+          "sha256": "36662073e1e51bcdb1936630bcf738de7f074acea06df7c8d60adc6e300621e8"
+        },
+        "cli.py": {
+          "size": 2534,
+          "sha256": "cbccab506c1d9b2e5db1b3a0387422ebe6322d8c16a684fb9f9e6fba7f5e7dcd"
+        },
+        "engine.js": {
+          "size": 12511,
+          "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
+        },
+        "engine/core.py": {
+          "size": 25190,
+          "sha256": "865e054dc925966111b76cb52e851e3205247cea9f97e42ebacd6348760f86e3"
+        },
+        "kb.json": {
+          "size": 36525,
+          "sha256": "1243216d864f28ef10f602cb73de69a31206641fece5b354f615d04bf104d192"
+        },
+        "kb.py": {
+          "size": 17530,
+          "sha256": "65764698a6cc969b43f3586e7a92032e80b601a97d788b6db74b9be9453a6532"
+        }
+      }
+    },
+    {
+      "slug": "study",
+      "repo": "study-expert",
+      "name": "学习方法诊断专家系统",
+      "description": "基于学习阶段、科目类型、主要困难、每天时长与目标，用 CF 不确定性推理诊断学习问题并给出执行计划 —— 仅供参考",
+      "domain": "",
+      "rules": 27,
+      "cases_total": 3600,
+      "shards": {},
+      "engine_md5": "ae204bb4c610a4d6d6c82f3b742c7f1c",
+      "files": {
+        ".gitignore": {
+          "size": 43,
+          "sha256": "856d3fdd756775132bb6e1d2eb1661655915aee74acafceb3dddc731017e2b2d"
+        },
+        "LICENSE": {
+          "size": 1099,
+          "sha256": "87be29e1d7bbbfc6fb4ff13ccc02cc4aebf954a04279c2c92fd47ff0faa64da6"
+        },
+        "README.md": {
+          "size": 4272,
+          "sha256": "ee35b23bb360fbb22052853f69da0c4d022ef738712065c75ea282f1b40770b5"
+        },
+        "cases.json": {
+          "size": 2243440,
+          "sha256": "65c902898b811f9b539af5b83f1c43c2b5fa3c620953de312ebaa9c74ea93bbd"
+        },
+        "cli.py": {
+          "size": 2327,
+          "sha256": "1eefc5c3f4f84150e170402bae69815b33cfa59db6cf59d8e1fa2a628a80d9cb"
+        },
+        "engine.js": {
+          "size": 12511,
+          "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
+        },
+        "engine/core.py": {
+          "size": 25190,
+          "sha256": "865e054dc925966111b76cb52e851e3205247cea9f97e42ebacd6348760f86e3"
+        },
+        "kb.json": {
+          "size": 31768,
+          "sha256": "0dd1c607c73f1f2b424709251887dcd528f2ebb316f42b1d6749a13e4114001f"
+        },
+        "kb.py": {
+          "size": 15361,
+          "sha256": "6499f8a2d9d5d18152a61999eae50a11dcc6b7f6e2a21049c6d7a248e4f8c7b6"
+        }
+      }
+    },
+    {
+      "slug": "tea",
+      "repo": "tea-expert",
+      "name": "茶叶冲泡诊断专家系统",
+      "description": "基于 MYCIN 置信度的冲泡参数推理 · 26 条产生式规则",
+      "domain": "",
+      "rules": 26,
+      "cases_total": 3600,
+      "shards": {},
+      "engine_md5": "ae204bb4c610a4d6d6c82f3b742c7f1c",
+      "files": {
+        ".gitignore": {
+          "size": 43,
+          "sha256": "856d3fdd756775132bb6e1d2eb1661655915aee74acafceb3dddc731017e2b2d"
+        },
+        "LICENSE": {
+          "size": 1099,
+          "sha256": "87be29e1d7bbbfc6fb4ff13ccc02cc4aebf954a04279c2c92fd47ff0faa64da6"
+        },
+        "README.md": {
+          "size": 4703,
+          "sha256": "79f1a28eee433297f1540cb98062f19089f97dc5039c0e228232ddb9ad888dbd"
+        },
+        "cases.json": {
+          "size": 1671790,
+          "sha256": "d1de5c9d3fe2fc899aaf7961c9dd9d731beba32e089f126744b22103b63278ff"
+        },
+        "cli.py": {
+          "size": 2480,
+          "sha256": "32d371063f15da1dbeab887b91e0b9fd31f8171e5193c0f3b1791160066ca32a"
+        },
+        "engine.js": {
+          "size": 12511,
+          "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
+        },
+        "engine/core.py": {
+          "size": 25190,
+          "sha256": "865e054dc925966111b76cb52e851e3205247cea9f97e42ebacd6348760f86e3"
+        },
+        "kb.json": {
+          "size": 34128,
+          "sha256": "fc1cb1ac92bd7bfce537750e540de94c5490206bf2a17dcef3d9c126dbb32984"
+        },
+        "kb.py": {
+          "size": 14322,
+          "sha256": "d3a582b90f4356451688eec2f33b97f1e4de81a5fbe6e5ee891bffff5d46d7b2"
+        }
+      }
+    },
+    {
+      "slug": "watch",
+      "repo": "watch-expert",
+      "name": "腕表选购与养护诊断专家系统",
+      "description": "基于 MYCIN 置信度的选表与养护研判 · 22 条产生式规则",
+      "domain": "",
+      "rules": 22,
+      "cases_total": 3600,
+      "shards": {},
+      "engine_md5": "ae204bb4c610a4d6d6c82f3b742c7f1c",
+      "files": {
+        "README.md": {
+          "size": 3742,
+          "sha256": "9e87c11b4e931393ad96aa08a3c6ca6e7d1a29f2d8cfc8943d84f6d4499d52c9"
+        },
+        "cases.json": {
+          "size": 2218740,
+          "sha256": "7362f181cb47eeb395de700db70319393f8260240bd7da6c40979bfb6c83742e"
+        },
+        "cli.py": {
+          "size": 2542,
+          "sha256": "ea61d96a6a0a80011c2102521d8a66b86642737e1485cacbf7ab3de69a0eb3da"
+        },
+        "engine.js": {
+          "size": 12511,
+          "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
+        },
+        "engine/core.py": {
+          "size": 25190,
+          "sha256": "865e054dc925966111b76cb52e851e3205247cea9f97e42ebacd6348760f86e3"
+        },
+        "kb.json": {
+          "size": 34136,
+          "sha256": "96acf59390376b095b16e101a810fcc92e4fb06122d5db91f17fc2054ab16960"
+        },
+        "kb.py": {
+          "size": 15547,
+          "sha256": "07227d699145817282725f90928f01546afa88932d4a31635f7bedc2716c8fc7"
+        }
+      }
+    },
+    {
+      "slug": "weather",
+      "repo": "weather-expert",
+      "name": "天气现象研判专家系统",
+      "description": "基于 MYCIN 置信度的天气现象推理 · 26 条产生式规则",
+      "domain": "",
+      "rules": 26,
+      "cases_total": 3600,
+      "shards": {},
+      "engine_md5": "ae204bb4c610a4d6d6c82f3b742c7f1c",
+      "files": {
+        ".gitignore": {
+          "size": 43,
+          "sha256": "856d3fdd756775132bb6e1d2eb1661655915aee74acafceb3dddc731017e2b2d"
+        },
+        "LICENSE": {
+          "size": 1099,
+          "sha256": "87be29e1d7bbbfc6fb4ff13ccc02cc4aebf954a04279c2c92fd47ff0faa64da6"
+        },
+        "README.md": {
+          "size": 4741,
+          "sha256": "24ab990555378920acd00c71b6099fd524cb030a2dbd431f4712e46bacc18900"
+        },
+        "cases.json": {
+          "size": 1713085,
+          "sha256": "ee4eb0b183a66bc3f57c0bb9181e63edfb2ceda74d30a62f984afd26e4289313"
+        },
+        "cli.py": {
+          "size": 2480,
+          "sha256": "da8a4b7d8b37b5dbb601f20de17dd1f44701e6f4fe32995b68fb45ef7fc211b3"
+        },
+        "engine.js": {
+          "size": 12511,
+          "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
+        },
+        "engine/core.py": {
+          "size": 25190,
+          "sha256": "865e054dc925966111b76cb52e851e3205247cea9f97e42ebacd6348760f86e3"
+        },
+        "kb.json": {
+          "size": 35650,
+          "sha256": "f5f5c19b0604b9544e2901ed64c07cf433ebfe0e6db549cff6f8aa4609481468"
+        },
+        "kb.py": {
+          "size": 14337,
+          "sha256": "9adff1fce9a77896ed28a0fa4f9533c06e34e0eed1cba8aa0b4c49d9ec191970"
+        }
+      }
+    },
+    {
+      "slug": "wine",
+      "repo": "wine-expert",
+      "name": "葡萄酒品鉴与侍酒诊断专家系统",
+      "description": "基于 MYCIN 置信度的葡萄酒品鉴研判 · 22 条产生式规则",
+      "domain": "",
+      "rules": 22,
+      "cases_total": 3600,
+      "shards": {},
+      "engine_md5": "ae204bb4c610a4d6d6c82f3b742c7f1c",
+      "files": {
+        ".gitignore": {
+          "size": 43,
+          "sha256": "856d3fdd756775132bb6e1d2eb1661655915aee74acafceb3dddc731017e2b2d"
+        },
+        "LICENSE": {
+          "size": 1099,
+          "sha256": "87be29e1d7bbbfc6fb4ff13ccc02cc4aebf954a04279c2c92fd47ff0faa64da6"
+        },
+        "README.md": {
+          "size": 3647,
+          "sha256": "61c469d44cf82301406c72a763dcab41de59198a57f07c0652ad13707ceb55cd"
+        },
+        "cases.json": {
+          "size": 2120518,
+          "sha256": "46b58f7345f9aafcf4ff6b177ff941da935f6c34323b940172d105d56220ab3d"
+        },
+        "cli.py": {
+          "size": 2543,
+          "sha256": "eb255aa244229faad4ef19d73d02a2bbdcf600dad4d1e3179ec9f3bb979cad23"
+        },
+        "engine.js": {
+          "size": 12511,
+          "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
+        },
+        "engine/core.py": {
+          "size": 25190,
+          "sha256": "865e054dc925966111b76cb52e851e3205247cea9f97e42ebacd6348760f86e3"
+        },
+        "kb.json": {
+          "size": 34265,
+          "sha256": "d4936b6a5a7f08802e2880a7978cb9e6d2abe030ff6e872c58f01c091dc28bc2"
+        },
+        "kb.py": {
+          "size": 15673,
+          "sha256": "f24a9921cc4f90bbf4ec005d8f2a2e2a3738df9a382c5ccbdc6680c28d8ec0da"
+        }
+      }
+    }
+  ]
+}
