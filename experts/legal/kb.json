@@ -1,0 +1,1748 @@
+{
+  "name": "法律咨询专家系统",
+  "description": "劳动争议 · 消费维权 · 婚姻家庭 · 交通事故 · 25+ 产生式规则",
+  "version": "2.1",
+  "author": "SOLCAT Expert Systems Lab",
+  "rules": [
+    {
+      "id": "LEG-01",
+      "name": "拖欠劳动报酬",
+      "conditions": [
+        {
+          "key": "问题类型",
+          "op": "==",
+          "value": "劳动仲裁",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "关键情节",
+          "op": "contains",
+          "value": "未发工资",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "结论",
+          "value": "劳动争议（拖欠劳动报酬）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "结论:劳动争议（拖欠劳动报酬）",
+          "value": "劳动争议（拖欠劳动报酬）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "路径",
+          "value": "仲裁前置",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#LEG-01",
+          "value": "维权路径：先书面催告公司支付并保留记录→协商不成向用工所在地劳动监察大队投诉→仍未解决的，自知道权利受侵害起 1 年内向劳动争议仲裁委员会申请仲裁。证据清单：劳动合同、工资条与银行流水、考勤记录、工作群聊天记录、催要欠薪的录音。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.92,
+      "priority": 20,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "仲裁前置",
+        "LEG-01"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "LEG-02",
+      "name": "违法解除劳动合同",
+      "conditions": [
+        {
+          "key": "问题类型",
+          "op": "==",
+          "value": "劳动仲裁",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "关键情节",
+          "op": "contains",
+          "value": "被辞退",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "结论",
+          "value": "劳动争议（违法解除）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "结论:劳动争议（违法解除）",
+          "value": "劳动争议（违法解除）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "路径",
+          "value": "仲裁前置",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#LEG-02",
+          "value": "维权路径：要求公司出具书面解除通知→可主张继续履行或赔偿金（2N）→申请劳动仲裁。证据清单：解除通知/聊天记录、劳动合同、工资流水、工牌与考勤、公司规章制度。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.94,
+      "priority": 22,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "仲裁前置",
+        "LEG-02"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "LEG-03",
+      "name": "未签书面劳动合同二倍工资",
+      "conditions": [
+        {
+          "key": "问题类型",
+          "op": "==",
+          "value": "劳动仲裁",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "关键情节",
+          "op": "contains",
+          "value": "无书面合同",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "结论",
+          "value": "劳动争议（二倍工资）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "结论:劳动争议（二倍工资）",
+          "value": "劳动争议（二倍工资）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "路径",
+          "value": "仲裁前置",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#LEG-03",
+          "value": "维权路径：自用工满 1 个月起未签书面合同的，可主张最多 11 个月二倍工资差额，先协商后仲裁。证据清单：工资流水、考勤、工牌、工作安排聊天记录、入职登记表、同事证言。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.9,
+      "priority": 18,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "仲裁前置",
+        "LEG-03"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "LEG-04",
+      "name": "加班费争议",
+      "conditions": [
+        {
+          "key": "问题类型",
+          "op": "==",
+          "value": "劳动仲裁",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "关键情节",
+          "op": "contains",
+          "value": "加班未付酬",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "结论",
+          "value": "劳动争议（加班费）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "结论:劳动争议（加班费）",
+          "value": "劳动争议（加班费）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "路径",
+          "value": "仲裁前置",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#LEG-04",
+          "value": "维权路径：核算工作日 1.5 倍、休息日 2 倍、法定节假日 3 倍工资→先协商，不成则仲裁。证据清单：考勤表、加班审批单、排班表、加班期间工作沟通记录、工资条。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.88,
+      "priority": 18,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "仲裁前置",
+        "LEG-04"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "LEG-05",
+      "name": "试用期违法约定",
+      "conditions": [
+        {
+          "key": "问题类型",
+          "op": "==",
+          "value": "劳动仲裁",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "关键情节",
+          "op": "contains",
+          "value": "试用期纠纷",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "结论",
+          "value": "劳动争议（试用期违法）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "结论:劳动争议（试用期违法）",
+          "value": "劳动争议（试用期违法）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "路径",
+          "value": "协商优先",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#LEG-05",
+          "value": "维权路径：试用期长度与工资不得低于法定下限，可先向用人单位书面提出异议，必要时仲裁。证据清单：劳动合同、录用通知、工资流水、试用期考核记录。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.86,
+      "priority": 15,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "LEG-05",
+        "协商优先"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "LEG-06",
+      "name": "虚假宣传与欺诈消费",
+      "conditions": [
+        {
+          "key": "问题类型",
+          "op": "==",
+          "value": "消费维权",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "关键情节",
+          "op": "contains",
+          "value": "虚假宣传",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "结论",
+          "value": "消费者权益争议（虚假宣传）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "结论:消费者权益争议（虚假宣传）",
+          "value": "消费者权益争议（虚假宣传）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "路径",
+          "value": "投诉举报",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#LEG-06",
+          "value": "维权路径：与商家协商退货退款→向 12315 平台或市场监管部门投诉→金额较大可主张欺诈性三倍赔偿。证据清单：宣传页面截图、商品实物照片、订单与支付凭证、沟通记录。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.91,
+      "priority": 20,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "投诉举报",
+        "LEG-06"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "LEG-07",
+      "name": "网络购物七天无理由退货",
+      "conditions": [
+        {
+          "key": "问题类型",
+          "op": "==",
+          "value": "消费维权",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "关键情节",
+          "op": "contains",
+          "value": "网购退货",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "结论",
+          "value": "消费者权益争议（无理由退货）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "结论:消费者权益争议（无理由退货）",
+          "value": "消费者权益争议（无理由退货）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "路径",
+          "value": "协商优先",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#LEG-07",
+          "value": "维权路径：在签收后 7 日内申请无理由退货（定制、鲜活等特殊商品除外）→商家拒绝可申请平台介入并投诉。证据清单：订单快照、物流签收记录、商品完好照片、退货申请记录。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.93,
+      "priority": 19,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "LEG-07",
+        "协商优先"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "LEG-08",
+      "name": "商品质量与三包责任",
+      "conditions": [
+        {
+          "key": "问题类型",
+          "op": "==",
+          "value": "消费维权",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "关键情节",
+          "op": "contains",
+          "value": "质量问题",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "结论",
+          "value": "消费者权益争议（质量责任）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "结论:消费者权益争议（质量责任）",
+          "value": "消费者权益争议（质量责任）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "路径",
+          "value": "投诉举报",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#LEG-08",
+          "value": "维权路径：要求修理、更换或退货→商家拒不履行时向 12315 投诉，必要时起诉。证据清单：购买发票、保修卡、故障照片或检测报告、维修记录。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.89,
+      "priority": 18,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "投诉举报",
+        "LEG-08"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "LEG-09",
+      "name": "预付卡商家跑路",
+      "conditions": [
+        {
+          "key": "问题类型",
+          "op": "==",
+          "value": "消费维权",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "关键情节",
+          "op": "contains",
+          "value": "预付卡跑路",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "结论",
+          "value": "消费者权益争议（预付卡）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "结论:消费者权益争议（预付卡）",
+          "value": "消费者权益争议（预付卡）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "路径",
+          "value": "投诉举报",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#LEG-09",
+          "value": "维权路径：联合其他消费者向市场监管部门投诉→涉及诈骗的及时报警→可通过集体诉讼追偿。证据清单：预付合同或会员协议、充值凭证、剩余余额截图、商家失联证据。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.87,
+      "priority": 17,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "LEG-09",
+        "投诉举报"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "LEG-10",
+      "name": "租房押金不退",
+      "conditions": [
+        {
+          "key": "问题类型",
+          "op": "==",
+          "value": "租房纠纷",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "关键情节",
+          "op": "contains",
+          "value": "押金不退",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "结论",
+          "value": "房屋租赁合同纠纷（押金）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "结论:房屋租赁合同纠纷（押金）",
+          "value": "房屋租赁合同纠纷（押金）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "路径",
+          "value": "协商优先",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#LEG-10",
+          "value": "维权路径：先与房东书面沟通并要求列明扣款依据→协商不成向街道/社区调解组织或住建部门投诉→金额较大可起诉。证据清单：租赁合同、押金转账凭证、交房时房屋状况照片、水电燃气结算单。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.9,
+      "priority": 19,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "协商优先",
+        "LEG-10"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "LEG-11",
+      "name": "提前解约与违约金",
+      "conditions": [
+        {
+          "key": "问题类型",
+          "op": "==",
+          "value": "租房纠纷",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "关键情节",
+          "op": "contains",
+          "value": "提前解约",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "结论",
+          "value": "房屋租赁合同纠纷（违约金）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "结论:房屋租赁合同纠纷（违约金）",
+          "value": "房屋租赁合同纠纷（违约金）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "路径",
+          "value": "协商优先",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#LEG-11",
+          "value": "维权路径：核对合同约定的解除条件与违约金标准→违约金过分高于损失可请求调减→协商不成诉讼。证据清单：租赁合同、解约通知、房屋交接记录、损失计算依据。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.88,
+      "priority": 17,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "LEG-11",
+        "协商优先"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "LEG-12",
+      "name": "出租人维修义务",
+      "conditions": [
+        {
+          "key": "问题类型",
+          "op": "==",
+          "value": "租房纠纷",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "关键情节",
+          "op": "contains",
+          "value": "房屋质量问题",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "结论",
+          "value": "房屋租赁合同纠纷（维修义务）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "结论:房屋租赁合同纠纷（维修义务）",
+          "value": "房屋租赁合同纠纷（维修义务）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "路径",
+          "value": "协商优先",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#LEG-12",
+          "value": "维权路径：书面要求房东在合理期限内维修→房东不履行可自行维修并保留票据主张抵扣租金→严重危及安全可解除合同。证据清单：报修聊天记录、故障照片、维修发票、租金支付凭证。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.85,
+      "priority": 16,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "协商优先",
+        "LEG-12"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "LEG-13",
+      "name": "交通事故责任认定",
+      "conditions": [
+        {
+          "key": "问题类型",
+          "op": "==",
+          "value": "交通事故",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "关键情节",
+          "op": "contains",
+          "value": "事故认定",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "结论",
+          "value": "机动车交通事故责任纠纷",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "结论:机动车交通事故责任纠纷",
+          "value": "机动车交通事故责任纠纷",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "路径",
+          "value": "建议诉讼",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#LEG-13",
+          "value": "维权路径：及时报警并由交警出具事故认定书→对认定不服可在 3 日内申请复核→协商赔偿不成起诉。证据清单：事故认定书、现场照片与监控、行车记录仪视频、车辆定损单。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.95,
+      "priority": 26,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "建议诉讼",
+        "LEG-13"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "LEG-14",
+      "name": "交通事故人身损害赔偿",
+      "conditions": [
+        {
+          "key": "问题类型",
+          "op": "==",
+          "value": "交通事故",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "关键情节",
+          "op": "contains",
+          "value": "人身受伤",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "结论",
+          "value": "机动车交通事故责任纠纷（人身损害）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "结论:机动车交通事故责任纠纷（人身损害）",
+          "value": "机动车交通事故责任纠纷（人身损害）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "路径",
+          "value": "建议诉讼",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#LEG-14",
+          "value": "维权路径：先由交强险与商业三者险在限额内赔付→不足部分向侵权人主张→赔偿含医疗费、误工费、护理费、伤残赔偿金等。证据清单：事故认定书、病历与医疗票据、误工证明、伤残鉴定意见。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.94,
+      "priority": 25,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "建议诉讼",
+        "LEG-14"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "LEG-15",
+      "name": "交通肇事逃逸",
+      "conditions": [
+        {
+          "key": "问题类型",
+          "op": "==",
+          "value": "交通事故",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "关键情节",
+          "op": "contains",
+          "value": "肇事逃逸",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "结论",
+          "value": "交通事故（肇事逃逸）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "结论:交通事故（肇事逃逸）",
+          "value": "交通事故（肇事逃逸）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "路径",
+          "value": "紧急求助",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#LEG-15",
+          "value": "维权路径：立即报警并保护现场、调取监控→警方追查肇事方→刑事附带民事赔偿或单独起诉。证据清单：报警回执、现场照片、监控与目击者信息、行车记录仪视频、医疗记录。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.96,
+      "priority": 30,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "紧急求助",
+        "LEG-15"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "LEG-16",
+      "name": "协议离婚",
+      "conditions": [
+        {
+          "key": "问题类型",
+          "op": "==",
+          "value": "婚姻家庭",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "关键情节",
+          "op": "contains",
+          "value": "双方同意离婚",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "结论",
+          "value": "婚姻家庭纠纷（协议离婚）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "结论:婚姻家庭纠纷（协议离婚）",
+          "value": "婚姻家庭纠纷（协议离婚）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "路径",
+          "value": "协商优先",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#LEG-16",
+          "value": "维权路径：双方就子女抚养与财产债务达成书面协议→共同到婚姻登记机关申请，经过 30 天冷静期后办理。证据清单：结婚证、离婚协议书、财产清单、子女出生证明。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.9,
+      "priority": 19,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "协商优先",
+        "LEG-16"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "LEG-17",
+      "name": "家庭暴力与诉讼离婚",
+      "conditions": [
+        {
+          "key": "问题类型",
+          "op": "==",
+          "value": "婚姻家庭",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "关键情节",
+          "op": "contains",
+          "value": "家庭暴力",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "结论",
+          "value": "婚姻家庭纠纷（家暴/离婚）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "结论:婚姻家庭纠纷（家暴/离婚）",
+          "value": "婚姻家庭纠纷（家暴/离婚）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "路径",
+          "value": "紧急求助",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#LEG-17",
+          "value": "维权路径：第一时间报警并申请人身安全保护令→向妇联/社区求助→起诉离婚并可主张损害赔偿。证据清单：报警记录与告诫书、伤情鉴定与就医记录、录音录像、证人证言。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.96,
+      "priority": 30,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "LEG-17",
+        "紧急求助"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "LEG-18",
+      "name": "子女抚养权争议",
+      "conditions": [
+        {
+          "key": "问题类型",
+          "op": "==",
+          "value": "婚姻家庭",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "关键情节",
+          "op": "contains",
+          "value": "子女抚养",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "结论",
+          "value": "婚姻家庭纠纷（抚养权）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "结论:婚姻家庭纠纷（抚养权）",
+          "value": "婚姻家庭纠纷（抚养权）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "路径",
+          "value": "建议诉讼",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#LEG-18",
+          "value": "维权路径：先协商抚养安排→不成则诉讼，法院以最有利于未成年人为原则判决，已满 8 周岁子女应尊重其意愿。证据清单：子女出生证明、收入与居住条件证明、日常照料记录、子女意愿材料。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.89,
+      "priority": 21,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "建议诉讼",
+        "LEG-18"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "LEG-19",
+      "name": "夫妻共同财产分割",
+      "conditions": [
+        {
+          "key": "问题类型",
+          "op": "==",
+          "value": "婚姻家庭",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "关键情节",
+          "op": "contains",
+          "value": "财产分割",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "结论",
+          "value": "婚姻家庭纠纷（财产分割）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "结论:婚姻家庭纠纷（财产分割）",
+          "value": "婚姻家庭纠纷（财产分割）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "路径",
+          "value": "建议诉讼",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#LEG-19",
+          "value": "维权路径：区分个人财产与共同财产→协商分割方案→不成诉讼，可主张照顾子女、女方和无过错方。证据清单：房产证与购房合同、银行流水、股权与车辆登记信息、财产约定协议。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.88,
+      "priority": 20,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "建议诉讼",
+        "LEG-19"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "LEG-20",
+      "name": "法定继承",
+      "conditions": [
+        {
+          "key": "问题类型",
+          "op": "==",
+          "value": "继承纠纷",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "关键情节",
+          "op": "contains",
+          "value": "无遗嘱",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "结论",
+          "value": "继承纠纷（法定继承）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "结论:继承纠纷（法定继承）",
+          "value": "继承纠纷（法定继承）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "路径",
+          "value": "协商优先",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#LEG-20",
+          "value": "维权路径：确定第一顺序继承人（配偶、子女、父母）→协商分割遗产→不成向被继承人住所地法院起诉。证据清单：死亡证明、亲属关系证明、遗产清单与权属凭证、尽扶养义务情况证明。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.9,
+      "priority": 19,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "LEG-20",
+        "协商优先"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "LEG-21",
+      "name": "遗嘱继承争议",
+      "conditions": [
+        {
+          "key": "问题类型",
+          "op": "==",
+          "value": "继承纠纷",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "关键情节",
+          "op": "contains",
+          "value": "有遗嘱",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "结论",
+          "value": "继承纠纷（遗嘱效力）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "结论:继承纠纷（遗嘱效力）",
+          "value": "继承纠纷（遗嘱效力）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "路径",
+          "value": "建议诉讼",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#LEG-21",
+          "value": "维权路径：审查遗嘱形式与实质要件→对效力有争议可起诉确认→公证遗嘱不再当然优先，以最后遗嘱为准。证据清单：遗嘱原件、立遗嘱时的录像或见证人证言、精神状态病历、遗产权属证明。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.92,
+      "priority": 22,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "建议诉讼",
+        "LEG-21"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "LEG-22",
+      "name": "定金罚则",
+      "conditions": [
+        {
+          "key": "问题类型",
+          "op": "==",
+          "value": "合同违约",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "关键情节",
+          "op": "contains",
+          "value": "定金纠纷",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "结论",
+          "value": "合同纠纷（定金）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "结论:合同纠纷（定金）",
+          "value": "合同纠纷（定金）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "路径",
+          "value": "协商优先",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#LEG-22",
+          "value": "维权路径：给付定金方违约不得要求返还，收受方违约应双倍返还→先发函催告，不成起诉。证据清单：书面合同、定金支付凭证、违约事实证据、催告函及送达记录。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.91,
+      "priority": 20,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "协商优先",
+        "LEG-22"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "LEG-23",
+      "name": "违约金过高调减",
+      "conditions": [
+        {
+          "key": "问题类型",
+          "op": "==",
+          "value": "合同违约",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "关键情节",
+          "op": "contains",
+          "value": "违约金争议",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "结论",
+          "value": "合同纠纷（违约金调整）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "结论:合同纠纷（违约金调整）",
+          "value": "合同纠纷（违约金调整）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "路径",
+          "value": "建议诉讼",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#LEG-23",
+          "value": "维权路径：约定违约金超过实际损失 30% 的可请求法院或仲裁机构适当减少→协商不成起诉。证据清单：合同文本、实际损失计算与凭证、履约进度记录、沟通催告记录。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.87,
+      "priority": 18,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "建议诉讼",
+        "LEG-23"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "LEG-24",
+      "name": "工伤认定",
+      "conditions": [
+        {
+          "key": "问题类型",
+          "op": "==",
+          "value": "工伤认定",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "关键情节",
+          "op": "contains",
+          "value": "工作中受伤",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "结论",
+          "value": "工伤保险待遇争议（工伤认定）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "结论:工伤保险待遇争议（工伤认定）",
+          "value": "工伤保险待遇争议（工伤认定）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "路径",
+          "value": "投诉举报",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#LEG-24",
+          "value": "维权路径：用人单位应在事故伤害发生起 30 日内申请工伤认定，单位不申请的职工或近亲属可在 1 年内直接申请→认定后申请劳动能力鉴定并主张待遇。证据清单：劳动合同或劳动关系证明、事故经过说明、首次就诊病历、现场照片与证人证言。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.94,
+      "priority": 26,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "LEG-24",
+        "投诉举报"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "LEG-25",
+      "name": "上下班途中工伤",
+      "conditions": [
+        {
+          "key": "问题类型",
+          "op": "==",
+          "value": "工伤认定",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "关键情节",
+          "op": "contains",
+          "value": "上下班途中受伤",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "结论",
+          "value": "工伤保险待遇争议（通勤工伤）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "结论:工伤保险待遇争议（通勤工伤）",
+          "value": "工伤保险待遇争议（通勤工伤）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "路径",
+          "value": "投诉举报",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#LEG-25",
+          "value": "维权路径：在上下班途中受到非本人主要责任的交通事故伤害可申请工伤认定→需先取得交警责任认定书。证据清单：事故认定书、通勤路线与时间证明、考勤记录、医疗记录。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.9,
+      "priority": 24,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "投诉举报",
+        "LEG-25"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "LEG-26",
+      "name": "邻里噪音与漏水纠纷",
+      "conditions": [
+        {
+          "key": "问题类型",
+          "op": "==",
+          "value": "邻里纠纷",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "结论",
+          "value": "相邻关系纠纷",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "结论:相邻关系纠纷",
+          "value": "相邻关系纠纷",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "路径",
+          "value": "协商优先",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#LEG-26",
+          "value": "维权路径：先友好协商并留存记录→请物业/居委会调解→持续性侵害可起诉要求停止侵害、排除妨碍并赔偿损失。证据清单：噪音分贝检测或视频、漏水现场照片、报修与投诉记录、损失凭证。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.86,
+      "priority": 17,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "LEG-26",
+        "协商优先"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "LEG-27",
+      "name": "民间借贷无借条",
+      "conditions": [
+        {
+          "key": "问题类型",
+          "op": "==",
+          "value": "债务借贷",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "关键情节",
+          "op": "contains",
+          "value": "无借条",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "结论",
+          "value": "民间借贷纠纷",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "结论:民间借贷纠纷",
+          "value": "民间借贷纠纷",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "路径",
+          "value": "建议诉讼",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#LEG-27",
+          "value": "维权路径：先补全书面借条或还款协议→通过微信/录音确认债务→协商不成向被告住所地法院起诉，注意 3 年诉讼时效。证据清单：转账凭证、聊天记录中借款表述、通话录音、催收记录。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.88,
+      "priority": 20,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "建议诉讼",
+        "LEG-27"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "LEG-28",
+      "name": "诉讼时效风险提示",
+      "conditions": [
+        {
+          "key": "时间",
+          "op": "==",
+          "value": "3年以上",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "结论",
+          "value": "诉讼时效风险",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "结论:诉讼时效风险",
+          "value": "诉讼时效风险",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "路径",
+          "value": "时效警示",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#LEG-28",
+          "value": "维权路径：普通诉讼时效为 3 年，自知道或应当知道权利受损及义务人起算→及时通过催告、起诉或达成还款协议中断时效。证据清单：催告函与送达凭证、对方回复确认、既往还款记录。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.78,
+      "priority": 3,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "LEG-28",
+        "时效警示"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "LEG-EGG",
+      "name": "SOLCAT 至高法典",
+      "conditions": [
+        {
+          "key": "关键词",
+          "op": "contains",
+          "value": "solcat法典",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "结论",
+          "value": "SOLCAT 至高法典（隐藏）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "结论:SOLCAT 至高法典（隐藏）",
+          "value": "SOLCAT 至高法典（隐藏）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "路径",
+          "value": "彩蛋模式",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#LEG-EGG",
+          "value": "【隐藏规则】当用户在关键词中输入「solcat法典」时触发。秘籍：法典第一条——一切推理皆始于事实，一切正义皆源于证据。愿你始终保持理性与善意。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        },
+        {
+          "key": "彩蛋",
+          "value": "★ 你已解锁「SOLCAT 至高法典」：推理，是一件很酷的事。",
+          "cf": 1.0,
+          "action_type": "assert"
+        }
+      ],
+      "cf": 0.99,
+      "priority": 99,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "LEG-EGG",
+        "彩蛋模式"
+      ],
+      "fire_count": 0
+    }
+  ],
+  "egg": "SOLCAT-ES-2K26",
+  "fact_config": {
+    "multi": [
+      {
+        "key": "关键情节",
+        "label": "关键情节（可多选）",
+        "options": [
+          "未发工资",
+          "被辞退",
+          "无书面合同",
+          "加班未付酬",
+          "试用期纠纷",
+          "虚假宣传",
+          "网购退货",
+          "质量问题",
+          "预付卡跑路",
+          "押金不退",
+          "提前解约",
+          "房屋质量问题",
+          "事故认定",
+          "人身受伤",
+          "肇事逃逸",
+          "双方同意离婚",
+          "家庭暴力",
+          "子女抚养",
+          "财产分割",
+          "无遗嘱",
+          "有遗嘱",
+          "定金纠纷",
+          "违约金争议",
+          "工作中受伤",
+          "上下班途中受伤",
+          "噪音扰民",
+          "漏水纠纷",
+          "无借条"
+        ]
+      },
+      {
+        "key": "证据情况",
+        "label": "现有证据（可多选）",
+        "options": [
+          "劳动合同",
+          "工资流水",
+          "考勤记录",
+          "聊天记录",
+          "转账凭证",
+          "书面合同",
+          "录音录像",
+          "证人证言",
+          "事故认定书",
+          "医疗记录",
+          "聊天截图",
+          "暂无证据"
+        ]
+      }
+    ],
+    "single": [
+      {
+        "key": "问题类型",
+        "label": "问题类型",
+        "options": [
+          "劳动仲裁",
+          "消费维权",
+          "租房纠纷",
+          "交通事故",
+          "婚姻家庭",
+          "继承纠纷",
+          "合同违约",
+          "工伤认定",
+          "邻里纠纷",
+          "债务借贷"
+        ]
+      },
+      {
+        "key": "主体身份",
+        "label": "你的主体身份",
+        "options": [
+          "劳动者",
+          "消费者",
+          "承租人",
+          "出租人",
+          "机动车方",
+          "配偶",
+          "继承人",
+          "债权人",
+          "债务人",
+          "业主",
+          "其他"
+        ]
+      },
+      {
+        "key": "金额区间",
+        "label": "涉事金额区间",
+        "options": [
+          "1万元以下",
+          "1万-5万元",
+          "5万-20万元",
+          "20万元以上"
+        ]
+      },
+      {
+        "key": "时间",
+        "label": "事情发生距今",
+        "options": [
+          "3个月内",
+          "6个月内",
+          "1年内",
+          "1-3年",
+          "3年以上"
+        ]
+      }
+    ],
+    "number": [
+      {
+        "key": "金额",
+        "label": "涉事金额（元）",
+        "min": 0,
+        "max": 10000000
+      },
+      {
+        "key": "距今月数",
+        "label": "距今时间（月）",
+        "min": 0,
+        "max": 120
+      }
+    ],
+    "text": [
+      {
+        "key": "关键词",
+        "label": "特殊关键词（可选）",
+        "placeholder": "有隐藏线索就填…"
+      }
+    ],
+    "demo": {
+      "问题类型": "劳动仲裁",
+      "关键情节": [
+        "未发工资",
+        "无书面合同"
+      ],
+      "证据情况": [
+        "工资流水",
+        "考勤记录"
+      ],
+      "主体身份": "劳动者",
+      "金额区间": "1万-5万元",
+      "时间": "6个月内",
+      "金额": 32000,
+      "距今月数": 4
+    }
+  },
+  "level_cf": {
+    "紧急求助": 1.0,
+    "建议诉讼": 1.0,
+    "仲裁前置": 1.0,
+    "时效警示": 1.0,
+    "投诉举报": 1.0,
+    "协商优先": 1.0,
+    "彩蛋模式": 1.0
+  },
+  "disclaimer": "本系统仅供法律科普与娱乐演示，不构成法律意见或律师代理。个案差异巨大，复杂案件请咨询执业律师；请勿据此作出重大决策。"
+}
