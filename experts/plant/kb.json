@@ -1,0 +1,1678 @@
+{
+  "name": "植物病虫害诊断专家系统",
+  "description": "病虫害 / 营养缺乏鉴别诊断 · 物理 / 生物 / 农药三级防治",
+  "version": "2.1",
+  "author": "SOLCAT Expert Systems Lab",
+  "rules": [
+    {
+      "id": "PL-01",
+      "name": "白粉病",
+      "conditions": [
+        {
+          "key": "叶片症状",
+          "op": "contains",
+          "value": "白粉",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "部位",
+          "op": "==",
+          "value": "叶片",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "白粉病",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:白粉病",
+          "value": "白粉病",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "物理防治",
+          "cf": 0.8,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#PL-01",
+          "value": "增强通风透光、降低湿度；剪除病叶；可用小苏打溶液或硫磺制剂早期防治。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.92,
+      "priority": 20,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "物理防治",
+        "PL-01"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "PL-02",
+      "name": "霜霉病",
+      "conditions": [
+        {
+          "key": "叶片症状",
+          "op": "contains",
+          "value": "斑点",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "湿度",
+          "op": "==",
+          "value": "潮湿",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "季节",
+          "op": "==",
+          "value": "春",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "霜霉病",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:霜霉病",
+          "value": "霜霉病",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "农药防治",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#PL-02",
+          "value": "及时摘除病叶、避免叶面结露；发病初期用甲霜灵/霜脲氰等药剂，注意轮换用药。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.91,
+      "priority": 24,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "PL-02",
+        "农药防治"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "PL-03",
+      "name": "蚜虫",
+      "conditions": [
+        {
+          "key": "叶片症状",
+          "op": "contains",
+          "value": "虫体",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "叶片症状",
+          "op": "contains",
+          "value": "粘液",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "部位",
+          "op": "==",
+          "value": "嫩梢",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "蚜虫危害",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:蚜虫危害",
+          "value": "蚜虫危害",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "生物防治",
+          "cf": 0.85,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#PL-03",
+          "value": "先用清水冲叶背；释放瓢虫/草蛉等天敌；严重时喷施吡虫啉，注意安全间隔期。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.94,
+      "priority": 30,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "生物防治",
+        "PL-03"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "PL-04",
+      "name": "红蜘蛛（叶螨）",
+      "conditions": [
+        {
+          "key": "叶片症状",
+          "op": "contains",
+          "value": "蛛网",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "叶片症状",
+          "op": "contains",
+          "value": "银白纹",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "湿度",
+          "op": "==",
+          "value": "干燥",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "红蜘蛛（叶螨）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:红蜘蛛（叶螨）",
+          "value": "红蜘蛛（叶螨）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "物理防治",
+          "cf": 0.8,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#PL-04",
+          "value": "提高空气湿度、冲洗叶背；释放捕食螨；可用阿维菌素喷施，重点喷叶背。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.95,
+      "priority": 32,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "物理防治",
+        "PL-04"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "PL-05",
+      "name": "介壳虫",
+      "conditions": [
+        {
+          "key": "叶片症状",
+          "op": "contains",
+          "value": "虫体",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "叶片症状",
+          "op": "contains",
+          "value": "粘液",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "部位",
+          "op": "==",
+          "value": "叶片",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "介壳虫危害",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:介壳虫危害",
+          "value": "介壳虫危害",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "物理防治",
+          "cf": 0.8,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#PL-05",
+          "value": "用酒精棉签擦除虫体、修剪重灾枝；若虫期喷施毒死蜱，成虫蜡层厚药效差。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.9,
+      "priority": 22,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "物理防治",
+        "PL-05"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "PL-06",
+      "name": "根腐病",
+      "conditions": [
+        {
+          "key": "叶片症状",
+          "op": "contains",
+          "value": "根部腐烂",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "部位",
+          "op": "==",
+          "value": "根部",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "湿度",
+          "op": "==",
+          "value": "潮湿",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "根腐病",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:根腐病",
+          "value": "根腐病",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "紧急处理",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#PL-06",
+          "value": "立刻控水、脱盆修根并消毒；更换透气基质；严重株建议隔离避免传染。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.96,
+      "priority": 60,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "PL-06",
+        "紧急处理"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "PL-07",
+      "name": "茎基腐病",
+      "conditions": [
+        {
+          "key": "叶片症状",
+          "op": "contains",
+          "value": "茎基部腐烂",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "部位",
+          "op": "==",
+          "value": "茎基部",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "茎基腐病",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:茎基腐病",
+          "value": "茎基腐病",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "紧急处理",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#PL-07",
+          "value": "刮除病斑、保持茎基干燥；撒草木灰或多菌灵，避免积水与密植。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.93,
+      "priority": 56,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "紧急处理",
+        "PL-07"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "PL-08",
+      "name": "叶斑病",
+      "conditions": [
+        {
+          "key": "叶片症状",
+          "op": "contains",
+          "value": "斑点",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "部位",
+          "op": "==",
+          "value": "叶片",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "湿度",
+          "op": "==",
+          "value": "潮湿",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "叶斑病",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:叶斑病",
+          "value": "叶斑病",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "农药防治",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#PL-08",
+          "value": "摘除病叶并销毁、改善通风；发病初期喷多菌灵或甲基托布津，7-10 天一次。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.88,
+      "priority": 18,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "PL-08",
+        "农药防治"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "PL-09",
+      "name": "灰霉病",
+      "conditions": [
+        {
+          "key": "叶片症状",
+          "op": "contains",
+          "value": "黑色霉层",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "湿度",
+          "op": "==",
+          "value": "潮湿",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "季节",
+          "op": "==",
+          "value": "春",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "灰霉病",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:灰霉病",
+          "value": "灰霉病",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "农药防治",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#PL-09",
+          "value": "降低棚室湿度、及时清除病残体；可用腐霉利/异菌脲，注意不要在花期高浓度喷施。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.9,
+      "priority": 26,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "PL-09",
+        "农药防治"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "PL-10",
+      "name": "缺氮",
+      "conditions": [
+        {
+          "key": "叶片症状",
+          "op": "contains",
+          "value": "黄叶",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "叶片症状",
+          "op": "contains",
+          "value": "叶脉发黄",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "植物类型",
+          "op": "==",
+          "value": "蔬菜",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "缺氮",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:缺氮",
+          "value": "缺氮",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "物理防治",
+          "cf": 0.8,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#PL-10",
+          "value": "老叶均匀黄化是典型缺氮；追施氮肥或腐熟有机肥，薄肥勤施。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.85,
+      "priority": 16,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "物理防治",
+        "PL-10"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "PL-11",
+      "name": "缺铁黄化",
+      "conditions": [
+        {
+          "key": "叶片症状",
+          "op": "contains",
+          "value": "黄叶",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "叶片症状",
+          "op": "contains",
+          "value": "叶脉发黄",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "植物类型",
+          "op": "==",
+          "value": "花卉",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "缺铁性黄化",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:缺铁性黄化",
+          "value": "缺铁性黄化",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "物理防治",
+          "cf": 0.8,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#PL-11",
+          "value": "新叶发黄而叶脉仍绿多为缺铁；调节土壤酸碱度并喷施螯合铁。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.9,
+      "priority": 21,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "物理防治",
+        "PL-11"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "PL-12",
+      "name": "缺水萎蔫",
+      "conditions": [
+        {
+          "key": "叶片症状",
+          "op": "contains",
+          "value": "萎蔫",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "湿度",
+          "op": "==",
+          "value": "干燥",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "缺水萎蔫",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:缺水萎蔫",
+          "value": "缺水萎蔫",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "物理防治",
+          "cf": 0.8,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#PL-12",
+          "value": "浇透水并置于阴凉处缓苗；检查盆土是否板结导致浇不透。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.88,
+      "priority": 14,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "物理防治",
+        "PL-12"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "PL-13",
+      "name": "涝害/积水",
+      "conditions": [
+        {
+          "key": "叶片症状",
+          "op": "contains",
+          "value": "萎蔫",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "湿度",
+          "op": "==",
+          "value": "潮湿",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "部位",
+          "op": "==",
+          "value": "根部",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "涝害（积水烂根）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:涝害（积水烂根）",
+          "value": "涝害（积水烂根）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "紧急处理",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#PL-13",
+          "value": "立即停止浇水、疏通排水孔、松土透气；必要时脱盆晾根。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.9,
+      "priority": 58,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "PL-13",
+        "紧急处理"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "PL-14",
+      "name": "蓟马危害",
+      "conditions": [
+        {
+          "key": "叶片症状",
+          "op": "contains",
+          "value": "银白纹",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "部位",
+          "op": "==",
+          "value": "花器",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "蓟马危害",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:蓟马危害",
+          "value": "蓟马危害",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "生物防治",
+          "cf": 0.85,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#PL-14",
+          "value": "悬挂蓝色粘板诱杀；释放小花蝽；喷施艾绿士等，重点处理花器与嫩叶。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.88,
+      "priority": 19,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "PL-14",
+        "生物防治"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "PL-15",
+      "name": "白粉虱",
+      "conditions": [
+        {
+          "key": "叶片症状",
+          "op": "contains",
+          "value": "虫体",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "叶片症状",
+          "op": "contains",
+          "value": "卷曲",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "部位",
+          "op": "==",
+          "value": "叶片",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "白粉虱危害",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:白粉虱危害",
+          "value": "白粉虱危害",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "生物防治",
+          "cf": 0.85,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#PL-15",
+          "value": "黄板诱杀成虫；释放丽蚜小蜂；喷施噻虫嗪，注意轮换作用机制。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.89,
+      "priority": 17,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "生物防治",
+        "PL-15"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "PL-16",
+      "name": "病毒病（花叶）",
+      "conditions": [
+        {
+          "key": "叶片症状",
+          "op": "contains",
+          "value": "花叶",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "叶片症状",
+          "op": "contains",
+          "value": "畸形",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "季节",
+          "op": "==",
+          "value": "夏",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "病毒病（花叶）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:病毒病（花叶）",
+          "value": "病毒病（花叶）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "紧急处理",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#PL-16",
+          "value": "无药可治，立即拔除病株并销毁；防蚜虫传播，工具消毒。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.91,
+      "priority": 62,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "紧急处理",
+        "PL-16"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "PL-17",
+      "name": "炭疽病",
+      "conditions": [
+        {
+          "key": "叶片症状",
+          "op": "contains",
+          "value": "斑点",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "部位",
+          "op": "==",
+          "value": "果实",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "季节",
+          "op": "==",
+          "value": "夏",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "炭疽病",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:炭疽病",
+          "value": "炭疽病",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "农药防治",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#PL-17",
+          "value": "清除病果、加强通风；幼果期喷施咪鲜胺或苯醚甲环唑，避免高湿郁闭。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.9,
+      "priority": 28,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "农药防治",
+        "PL-17"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "PL-18",
+      "name": "疫病",
+      "conditions": [
+        {
+          "key": "叶片症状",
+          "op": "contains",
+          "value": "斑点",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "部位",
+          "op": "==",
+          "value": "果实",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "湿度",
+          "op": "==",
+          "value": "潮湿",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "疫病（晚疫/绵疫）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:疫病（晚疫/绵疫）",
+          "value": "疫病（晚疫/绵疫）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "农药防治",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#PL-18",
+          "value": "控制湿度、及时摘除病果；用瑞毒霉锰锌或烯酰吗啉，注意保护性喷施。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.92,
+      "priority": 34,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "PL-18",
+        "农药防治"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "PL-19",
+      "name": "锈病",
+      "conditions": [
+        {
+          "key": "叶片症状",
+          "op": "contains",
+          "value": "斑点",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "部位",
+          "op": "==",
+          "value": "叶片",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "季节",
+          "op": "==",
+          "value": "秋",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "锈病",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:锈病",
+          "value": "锈病",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "农药防治",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#PL-19",
+          "value": "清除转主寄主与病叶；发病初期喷戊唑醇或粉锈宁，注意安全间隔期。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.86,
+      "priority": 13,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "PL-19",
+        "农药防治"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "PL-20",
+      "name": "药害/肥害",
+      "conditions": [
+        {
+          "key": "叶片症状",
+          "op": "contains",
+          "value": "畸形",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "叶片症状",
+          "op": "contains",
+          "value": "斑点",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "植物类型",
+          "op": "==",
+          "value": "花卉",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "药害/肥害",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:药害/肥害",
+          "value": "药害/肥害",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "物理防治",
+          "cf": 0.8,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#PL-20",
+          "value": "清水喷淋叶面稀释残留、停肥停药；剪除严重焦边叶片，待新叶恢复。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.8,
+      "priority": 10,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "物理防治",
+        "PL-20"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "PL-21",
+      "name": "冻害",
+      "conditions": [
+        {
+          "key": "叶片症状",
+          "op": "contains",
+          "value": "萎蔫",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "季节",
+          "op": "==",
+          "value": "冬",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "冻害",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:冻害",
+          "value": "冻害",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "物理防治",
+          "cf": 0.8,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#PL-21",
+          "value": "逐步升温勿骤暖、剪除枯死部分；覆盖保温，来年春季再评估恢复情况。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.88,
+      "priority": 12,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "物理防治",
+        "PL-21"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "PL-22",
+      "name": "多肉黑腐病",
+      "conditions": [
+        {
+          "key": "植物类型",
+          "op": "==",
+          "value": "多肉",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "叶片症状",
+          "op": "contains",
+          "value": "茎基部腐烂",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "湿度",
+          "op": "==",
+          "value": "潮湿",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "多肉黑腐病",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:多肉黑腐病",
+          "value": "多肉黑腐病",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "紧急处理",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#PL-22",
+          "value": "立即砍头/叶片扦插保种，丢弃原土；严格控水并加强通风。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.94,
+      "priority": 64,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "紧急处理",
+        "PL-22"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "PL-23",
+      "name": "室内绿植红蜘蛛",
+      "conditions": [
+        {
+          "key": "植物类型",
+          "op": "==",
+          "value": "室内绿植",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "叶片症状",
+          "op": "contains",
+          "value": "蛛网",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "湿度",
+          "op": "==",
+          "value": "干燥",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "室内绿植红蜘蛛",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:室内绿植红蜘蛛",
+          "value": "室内绿植红蜘蛛",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "物理防治",
+          "cf": 0.8,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#PL-23",
+          "value": "经常喷雾增湿、擦洗叶背；隔离受害植株，避免蔓延到其他绿植。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.94,
+      "priority": 36,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "物理防治",
+        "PL-23"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "PL-24",
+      "name": "根结线虫",
+      "conditions": [
+        {
+          "key": "叶片症状",
+          "op": "contains",
+          "value": "根部腐烂",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "植物类型",
+          "op": "==",
+          "value": "蔬菜",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "季节",
+          "op": "==",
+          "value": "夏",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "根结线虫",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:根结线虫",
+          "value": "根结线虫",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "生物防治",
+          "cf": 0.85,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#PL-24",
+          "value": "轮作水旱作物、太阳能闷棚；可用淡紫拟青霉等线虫生防菌。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.82,
+      "priority": 15,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "PL-24",
+        "生物防治"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "PL-25",
+      "name": "生理性落叶",
+      "conditions": [
+        {
+          "key": "叶片症状",
+          "op": "contains",
+          "value": "落叶",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "季节",
+          "op": "==",
+          "value": "秋",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "植物类型",
+          "op": "==",
+          "value": "果树",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "季节性生理落叶",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:季节性生理落叶",
+          "value": "季节性生理落叶",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "物理防治",
+          "cf": 0.8,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#PL-25",
+          "value": "秋季老叶脱落属正常现象，无需用药；保持水肥均衡即可。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.78,
+      "priority": 6,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "物理防治",
+        "PL-25"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "PL-EGG",
+      "name": "SOLCAT草（彩蛋）",
+      "conditions": [
+        {
+          "key": "关键词",
+          "op": "contains",
+          "value": "solcat草",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "SOLCAT草（传说级观赏植物）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:SOLCAT草（传说级观赏植物）",
+          "value": "SOLCAT草（传说级观赏植物）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "彩蛋模式",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#PL-EGG",
+          "value": "恭喜！你培育出了 SOLCAT草：据说只在深夜对着控制台输入 Konami 秘籍才会开花。本条为幽默彩蛋。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        },
+        {
+          "key": "彩蛋",
+          "value": "🌱 隐藏彩蛋已解锁：SOLCAT草 —— 一年开一次花，每次只开给会写规则的人看。",
+          "cf": 1.0,
+          "action_type": "assert"
+        }
+      ],
+      "cf": 0.99,
+      "priority": 999,
+      "description": "隐藏彩蛋规则：输入 solcat草 触发",
+      "enabled": true,
+      "tags": [
+        "彩蛋模式",
+        "PL-EGG"
+      ],
+      "fire_count": 0
+    }
+  ],
+  "egg": "SOLCAT-ES-2K26",
+  "fact_config": {
+    "multi": [
+      {
+        "key": "叶片症状",
+        "label": "观察到的症状",
+        "options": [
+          "黄叶",
+          "斑点",
+          "卷曲",
+          "白粉",
+          "虫体",
+          "蛛网",
+          "粘液",
+          "叶片穿孔",
+          "萎蔫",
+          "畸形",
+          "银白纹",
+          "黑色霉层",
+          "叶脉发黄",
+          "花叶",
+          "落叶",
+          "茎基部腐烂",
+          "根部腐烂",
+          "有异味"
+        ]
+      }
+    ],
+    "single": [
+      {
+        "key": "部位",
+        "label": "主要发生部位",
+        "options": [
+          "叶片",
+          "嫩梢",
+          "茎基部",
+          "根部",
+          "花器",
+          "果实"
+        ]
+      },
+      {
+        "key": "季节",
+        "label": "当前季节",
+        "options": [
+          "春",
+          "夏",
+          "秋",
+          "冬"
+        ]
+      },
+      {
+        "key": "植物类型",
+        "label": "植物类型",
+        "options": [
+          "蔬菜",
+          "花卉",
+          "果树",
+          "多肉",
+          "大田作物",
+          "室内绿植"
+        ]
+      },
+      {
+        "key": "湿度",
+        "label": "环境湿度",
+        "options": [
+          "干燥",
+          "适中",
+          "潮湿"
+        ]
+      }
+    ],
+    "number": [],
+    "text": [
+      {
+        "key": "关键词",
+        "label": "神秘关键词（可选）",
+        "placeholder": "有线索就填…"
+      }
+    ],
+    "demo": {
+      "叶片症状": [
+        "白粉",
+        "斑点",
+        "蛛网",
+        "银白纹"
+      ],
+      "部位": "叶片",
+      "季节": "春",
+      "植物类型": "花卉",
+      "湿度": "干燥"
+    }
+  },
+  "level_cf": {
+    "紧急处理": 1.0,
+    "农药防治": 0.9,
+    "生物防治": 0.85,
+    "物理防治": 0.8,
+    "彩蛋模式": 1.0
+  }
+}
