@@ -1,0 +1,1459 @@
+{
+  "name": "智能菜谱搭配专家系统",
+  "description": "根据手头食材、口味、场景与忌口，用 CF 不确定性推理推荐菜谱 —— 仅供参考，祝你吃得开心",
+  "version": "2.1",
+  "author": "SOLCAT Expert Systems Lab",
+  "rules": [
+    {
+      "id": "CHEF-01",
+      "name": "番茄炒蛋",
+      "conditions": [
+        {
+          "key": "食材",
+          "op": "contains",
+          "value": "番茄",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "食材",
+          "op": "contains",
+          "value": "鸡蛋",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "场景",
+          "op": "in",
+          "value": [
+            "快手",
+            "早餐"
+          ],
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "菜品:番茄炒蛋",
+          "value": "番茄炒蛋",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议·CHEF-01",
+          "value": "做法要点：蛋液加少许清水更嫩，先炒蛋盛出，番茄炒出汁后回锅翻匀。搭配：米饭或馒头，汤汁拌饭一绝。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.92,
+      "priority": 12,
+      "description": "国民家常菜，永远不会出错",
+      "enabled": true,
+      "tags": [
+        "菜谱推荐",
+        "美食"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "CHEF-02",
+      "name": "青椒土豆丝",
+      "conditions": [
+        {
+          "key": "食材",
+          "op": "contains",
+          "value": "土豆",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "食材",
+          "op": "contains",
+          "value": "青椒",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "口味",
+          "op": "in",
+          "value": [
+            "辣",
+            "酸辣",
+            "咸鲜"
+          ],
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "菜品:青椒土豆丝",
+          "value": "青椒土豆丝",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议·CHEF-02",
+          "value": "做法要点：土豆切丝后泡水去淀粉，大火快炒，出锅前沿锅边淋醋更脆。搭配：粥或米饭。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.9,
+      "priority": 10,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "菜谱推荐",
+        "美食"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "CHEF-03",
+      "name": "酸辣土豆丝",
+      "conditions": [
+        {
+          "key": "食材",
+          "op": "contains",
+          "value": "土豆",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "口味",
+          "op": "==",
+          "value": "酸辣",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "菜品:酸辣土豆丝",
+          "value": "酸辣土豆丝",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议·CHEF-03",
+          "value": "做法要点：干辣椒炝锅，土豆丝大火翻炒，白醋分两次加入保持脆爽。搭配：小米粥解辣。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.88,
+      "priority": 10,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "菜谱推荐",
+        "美食"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "CHEF-04",
+      "name": "蛋炒饭",
+      "conditions": [
+        {
+          "key": "食材",
+          "op": "contains",
+          "value": "米饭",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "食材",
+          "op": "contains",
+          "value": "鸡蛋",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "场景",
+          "op": "==",
+          "value": "快手",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "菜品:蛋炒饭",
+          "value": "蛋炒饭",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议·CHEF-04",
+          "value": "做法要点：隔夜饭更佳，先炒蛋再下饭，粒粒分明靠大火快翻。搭配：紫菜汤或腌萝卜。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.93,
+      "priority": 13,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "菜谱推荐",
+        "美食"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "CHEF-05",
+      "name": "蒜蓉炒青菜",
+      "conditions": [
+        {
+          "key": "食材",
+          "op": "contains",
+          "value": "青菜",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "食材",
+          "op": "contains",
+          "value": "大蒜",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "场景",
+          "op": "==",
+          "value": "快手",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "口味",
+          "op": "in",
+          "value": [
+            "清淡",
+            "咸鲜"
+          ],
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "菜品:蒜蓉炒青菜",
+          "value": "蒜蓉炒青菜",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议·CHEF-05",
+          "value": "做法要点：大火热锅，蒜末爆香后下青菜，30 秒断生出锅保翠绿。搭配：任何主食。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.88,
+      "priority": 9,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "菜谱推荐",
+        "美食"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "CHEF-06",
+      "name": "洋葱炒蛋",
+      "conditions": [
+        {
+          "key": "食材",
+          "op": "contains",
+          "value": "洋葱",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "食材",
+          "op": "contains",
+          "value": "鸡蛋",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "场景",
+          "op": "==",
+          "value": "快手",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "菜品:洋葱炒蛋",
+          "value": "洋葱炒蛋",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议·CHEF-06",
+          "value": "做法要点：洋葱先炒至微透明出甜味，再倒入蛋液凝固后翻散。搭配：烙饼或米饭。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.84,
+      "priority": 8,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "菜谱推荐",
+        "美食"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "CHEF-07",
+      "name": "麻婆豆腐",
+      "conditions": [
+        {
+          "key": "食材",
+          "op": "contains",
+          "value": "豆腐",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "口味",
+          "op": "==",
+          "value": "辣",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "菜品:麻婆豆腐",
+          "value": "麻婆豆腐",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议·CHEF-07",
+          "value": "做法要点：豆腐焯水去豆腥，豆瓣酱炒红油，勾芡分三次；起锅撒花椒粉。搭配：白米饭，堪称米饭杀手。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.89,
+      "priority": 11,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "菜谱推荐",
+        "美食"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "CHEF-08",
+      "name": "宫保鸡丁",
+      "conditions": [
+        {
+          "key": "食材",
+          "op": "contains",
+          "value": "鸡肉",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "口味",
+          "op": "in",
+          "value": [
+            "辣",
+            "酸辣"
+          ],
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "场景",
+          "op": "==",
+          "value": "宴客",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "菜品:宫保鸡丁",
+          "value": "宫保鸡丁",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议·CHEF-08",
+          "value": "做法要点：鸡丁上浆滑油，糖醋比例约 1:1，花生最后下保持酥脆。搭配：米饭与清爽汤品。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.91,
+      "priority": 12,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "菜谱推荐",
+        "美食"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "CHEF-09",
+      "name": "青椒牛肉丝",
+      "conditions": [
+        {
+          "key": "食材",
+          "op": "contains",
+          "value": "牛肉",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "食材",
+          "op": "contains",
+          "value": "青椒",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "口味",
+          "op": "==",
+          "value": "咸鲜",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "场景",
+          "op": "==",
+          "value": "快手",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "菜品:青椒牛肉丝",
+          "value": "青椒牛肉丝",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议·CHEF-09",
+          "value": "做法要点：牛肉逆纹切丝，用蛋清淀粉抓浆，大火快炒不过久。搭配：米饭或卷饼。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.86,
+      "priority": 9,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "菜谱推荐",
+        "美食"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "CHEF-10",
+      "name": "番茄牛腩",
+      "conditions": [
+        {
+          "key": "食材",
+          "op": "contains",
+          "value": "牛肉",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "食材",
+          "op": "contains",
+          "value": "番茄",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "场景",
+          "op": "==",
+          "value": "宴客",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "菜品:番茄牛腩",
+          "value": "番茄牛腩",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议·CHEF-10",
+          "value": "做法要点：牛腩冷水下锅焯水，番茄炒出沙后炖 1.5 小时，最后收汁。搭配：米饭或宽面，宴客倍有面子。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.94,
+      "priority": 14,
+      "description": "宴客首选，香气逼人",
+      "enabled": true,
+      "tags": [
+        "菜谱推荐",
+        "美食"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "CHEF-11",
+      "name": "蒜香虾",
+      "conditions": [
+        {
+          "key": "食材",
+          "op": "contains",
+          "value": "虾",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "食材",
+          "op": "contains",
+          "value": "大蒜",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "场景",
+          "op": "==",
+          "value": "宴客",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "菜品:蒜香虾",
+          "value": "蒜香虾",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议·CHEF-11",
+          "value": "做法要点：虾开背去虾线，蒜蓉分两次放，一半炝锅一半最后撒。搭配：白葡萄酒或柠檬水。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.9,
+      "priority": 12,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "菜谱推荐",
+        "美食"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "CHEF-12",
+      "name": "红烧牛肉",
+      "conditions": [
+        {
+          "key": "食材",
+          "op": "contains",
+          "value": "牛肉",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "场景",
+          "op": "==",
+          "value": "宴客",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "口味",
+          "op": "==",
+          "value": "咸鲜",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "菜品:红烧牛肉",
+          "value": "红烧牛肉",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议·CHEF-12",
+          "value": "做法要点：糖色炒至枣红，下牛肉翻炒上色，加香料小火慢炖。搭配：米饭或手工面。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.92,
+      "priority": 13,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "菜谱推荐",
+        "美食"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "CHEF-13",
+      "name": "土豆炖牛肉",
+      "conditions": [
+        {
+          "key": "食材",
+          "op": "contains",
+          "value": "土豆",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "食材",
+          "op": "contains",
+          "value": "牛肉",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "口味",
+          "op": "==",
+          "value": "咸鲜",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "场景",
+          "op": "==",
+          "value": "宴客",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "菜品:土豆炖牛肉",
+          "value": "土豆炖牛肉",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议·CHEF-13",
+          "value": "做法要点：牛肉先炖 40 分钟再下土豆，避免土豆烂成糊。搭配：米饭，汤汁拌饭香。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.9,
+      "priority": 12,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "菜谱推荐",
+        "美食"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "CHEF-14",
+      "name": "减脂鸡胸沙拉",
+      "conditions": [
+        {
+          "key": "食材",
+          "op": "contains",
+          "value": "鸡肉",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "食材",
+          "op": "contains",
+          "value": "青菜",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "场景",
+          "op": "==",
+          "value": "减脂",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "菜品:减脂鸡胸沙拉",
+          "value": "减脂鸡胸沙拉",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议·CHEF-14",
+          "value": "做法要点：鸡胸用盐、黑胡椒、柠檬腌 15 分钟，煎至两面金黄切条；酱汁用酸奶+柠檬汁。搭配：全麦面包。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.94,
+      "priority": 14,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "菜谱推荐",
+        "美食"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "CHEF-15",
+      "name": "蘑菇豆腐汤",
+      "conditions": [
+        {
+          "key": "食材",
+          "op": "contains",
+          "value": "蘑菇",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "食材",
+          "op": "contains",
+          "value": "豆腐",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "口味",
+          "op": "==",
+          "value": "清淡",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "场景",
+          "op": "==",
+          "value": "减脂",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "菜品:蘑菇豆腐汤",
+          "value": "蘑菇豆腐汤",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议·CHEF-15",
+          "value": "做法要点：蘑菇先干煸出鲜味再加水，豆腐最后放，少许盐和白胡椒调味。搭配：杂粮饭。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.9,
+      "priority": 11,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "菜谱推荐",
+        "美食"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "CHEF-16",
+      "name": "柠檬蜂蜜水",
+      "conditions": [
+        {
+          "key": "食材",
+          "op": "contains",
+          "value": "柠檬",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "场景",
+          "op": "==",
+          "value": "减脂",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "口味",
+          "op": "in",
+          "value": [
+            "酸",
+            "清淡"
+          ],
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "菜品:柠檬蜂蜜水",
+          "value": "柠檬蜂蜜水",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议·CHEF-16",
+          "value": "做法要点：柠檬用盐搓洗切片，温水（不超过 60℃）冲泡以免破坏风味。搭配：晨起或运动后饮用。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.8,
+      "priority": 7,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "菜谱推荐",
+        "美食"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "CHEF-17",
+      "name": "虾仁豆腐羹",
+      "conditions": [
+        {
+          "key": "食材",
+          "op": "contains",
+          "value": "虾",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "食材",
+          "op": "contains",
+          "value": "豆腐",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "口味",
+          "op": "==",
+          "value": "清淡",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "菜品:虾仁豆腐羹",
+          "value": "虾仁豆腐羹",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议·CHEF-17",
+          "value": "做法要点：虾仁上浆滑熟，豆腐切丁，高汤煮开后薄芡，淋蛋液成蛋花。搭配：米饭或单独作汤。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.89,
+      "priority": 11,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "菜谱推荐",
+        "美食"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "CHEF-18",
+      "name": "胡萝卜鸡蛋饼",
+      "conditions": [
+        {
+          "key": "食材",
+          "op": "contains",
+          "value": "胡萝卜",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "食材",
+          "op": "contains",
+          "value": "鸡蛋",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "食材",
+          "op": "contains",
+          "value": "面粉",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "场景",
+          "op": "==",
+          "value": "早餐",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "忌口",
+          "op": "contains",
+          "value": "无麸质",
+          "required": true,
+          "negate": true
+        }
+      ],
+      "actions": [
+        {
+          "key": "菜品:胡萝卜鸡蛋饼",
+          "value": "胡萝卜鸡蛋饼",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议·CHEF-18",
+          "value": "做法要点：胡萝卜擦丝，面糊稠度以能挂勺为准，小火两面煎金黄。搭配：豆浆或牛奶。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.9,
+      "priority": 12,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "菜谱推荐",
+        "美食"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "CHEF-19",
+      "name": "香蕉牛奶昔",
+      "conditions": [
+        {
+          "key": "食材",
+          "op": "contains",
+          "value": "香蕉",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "食材",
+          "op": "contains",
+          "value": "牛奶",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "口味",
+          "op": "==",
+          "value": "甜",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "忌口",
+          "op": "contains",
+          "value": "乳糖不耐",
+          "required": true,
+          "negate": true
+        }
+      ],
+      "actions": [
+        {
+          "key": "菜品:香蕉牛奶昔",
+          "value": "香蕉牛奶昔",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议·CHEF-19",
+          "value": "做法要点：香蕉切块冷冻 1 小时，与牛奶一起打 30 秒，可加少许蜂蜜。搭配：早餐或下午茶。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.92,
+      "priority": 12,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "菜谱推荐",
+        "美食"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "CHEF-20",
+      "name": "牛奶炖蛋",
+      "conditions": [
+        {
+          "key": "食材",
+          "op": "contains",
+          "value": "牛奶",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "食材",
+          "op": "contains",
+          "value": "鸡蛋",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "口味",
+          "op": "==",
+          "value": "甜",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "忌口",
+          "op": "contains",
+          "value": "乳糖不耐",
+          "required": true,
+          "negate": true
+        }
+      ],
+      "actions": [
+        {
+          "key": "菜品:牛奶炖蛋",
+          "value": "牛奶炖蛋",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议·CHEF-20",
+          "value": "做法要点：蛋奶液过筛两次，盖上保鲜膜扎孔，小火蒸 12 分钟关火焖 3 分钟。搭配：水果点缀。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.88,
+      "priority": 10,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "菜谱推荐",
+        "美食"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "CHEF-21",
+      "name": "蒸蛋羹",
+      "conditions": [
+        {
+          "key": "食材",
+          "op": "contains",
+          "value": "鸡蛋",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "口味",
+          "op": "==",
+          "value": "清淡",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "忌口",
+          "op": "contains",
+          "value": "无麸质",
+          "required": true,
+          "negate": true
+        }
+      ],
+      "actions": [
+        {
+          "key": "菜品:蒸蛋羹",
+          "value": "蒸蛋羹",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议·CHEF-21",
+          "value": "做法要点：蛋水比 1:1.5，温水搅匀过筛，盖保鲜膜中小火蒸 10 分钟。搭配：几滴香油与葱花。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.9,
+      "priority": 11,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "菜谱推荐",
+        "美食"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "CHEF-22",
+      "name": "阳春面",
+      "conditions": [
+        {
+          "key": "食材",
+          "op": "contains",
+          "value": "面条",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "场景",
+          "op": "in",
+          "value": [
+            "早餐",
+            "快手"
+          ],
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "忌口",
+          "op": "contains",
+          "value": "无麸质",
+          "required": true,
+          "negate": true
+        }
+      ],
+      "actions": [
+        {
+          "key": "菜品:阳春面",
+          "value": "阳春面",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议·CHEF-22",
+          "value": "做法要点：碗底放猪油、生抽、葱花，冲入滚烫高汤，面条另锅煮熟捞入。搭配：煎蛋或青菜。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.86,
+      "priority": 9,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "菜谱推荐",
+        "美食"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "CHEF-23",
+      "name": "罗汉斋（纯素）",
+      "conditions": [
+        {
+          "key": "忌口",
+          "op": "contains",
+          "value": "素食",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "食材",
+          "op": "contains",
+          "value": "蘑菇",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "食材",
+          "op": "contains",
+          "value": "青菜",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "食材",
+          "op": "contains",
+          "value": "豆腐",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "菜品:罗汉斋（纯素）",
+          "value": "罗汉斋（纯素）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议·CHEF-23",
+          "value": "做法要点：各类菌菇蔬菜分次下锅，豆腐煎香，蚝油换成香菇酱调味。搭配：米饭。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.93,
+      "priority": 14,
+      "description": "严格素食友好",
+      "enabled": true,
+      "tags": [
+        "菜谱推荐",
+        "美食"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "CHEF-24",
+      "name": "夜宵泡面升级版",
+      "conditions": [
+        {
+          "key": "食材",
+          "op": "contains",
+          "value": "面条",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "食材",
+          "op": "contains",
+          "value": "鸡蛋",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "场景",
+          "op": "==",
+          "value": "夜宵",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "菜品:夜宵泡面升级版",
+          "value": "夜宵泡面升级版",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议·CHEF-24",
+          "value": "做法要点：泡面煮到七分熟加青菜和蛋，出锅前撒葱花；调料包放一半更健康。搭配：别吃太晚。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.87,
+      "priority": 10,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "菜谱推荐",
+        "美食"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "CHEF-25",
+      "name": "凉拌胡萝卜丝",
+      "conditions": [
+        {
+          "key": "食材",
+          "op": "contains",
+          "value": "胡萝卜",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "口味",
+          "op": "in",
+          "value": [
+            "酸",
+            "酸辣"
+          ],
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "场景",
+          "op": "==",
+          "value": "快手",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "菜品:凉拌胡萝卜丝",
+          "value": "凉拌胡萝卜丝",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议·CHEF-25",
+          "value": "做法要点：胡萝卜切细丝，盐腌 5 分钟后挤水，加醋、糖、香油拌匀。搭配：粥或作为开胃小菜。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.8,
+      "priority": 7,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "菜谱推荐",
+        "美食"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "CHEF-26",
+      "name": "无麸质鸡肉蔬菜饭",
+      "conditions": [
+        {
+          "key": "食材",
+          "op": "contains",
+          "value": "鸡肉",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "食材",
+          "op": "contains",
+          "value": "米饭",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "食材",
+          "op": "contains",
+          "value": "青菜",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "忌口",
+          "op": "contains",
+          "value": "无麸质",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "菜品:无麸质鸡肉蔬菜饭",
+          "value": "无麸质鸡肉蔬菜饭",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议·CHEF-26",
+          "value": "做法要点：只用米饭与天然食材，避免酱油（含小麦），用盐和柠檬汁调味。搭配：清汤。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.91,
+      "priority": 13,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "菜谱推荐",
+        "美食"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "CHEF-EGG-01",
+      "name": "【隐藏】SOLCAT 黑洞熔岩炭烤香蕉披萨",
+      "conditions": [
+        {
+          "key": "彩蛋关键词",
+          "op": "==",
+          "value": "solcat黑暗料理",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "菜品:SOLCAT 黑洞熔岩炭烤香蕉披萨",
+          "value": "SOLCAT 黑洞熔岩炭烤香蕉披萨",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议·CHEF-EGG-01",
+          "value": "隐藏菜谱：香蕉 + 花生酱 + 辣椒粉 + 黑洞芝士，烤箱 250℃ 烤至表面出现事件视界。食用时请佩戴护目镜。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.99,
+      "priority": 99,
+      "description": "输入暗号 solcat黑暗料理 解锁",
+      "enabled": true,
+      "tags": [
+        "菜谱推荐",
+        "美食"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "CHEF-EGG-02",
+      "name": "【隐藏】开发者模式分子料理",
+      "conditions": [
+        {
+          "key": "开发者模式",
+          "op": "true",
+          "value": true,
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "菜品:SOLCAT 实验室分子料理",
+          "value": "SOLCAT 实验室分子料理",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议·CHEF-EGG-02",
+          "value": "Konami 秘籍生效：液氮香蕉球、反向煎蛋、零重力沙拉。推理，是一件很酷的事。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.99,
+      "priority": 98,
+      "description": "Konami ↑↑↓↓←→←→BA 解锁",
+      "enabled": true,
+      "tags": [
+        "菜谱推荐",
+        "美食"
+      ],
+      "fire_count": 0
+    }
+  ],
+  "egg": "SOLCAT-ES-2K26"
+}
