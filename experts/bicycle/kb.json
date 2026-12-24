@@ -1,0 +1,1388 @@
+{
+  "name": "自行车故障诊断与养护专家系统",
+  "description": "基于 MYCIN 置信度的自行车故障研判 · 23 条产生式规则",
+  "version": "2.1",
+  "author": "SOLCAT Expert Systems Lab",
+  "rules": [
+    {
+      "id": "BI-01",
+      "name": "外胎异物穿刺",
+      "conditions": [
+        {
+          "key": "故障现象",
+          "op": "contains",
+          "value": "爆胎/慢撒气",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "发生场景",
+          "op": "contains",
+          "value": "骑行中突然出现",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "外胎异物穿刺致爆胎/慢撒气",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:外胎异物穿刺致爆胎/慢撒气",
+          "value": "外胎异物穿刺致爆胎/慢撒气",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#BI-01",
+          "value": "骑行中突然失压多为玻璃碴、铁钉或尖石扎破外胎并带伤内胎：先安全靠边，拆胎后沿内胎对应外胎位置摸查异物、用肥皂水检漏，补胎或更换内胎，并翻检外胎胎面是否残留尖物，装复时按胎侧标注气压充气。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.95,
+      "priority": 30,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "BI-01",
+        "进阶方案"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "BI-02",
+      "name": "胎压不足与气密衰减",
+      "conditions": [
+        {
+          "key": "故障现象",
+          "op": "contains",
+          "value": "爆胎/慢撒气",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "胎压状态",
+          "op": "==",
+          "value": "明显不足",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "胎压不足或自然渗透致慢撒气",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:胎压不足或自然渗透致慢撒气",
+          "value": "胎压不足或自然渗透致慢撒气",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#BI-02",
+          "value": "内胎橡胶本身会缓慢渗透气体，胎压长期偏低且隔夜明显下降时尤需排查：按外胎侧壁标注的上/下限用带表打气筒补气（公路车约 6–8 bar、通勤车约 2.5–4 bar），每周固定检查一次，同时检查气门嘴是否歪斜、胎唇是否压实。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.93,
+      "priority": 29,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "标准方案",
+        "BI-02"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "BI-03",
+      "name": "气门芯老化漏气",
+      "conditions": [
+        {
+          "key": "故障现象",
+          "op": "contains",
+          "value": "爆胎/慢撒气",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "养护记录",
+          "op": "contains",
+          "value": "长期停放在户外",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "气门芯松动或气门嘴橡胶老化漏气",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:气门芯松动或气门嘴橡胶老化漏气",
+          "value": "气门芯松动或气门嘴橡胶老化漏气",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#BI-03",
+          "value": "长期露天停放会使法嘴/美嘴的橡胶密封件老化、气门芯松动：在气门嘴处涂肥皂水观察是否持续冒泡，可先用气门扳手轻紧法嘴锁母或更换气门芯；美嘴芯可用专用工具更换，并盖好防尘帽挡住泥沙。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.89,
+      "priority": 28,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "标准方案",
+        "BI-03"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "BI-04",
+      "name": "胎垫错位致反复爆胎",
+      "conditions": [
+        {
+          "key": "故障现象",
+          "op": "contains",
+          "value": "爆胎/慢撒气",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "养护记录",
+          "op": "contains",
+          "value": "近期换过零件",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "胎垫移位或辐条帽毛刺致内胎反复扎破",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:胎垫移位或辐条帽毛刺致内胎反复扎破",
+          "value": "胎垫移位或辐条帽毛刺致内胎反复扎破",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#BI-04",
+          "value": "换胎或换轮后同一位置反复爆胎，通常不是运气差而是胎垫偏移、宽度不足或辐条帽毛刺外露：拆胎后检查轮圈内侧胎垫是否居中覆盖全部辐条孔，必要时更换胎垫并用细砂纸/锉刀磨平辐条帽尖端，装胎时避免撬胎棒夹伤内胎。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.92,
+      "priority": 27,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "BI-04",
+        "进阶方案"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "BI-05",
+      "name": "变速线张力衰减",
+      "conditions": [
+        {
+          "key": "故障现象",
+          "op": "contains",
+          "value": "变速不准/跳档",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "养护记录",
+          "op": "contains",
+          "value": "长期未清洗润滑",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "变速线松弛或线管老化致换挡迟滞",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:变速线松弛或线管老化致换挡迟滞",
+          "value": "变速线松弛或线管老化致换挡迟滞",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#BI-05",
+          "value": "机械变速线使用久了会拉伸、线管内衬磨损，表现为挂挡要等多拍或需要再拨一下才到位：在指拨端调节张力微调螺母（通常逆时针加张力），若线芯发涩、起毛或套管破裂则整套更换线芯与线管，换后重新限位调试。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.93,
+      "priority": 26,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "标准方案",
+        "BI-05"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "BI-06",
+      "name": "传动系统磨耗跳档",
+      "conditions": [
+        {
+          "key": "故障现象",
+          "op": "contains",
+          "value": "变速不准/跳档",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "使用频率",
+          "op": "==",
+          "value": "每天通勤",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "链条/飞轮/导轮磨损致跳档",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:链条/飞轮/导轮磨损致跳档",
+          "value": "链条/飞轮/导轮磨损致跳档",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#BI-06",
+          "value": "高频通勤下链条滚子与飞轮齿同步磨耗，重踩时容易越齿打滑：用链条尺测 24 节长度，若已达 0.75%–1% 伸长即应换链，并检查飞轮齿是否呈 sharks-fin 状、导轮是否旷动，传动件常需成套更换以免新链加速磨损旧飞轮。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.91,
+      "priority": 25,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "BI-06",
+        "进阶方案"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "BI-07",
+      "name": "尾钩弯曲致变速错乱",
+      "conditions": [
+        {
+          "key": "故障现象",
+          "op": "contains",
+          "value": "变速不准/跳档",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "发生场景",
+          "op": "contains",
+          "value": "颠簸路面",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "后拨尾钩变形致变速错乱",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:后拨尾钩变形致变速错乱",
+          "value": "后拨尾钩变形致变速错乱",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#BI-07",
+          "value": "摔车、倒车或大石头撞击后，看似完好的尾钩可能已轻微弯曲，导致后拨与飞轮平面不对齐、高低挡都调不准：先目视从后方看后拨导轮是否与飞轮共面，怀疑变形应更换同型号尾钩（它是设计上的可牺牲件），切勿强行掰回反复使用。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.94,
+      "priority": 24,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "BI-07",
+        "进阶方案"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "BI-08",
+      "name": "线管进水锈蚀卡滞",
+      "conditions": [
+        {
+          "key": "故障现象",
+          "op": "contains",
+          "value": "变速不准/跳档",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "养护记录",
+          "op": "contains",
+          "value": "雨天骑行后未擦干",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "变速线管进水锈蚀致换挡卡滞",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:变速线管进水锈蚀致换挡卡滞",
+          "value": "变速线管进水锈蚀致换挡卡滞",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#BI-08",
+          "value": "雨天骑行后未擦干，水沿线管端口进入会令钢芯生锈、内衬膨胀，换挡手感发涩回位慢：擦干整车后向线管内喷少量防锈润滑剂，检查各段线管端帽是否密封，锈蚀严重时直接更换线芯与线管，并给外露段留出顺滑弯折半径。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.88,
+      "priority": 23,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "标准方案",
+        "BI-08"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "BI-09",
+      "name": "碟片油污致制动力骤降",
+      "conditions": [
+        {
+          "key": "故障现象",
+          "op": "contains",
+          "value": "刹车异响/制动力弱",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "养护记录",
+          "op": "contains",
+          "value": "近期换过零件",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "碟片或来令片沾油致制动力下降",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:碟片或来令片沾油致制动力下降",
+          "value": "碟片或来令片沾油致制动力下降",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#BI-09",
+          "value": "换胎、上链油或搬运时手摸碟片都可能把油带到刹车面，出现异响且制动力明显下降：用异丙醇/专用碟片清洁剂彻底擦拭碟片，污染严重的来令片需更换（切勿用普通 WD-40 喷刹车），今后给链条上油时先遮住碟片并擦去多余油渍。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.95,
+      "priority": 22,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "BI-09",
+        "进阶方案"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "BI-10",
+      "name": "刹车片磨耗到限",
+      "conditions": [
+        {
+          "key": "故障现象",
+          "op": "contains",
+          "value": "刹车异响/制动力弱",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "骑行里程_km",
+          "op": ">=",
+          "value": 3000,
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "刹车片/来令片磨耗致异响与制动力衰减",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:刹车片/来令片磨耗致异响与制动力衰减",
+          "value": "刹车片/来令片磨耗致异响与制动力衰减",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#BI-10",
+          "value": "累计里程较长后V刹胶块或碟刹来令片会磨薄，金属背板接触轮圈/碟片会产生尖锐刮擦并削弱制动：检查来令片剩余厚度（一般低于 1.5 mm 即更换）、V刹胶是否磨到沟槽耗尽，换片时同步清洁刹车面并检查刹把行程。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.92,
+      "priority": 21,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "BI-10",
+        "标准方案"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "BI-11",
+      "name": "轮组偏摆蹭碟刮擦",
+      "conditions": [
+        {
+          "key": "故障现象",
+          "op": "contains",
+          "value": "刹车异响/制动力弱",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "故障现象",
+          "op": "contains",
+          "value": "轮组偏摆/蹭碟",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "轮组偏摆或碟片变形致蹭碟异响",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:轮组偏摆或碟片变形致蹭碟异响",
+          "value": "轮组偏摆或碟片变形致蹭碟异响",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#BI-11",
+          "value": "轮圈侧向偏摆或碟片受撞变形都会让刹车面周期性擦碰，空转时听到规律“沙沙”声：把车架空转观察间隙，轻微碟片弯曲可用碟片校正工具微调，轮圈偏摆需调辐条张力，先排除了蹭碟再谈制动力不足。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.9,
+      "priority": 20,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "标准方案",
+        "BI-11"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "BI-12",
+      "name": "刹把行程过长/油压不足",
+      "conditions": [
+        {
+          "key": "故障现象",
+          "op": "contains",
+          "value": "刹车异响/制动力弱",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "养护记录",
+          "op": "contains",
+          "value": "长期未清洗润滑",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "刹车线松弛或油压不足致手感发软",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:刹车线松弛或油压不足致手感发软",
+          "value": "刹车线松弛或油压不足致手感发软",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#BI-12",
+          "value": "刹把捏到底才制动多因拉线伸长、刹车块间隙过大或油压系统进气：机械刹调紧拉线并校准两侧间隙对称；油压刹若手感海绵状需按厂家指引排气补油，若持续泄压则检查油管接头与活塞密封，制动失效风险不可带病骑行。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.89,
+      "priority": 19,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "标准方案",
+        "BI-12"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "BI-13",
+      "name": "链条干涩与泥沙研磨",
+      "conditions": [
+        {
+          "key": "故障现象",
+          "op": "contains",
+          "value": "链条异响/跳齿",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "养护记录",
+          "op": "contains",
+          "value": "长期未清洗润滑",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "链条缺油或夹带泥沙致传动异响",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:链条缺油或夹带泥沙致传动异响",
+          "value": "链条缺油或夹带泥沙致传动异响",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#BI-13",
+          "value": "链条过干或沾满油泥会发出“咯吱”磨擦声并加速齿盘磨损：先用刷子与 degreaser 清洗链条、飞轮和牙盘，彻底擦干后按环境选干性/湿性链条油，逐节滴入滚子、静置后擦去链节外表多余油膜，切忌油太多反而吸灰。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.93,
+      "priority": 18,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "BI-13",
+        "标准方案"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "BI-14",
+      "name": "链条拉长致大扭矩跳齿",
+      "conditions": [
+        {
+          "key": "故障现象",
+          "op": "contains",
+          "value": "链条异响/跳齿",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "发生场景",
+          "op": "contains",
+          "value": "上坡/发力时",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "链条磨损拉长致上坡发力跳齿",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:链条磨损拉长致上坡发力跳齿",
+          "value": "链条磨损拉长致上坡发力跳齿",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#BI-14",
+          "value": "平路尚可但一站起来爬坡就“咔哒”跳齿，是链条节距被磨长后与牙盘齿形不吻合的典型表现：用链条尺测量并尽快更换链条，同时检查牙盘齿尖是否已钩状磨损；若新链装上仍跳齿，说明飞轮/牙盘也需一并更换。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.94,
+      "priority": 17,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "BI-14",
+        "进阶方案"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "BI-15",
+      "name": "中轴轴承磨损或曲柄松旷",
+      "conditions": [
+        {
+          "key": "故障现象",
+          "op": "contains",
+          "value": "中轴/曲柄异响",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "发生场景",
+          "op": "contains",
+          "value": "上坡/发力时",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "中轴轴承磨损或曲柄松动致踩踏异响",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:中轴轴承磨损或曲柄松动致踩踏异响",
+          "value": "中轴轴承磨损或曲柄松动致踩踏异响",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#BI-15",
+          "value": "每踩到特定角度就“咯噔”一声，多来自中轴轴承磨损、曲柄固定螺栓松动或五通螺纹异响：先按扭矩锁紧左右曲柄螺栓，空转曲柄听是否有沙沙声与轴向晃动；方孔/花键/一体式中轴需按规格更换并检查五通螺纹，避免异响扩大为脱落。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.92,
+      "priority": 16,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "进阶方案",
+        "BI-15"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "BI-16",
+      "name": "脚踏轴承进水锈蚀",
+      "conditions": [
+        {
+          "key": "故障现象",
+          "op": "contains",
+          "value": "中轴/曲柄异响",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "养护记录",
+          "op": "contains",
+          "value": "长期停放在户外",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "脚踏轴承进水锈蚀或松旷致异响",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:脚踏轴承进水锈蚀或松旷致异响",
+          "value": "脚踏轴承进水锈蚀或松旷致异响",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "快速建议",
+          "cf": 0.82,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#BI-16",
+          "value": "脚踏长期淋雨、涉水后润滑脂流失，踩踏会出现沙沙声或晃动：单脚踩转检查是否松旷、是否随踏板位置周期性响，普通密封脚踏建议直接更换（拆修成本常高于换新），并在雨天骑行后擦干踏板轴端。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.86,
+      "priority": 15,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "BI-16",
+        "快速建议"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "BI-17",
+      "name": "辐条张力不均致轮组偏摆",
+      "conditions": [
+        {
+          "key": "故障现象",
+          "op": "contains",
+          "value": "轮组偏摆/蹭碟",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "发生场景",
+          "op": "contains",
+          "value": "颠簸路面",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "辐条张力不均致轮组侧向偏摆",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:辐条张力不均致轮组侧向偏摆",
+          "value": "辐条张力不均致轮组侧向偏摆",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#BI-17",
+          "value": "过坎颠簸后轮圈左右摆动、刹车蹭边，常是部分辐条松脱或张力失衡：用辐条扳手按校正台/车圈跳动标记逐圈微调，每转半圈只调 1/4 圈并交替对称收紧，张力需均匀；若轮圈已有硬性变形或辐条断裂，应送车店上校正台处理。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.9,
+      "priority": 14,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "标准方案",
+        "BI-17"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "BI-18",
+      "name": "花鼓轴承磨损晃动",
+      "conditions": [
+        {
+          "key": "故障现象",
+          "op": "contains",
+          "value": "轮组偏摆/蹭碟",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "骑行里程_km",
+          "op": ">=",
+          "value": 5000,
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "花鼓轴承磨损致轮组晃动与异响",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:花鼓轴承磨损致轮组晃动与异响",
+          "value": "花鼓轴承磨损致轮组晃动与异响",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#BI-18",
+          "value": "长里程后轮组在侧向轻推时出现间隙感、转动发涩或有细碎颗粒感，多提示花鼓珠档/密封轴承磨损：拆下轮组检查轴向旷量，珠档式可清洗换钢珠并重新调预压，密封轴承式直接压入同型号新轴承，务必避免过度预压导致转动阻力升高。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.88,
+      "priority": 13,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "标准方案",
+        "BI-18"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "BI-19",
+      "name": "碗组锈蚀或预压不当",
+      "conditions": [
+        {
+          "key": "故障现象",
+          "op": "contains",
+          "value": "转向发紧/异响",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "养护记录",
+          "op": "contains",
+          "value": "雨天骑行后未擦干",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "碗组进水锈蚀或预压不当致转向发紧卡滞",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:碗组进水锈蚀或预压不当致转向发紧卡滞",
+          "value": "碗组进水锈蚀或预压不当致转向发紧卡滞",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#BI-19",
+          "value": "抬起前轮转把若在某角度发涩、回正不顺或前叉底部有旷动，通常是碗组进水锈蚀、预压过紧或轴承损坏：松开把立拆检上下碗组，清洗换脂、按规格设定预压（既无旷量又能顺滑回正），淋雨后及时擦干头管接缝并加装挡泥/密封盖。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.91,
+      "priority": 12,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "进阶方案",
+        "BI-19"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "BI-20",
+      "name": "公路车坐垫高度与前后位置不当",
+      "conditions": [
+        {
+          "key": "故障现象",
+          "op": "contains",
+          "value": "骑行姿势不适",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "车型档",
+          "op": "==",
+          "value": "公路车",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "坐垫过高或前移致颈肩腰不适",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:坐垫过高或前移致颈肩腰不适",
+          "value": "坐垫过高或前移致颈肩腰不适",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#BI-20",
+          "value": "公路车骑久了腰骶酸痛、肩颈紧绷或手掌发麻，常与坐垫过高/过于前伸有关：坐垫高度可先以脚跟踩踏板时腿刚好伸直为参考，骑行时髋部不应左右摇摆；坐垫前后以膝盖过踏板轴心时小腿近垂直为准，每次只调 2–3 mm 并试骑记录。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.9,
+      "priority": 11,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "标准方案",
+        "BI-20"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "BI-21",
+      "name": "山地车把宽与把立适配不当",
+      "conditions": [
+        {
+          "key": "故障现象",
+          "op": "contains",
+          "value": "骑行姿势不适",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "车型档",
+          "op": "==",
+          "value": "山地车",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "把宽/把立长度不匹配致手腕肩背压力",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:把宽/把立长度不匹配致手腕肩背压力",
+          "value": "把宽/把立长度不匹配致手腕肩背压力",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "快速建议",
+          "cf": 0.82,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#BI-21",
+          "value": "山地车下坡或长途时手腕酸、上肩紧，可能是车把过窄转向发飘或把立过长使身体过度前倾：车把宽度大致与肩宽相当，把立长度结合上管长度与臂长调整，先把立垫高 5–10 mm 缓解手腕压力，再逐步找兼顾操控与舒适的设定。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.86,
+      "priority": 10,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "BI-21",
+        "快速建议"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "BI-22",
+      "name": "高频通勤综合保养清单",
+      "conditions": [
+        {
+          "key": "养护记录",
+          "op": "contains",
+          "value": "长期未清洗润滑",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "使用频率",
+          "op": "==",
+          "value": "每天通勤",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "高频通勤缺乏定期保养的综合检查建议",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:高频通勤缺乏定期保养的综合检查建议",
+          "value": "高频通勤缺乏定期保养的综合检查建议",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "快速建议",
+          "cf": 0.82,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#BI-22",
+          "value": "每天通勤却长期未做系统养护时，建议按“ABCDE 快速点检”执行：A 胎压与外胎割伤、B 刹车行程与制动力、C 链条清洁润滑与伸长、D 变速换挡与尾钩、E 螺丝扭矩与车轮快拆/桶轴；每 500–1000 km 做一次全车清洁润滑，每年至少一次全面保养。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.84,
+      "priority": 9,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "快速建议",
+        "BI-22"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "BI-EGG",
+      "name": "SOLCAT 双轮守护者（彩蛋）",
+      "conditions": [
+        {
+          "key": "关键词",
+          "op": "contains",
+          "value": "solcat骑行",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "SOLCAT骑行（传说级）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:SOLCAT骑行（传说级）",
+          "value": "SOLCAT骑行（传说级）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "彩蛋模式",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#BI-EGG",
+          "value": "恭喜解锁隐藏车棚：SOLCAT 骑行心法 —— 胎压足则滚阻低，链条净则传动顺，刹车灵则心不慌；出发前绕车一圈点检，归来后擦净上油，轮子转得稳，推理也转得稳。🚲 一路顺风。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        },
+        {
+          "key": "彩蛋",
+          "value": "🏆 隐藏彩蛋已解锁：SOLCAT 双轮守护者 —— 每一次安全抵达，都是严谨点检与从容推理的结果。",
+          "cf": 1.0,
+          "action_type": "assert"
+        }
+      ],
+      "cf": 0.99,
+      "priority": 999,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "BI-EGG",
+        "彩蛋模式"
+      ],
+      "fire_count": 0
+    }
+  ],
+  "egg": "SOLCAT-BICYCLE-2K26",
+  "fact_config": {
+    "multi": [
+      {
+        "key": "故障现象",
+        "label": "故障现象（可多选）",
+        "options": [
+          "爆胎/慢撒气",
+          "变速不准/跳档",
+          "刹车异响/制动力弱",
+          "链条异响/跳齿",
+          "中轴/曲柄异响",
+          "轮组偏摆/蹭碟",
+          "转向发紧/异响",
+          "骑行姿势不适"
+        ]
+      },
+      {
+        "key": "发生场景",
+        "label": "发生场景（可多选）",
+        "options": [
+          "骑行中突然出现",
+          "上坡/发力时",
+          "湿滑/雨天",
+          "颠簸路面",
+          "长时间未保养",
+          "刚做完保养"
+        ]
+      },
+      {
+        "key": "养护记录",
+        "label": "近期养护记录（可多选）",
+        "options": [
+          "长期未清洗润滑",
+          "胎压长期偏低",
+          "近期换过零件",
+          "雨天骑行后未擦干",
+          "长期停放在户外"
+        ]
+      }
+    ],
+    "single": [
+      {
+        "key": "车型档",
+        "label": "车型",
+        "options": [
+          "公路车",
+          "山地车",
+          "通勤/城市车",
+          "折叠车",
+          "电助力车"
+        ]
+      },
+      {
+        "key": "使用频率",
+        "label": "使用频率",
+        "options": [
+          "每天通勤",
+          "每周数次",
+          "偶尔骑行"
+        ]
+      },
+      {
+        "key": "胎压状态",
+        "label": "当前胎压感受",
+        "options": [
+          "明显不足",
+          "正常",
+          "偏高"
+        ]
+      }
+    ],
+    "number": [
+      {
+        "key": "骑行里程_km",
+        "label": "累计骑行里程（km）",
+        "min": 0,
+        "max": 30000
+      },
+      {
+        "key": "胎压_bar",
+        "label": "实测胎压（bar）",
+        "min": 0,
+        "max": 12
+      }
+    ],
+    "text": [
+      {
+        "key": "关键词",
+        "label": "特殊关键词（可选）",
+        "placeholder": "有线索就填…"
+      }
+    ],
+    "demo": {
+      "故障现象": [
+        "爆胎/慢撒气"
+      ],
+      "发生场景": [
+        "骑行中突然出现"
+      ],
+      "养护记录": [
+        "胎压长期偏低"
+      ],
+      "车型档": "通勤/城市车",
+      "使用频率": "每天通勤",
+      "胎压状态": "明显不足",
+      "骑行里程_km": 1200,
+      "胎压_bar": 2.2
+    }
+  },
+  "level_cf": {
+    "快速建议": 0.82,
+    "标准方案": 0.9,
+    "进阶方案": 0.96,
+    "彩蛋模式": 1.0
+  }
+}

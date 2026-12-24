@@ -3,9 +3,9 @@
   "owner": "solcat1007",
   "matrix_repo": "solcat-expert-matrix",
   "shared_engine_md5": "ae204bb4c610a4d6d6c82f3b742c7f1c",
-  "expert_count": 39,
-  "total_rules": 975,
-  "total_cases": 166000,
+  "expert_count": 40,
+  "total_rules": 998,
+  "total_cases": 176000,
   "stage_ladder": [
     3600,
     10000,
@@ -202,6 +202,47 @@
         "kb.py": {
           "size": 16030,
           "sha256": "99b23581e603e30b71f2a36956004e1eb00e52469b078340d7866eade5404f6d"
+        }
+      }
+    },
+    {
+      "slug": "bicycle",
+      "repo": "bicycle-expert",
+      "name": "自行车故障诊断与养护专家系统",
+      "description": "基于 MYCIN 置信度的自行车故障研判 · 23 条产生式规则",
+      "domain": "",
+      "rules": 23,
+      "cases_total": 10000,
+      "shards": {},
+      "engine_md5": "ae204bb4c610a4d6d6c82f3b742c7f1c",
+      "files": {
+        "README.md": {
+          "size": 4141,
+          "sha256": "d6be44a8c155eaadd0411cf6d35e681b066c8fa043bdd999d1a7f31d7176baa1"
+        },
+        "cases.json": {
+          "size": 8265574,
+          "sha256": "835348e6fa823c1566e2147cb76d3fbaddef7320a7757930f1a9d4a786914417"
+        },
+        "cli.py": {
+          "size": 2600,
+          "sha256": "7d725c2e330f8eff144f075d916d2b7be1bf3f0c2d04d80fa3f47547ec626a48"
+        },
+        "engine/core.py": {
+          "size": 25190,
+          "sha256": "865e054dc925966111b76cb52e851e3205247cea9f97e42ebacd6348760f86e3"
+        },
+        "engine.js": {
+          "size": 12511,
+          "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
+        },
+        "kb.json": {
+          "size": 39940,
+          "sha256": "008544fa99fdf6fbd813ee0b94711b24a9144ab766d86dc38d4a2d805965c438"
+        },
+        "kb.py": {
+          "size": 19540,
+          "sha256": "f6e5d71e042d65da8165996e62a412b036e38f714c7165eccf5fd8cbafbfdb55"
         }
       }
     },
