@@ -14,8 +14,7 @@ import re
 import sys
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
-
-import requests
+from typing import Any
 
 ROOT = Path(__file__).resolve().parent.parent
 API = "https://api.github.com"
@@ -53,6 +52,8 @@ def blob_sha(raw: bytes) -> str:
 
 class GitHub:
     def __init__(self, token: str):
+        import requests
+
         self.s = requests.Session()
         self.s.headers.update({
             "Authorization": f"Bearer {token}",
