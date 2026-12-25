@@ -1,14 +1,17 @@
 #!/usr/bin/env python3
-"""SOLCAT 专家矩阵历史分发器（已停用，只读模式）。
-
-账号大归类后，solcat-expert-matrix 是全部专家系统的唯一权威仓库，独立
-*-expert 仓库已删除且禁止重建。本工具仅保留只读比对能力，用于确认没有
-独立仓库被意外重建；不会再创建或写入任何独立仓库。
+"""SOLCAT 专家矩阵分发器：把矩阵母版复制到各独立 *-expert 仓库。
 
 用法：
-    GH_TOKEN=xxx python3 tools/sync_matrix.py                # 只读比对全部专家
-    GH_TOKEN=xxx python3 tools/sync_matrix.py --only med     # 只读比对单个领域
-    GH_TOKEN=xxx python3 tools/sync_matrix.py --check        # 同上
+    GH_TOKEN=xxx python3 tools/sync_matrix.py                # 同步全部专家
+    GH_TOKEN=xxx python3 tools/sync_matrix.py --only med     # 只同步指定领域
+    GH_TOKEN=xxx python3 tools/sync_matrix.py --check        # 只校验差异，不写入
+    GH_TOKEN=xxx python3 tools/sync_matrix.py --workers 8    # 并发度
+
+设计原则：
+  1. 矩阵（experts/<slug>/）是唯一权威母版，独立仓库是分发的副本。
+  2. 只推送实质文件（白名单），绝不推送或恢复网站前端文件。
+  3. 基于 git blob SHA 比对，内容一致的文件直接跳过，避免无意义提交。
+  4. 矩阵新增专家时自动创建对应的 <slug>-expert 仓库。
 """
 import argparse
 import base64
@@ -99,7 +102,7 @@ class GitHub:
         return self.request("PUT", f"/repos/{OWNER}/{repo}/contents/{path}", json=payload)
 
 
-def sync_one(gh: GitHub, entry: dict, check_only: bool, allow_create: bool = False):
+def sync_one(gh: GitHub, entry: dict, check_only: bool):
     slug = entry["slug"]
     repo = entry["repo"]
     src_dir = ROOT / "experts" / slug
@@ -115,10 +118,13 @@ def sync_one(gh: GitHub, entry: dict, check_only: bool, allow_create: bool = Fal
 
     remote = gh.repo_tree(repo)
     if remote is None:
-        if check_only or not allow_create:
+        if check_only:
             return slug, "missing_repo", len(files), 0, 0
-        raise RuntimeError(f"{repo}: 独立仓库已停用；账号大归类后不再创建独立专家仓库")
-    created = False
+        gh.create_repo(repo, entry.get("description") or f"SOLCAT {slug} 专家系统")
+        remote = {}
+        created = True
+    else:
+        created = False
 
     to_write = []
     for path, raw in files.items():
@@ -138,15 +144,9 @@ def sync_one(gh: GitHub, entry: dict, check_only: bool, allow_create: bool = Fal
 def main():
     ap = argparse.ArgumentParser(description="SOLCAT 专家矩阵分发器")
     ap.add_argument("--only", help="逗号分隔的 slug 列表")
-    ap.add_argument("--check", action="store_true", help="只比对差异，不写入（默认即为只读模式）")
-    ap.add_argument("--allow-create", action="store_true", help="已停用：本工具不再创建独立仓库")
+    ap.add_argument("--check", action="store_true", help="只比对差异，不写入")
     ap.add_argument("--workers", type=int, default=6)
     args = ap.parse_args()
-
-    # 大归类后矩阵是唯一权威仓库，本工具默认只读，禁止向独立仓库写入或建仓
-    check_only = True
-    if args.allow_create:
-        sys.exit("独立专家仓库已停用，不再支持分发或创建")
 
     token = os.environ.get("GH_TOKEN", "")
     if not token:
@@ -162,7 +162,7 @@ def main():
     gh = GitHub(token)
     results = []
     with ThreadPoolExecutor(max_workers=args.workers) as pool:
-        futs = {pool.submit(sync_one, gh, e, check_only): e["slug"] for e in entries}
+        futs = {pool.submit(sync_one, gh, e, args.check): e["slug"] for e in entries}
         for fut in as_completed(futs):
             slug = futs[fut]
             try:

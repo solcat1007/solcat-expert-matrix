@@ -4,8 +4,8 @@
   "matrix_repo": "solcat-expert-matrix",
   "shared_engine_md5": "ae204bb4c610a4d6d6c82f3b742c7f1c",
   "expert_count": 40,
-  "total_rules": 998,
-  "total_cases": 176000,
+  "total_rules": 1003,
+  "total_cases": 182400,
   "stage_ladder": [
     3600,
     10000,
@@ -648,8 +648,8 @@
       "name": "DevOps 故障排查专家系统",
       "description": "研发效能助手 · 根因分析 / 处置步骤 / 回滚与修复",
       "domain": "",
-      "rules": 26,
-      "cases_total": 3600,
+      "rules": 31,
+      "cases_total": 10000,
       "shards": {},
       "engine_md5": "ae204bb4c610a4d6d6c82f3b742c7f1c",
       "files": {
@@ -662,12 +662,12 @@
           "sha256": "87be29e1d7bbbfc6fb4ff13ccc02cc4aebf954a04279c2c92fd47ff0faa64da6"
         },
         "README.md": {
-          "size": 5579,
-          "sha256": "15f446e004340a04d9e429b3f052b2bb6e4950094efa49e9c1d3c840f9b84ae8"
+          "size": 6273,
+          "sha256": "24323c70f30e136cb05e4f47ea248f180d60b7128884d23728dece0dc1ca2094"
         },
         "cases.json": {
-          "size": 2097809,
-          "sha256": "f2ba7c2b3089175777dd13bad2c61ca03c26bacdd4e73b79e94d7ded1d7dedad"
+          "size": 6595509,
+          "sha256": "fd9fa3e7bd5a18a8ffc36eb4864508d3efa77daeb8bfbdb58efc42da955934b1"
         },
         "cli.py": {
           "size": 2535,
@@ -682,12 +682,12 @@
           "sha256": "865e054dc925966111b76cb52e851e3205247cea9f97e42ebacd6348760f86e3"
         },
         "kb.json": {
-          "size": 38494,
-          "sha256": "e69916eb64a6e798968ccc26e2f2ccf330337e86239256504a04dd6900b0074f"
+          "size": 46932,
+          "sha256": "07ba23bbe0099aa4f9ae8b7cb0ef5413ad3bc70be0e936847e07e34c1d6c6e2f"
         },
         "kb.py": {
-          "size": 18181,
-          "sha256": "f6bd5c5700625bfda909564a15000924fe021cfb90aff1392bff0030269f4123"
+          "size": 20791,
+          "sha256": "3e2a5a1efff565a7635af10aa922491d0da1d10cc0f809338a8e135de667c043"
         }
       }
     },
