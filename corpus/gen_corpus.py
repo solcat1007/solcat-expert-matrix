@@ -87,6 +87,24 @@ def rule_actions(r):
     return diag or r.get("name", ""), advice, level or r.get("level", "") or (r.get("tags") or [""])[0]
 
 
+NARR_WHEN = (
+    "近期初查阶段：", "本周复盘期间：", "日常实操排查中，", "集中自检时，",
+    "连续观察数日后：", "本次例行评估显示：", "现场核验过程中：", "阶段性复核记录：",
+    "结合过往经历看，", "在当前条件下，",
+)
+NARR_OBS = (
+    "关键证据链稳定可复现", "各前置指标之间存在协同放大效应", "局部表现已偏离常规基线",
+    "多维度约束均呈正向匹配", "相关边界条件需同步纳入评估", "已达到规则触发的主导阈值",
+    "伴随特征对置信度提升显著", "结合辅助线索可基本收敛",
+    "建议按优先级顺序分步响应", "现场复测结果与预期模式高度吻合",
+)
+NARR_TAIL = (
+    "优先聚焦核心矛盾处置", "持续追踪变化趋势", "注意区分偶发扰动与系统性诱因",
+    "保留原始依据以便后续交叉核验", "动态微调参数观察反馈", "避免单一维度误判",
+    "建议配合二阶衍生规则进一步排查", "建议记录处置前后的对比基线",
+)
+
+
 def gen_narrative(rng, cfg, diag, facts, level, cf):
     who = rng.choice(cfg.get("who", DEFAULT["who"]))
     lo, hi, label = rng.choice(cfg.get("ages", DEFAULT["ages"]))
@@ -100,9 +118,13 @@ def gen_narrative(rng, cfg, diag, facts, level, cf):
         vals[k] = rng.choice(extra.get(k, default))
     tmpl = rng.choice(cfg.get("narr", DEFAULT["narr"]))
     try:
-        return tmpl.format(**vals)
+        base = tmpl.format(**vals).rstrip("。；; ")
     except (KeyError, IndexError, ValueError):
-        return f"{who}（{label}）记录「{vals['facts']}」，综合研判为{diag}（置信度{cf:.0%}）。"
+        base = f"{who}（{label}）记录「{vals['facts']}」，综合研判为{diag}（置信度{cf:.0%}）"
+    when = rng.choice(NARR_WHEN)
+    obs = rng.choice(NARR_OBS)
+    tail = rng.choice(NARR_TAIL)
+    return f"{when}{base}；{obs}，{tail}（CF≈{cf:.2f}）。"
 
 
 def build(dirpath, target, shard_limit):
