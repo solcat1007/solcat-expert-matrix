@@ -92,6 +92,10 @@ def check_one(entry, shared_md5, run_demo=True):
         if path not in files:
             errors.append(f"{slug}/{path}: 清单登记但文件缺失")
 
+    for required in ("LICENSE", ".gitignore", "README.md", "kb.json", "cases.json"):
+        if required not in files:
+            errors.append(f"{slug}: 缺少必备文件 {required}")
+
     if "engine.js" in files:
         got = hashlib.md5(files["engine.js"].read_bytes()).hexdigest()
         if got != shared_md5:
@@ -112,12 +116,34 @@ def check_one(entry, shared_md5, run_demo=True):
     if total != entry["cases_total"]:
         errors.append(f"{slug}: cases total {total} != 清单 {entry['cases_total']}")
     shard_sum = 0
+    case_buckets = [cases.get("cases", [])]
     for path, p in files.items():
         if CASE_SHARD_RE.match(path):
             shard = json.loads(p.read_text(encoding="utf-8"))
             shard_sum += int(shard.get("count", 0))
+            bucket = shard.get("cases", [])
+            if len(bucket) != int(shard.get("count", 0)):
+                errors.append(f"{slug}/{path}: 分片条数 {len(bucket)} != count {shard.get('count', 0)}")
+            case_buckets.append(bucket)
     if shard_sum and shard_sum != total:
         errors.append(f"{slug}: 分片总数 {shard_sum} != total {total}")
+    if not shard_sum and len(case_buckets[0]) != total:
+        errors.append(f"{slug}: cases.json 条数 {len(case_buckets[0])} != total {total}")
+    seen_ids = set()
+    for bucket in case_buckets:
+        for c in bucket:
+            cf = c.get("cf")
+            cid = c.get("id")
+            if not isinstance(cf, (int, float)) or not (0.6 <= cf <= 0.99):
+                errors.append(f"{slug}: 案例 {cid} CF 越界 {cf}")
+                break
+            if not c.get("diag") or not c.get("basis"):
+                errors.append(f"{slug}: 案例 {cid} 缺少诊断或推理依据")
+                break
+            if cid in seen_ids:
+                errors.append(f"{slug}: 案例 ID 重复 {cid}")
+                break
+            seen_ids.add(cid)
 
     readme = files["README.md"].read_text(encoding="utf-8") if "README.md" in files else ""
     if "免责" not in readme and "科普" not in readme:
@@ -152,6 +178,11 @@ def main():
     shared_md5 = hashlib.md5(SHARED_ENGINE.read_bytes()).hexdigest()
     if matrix["shared_engine_md5"] != shared_md5:
         print("FAIL 共享内核 md5 与清单不一致")
+        sys.exit(1)
+
+    corpus_tool = ROOT / "corpus" / "gen_corpus.py"
+    if not corpus_tool.is_file() or "CASES_TARGET" not in corpus_tool.read_text(encoding="utf-8"):
+        print("FAIL 缺少 corpus/gen_corpus.py（CASES_TARGET 阶梯扩充工具链）")
         sys.exit(1)
 
     all_errors = []

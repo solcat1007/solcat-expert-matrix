@@ -5,7 +5,7 @@
   "shared_engine_md5": "ae204bb4c610a4d6d6c82f3b742c7f1c",
   "expert_count": 40,
   "total_rules": 1003,
-  "total_cases": 182400,
+  "total_cases": 208000,
   "stage_ladder": [
     3600,
     10000,
@@ -48,13 +48,13 @@
           "size": 2495,
           "sha256": "590372e8f2db7ae362cb4b884652c98b00ecf75753bee78ba7ecc47b5df54ff6"
         },
-        "engine.js": {
-          "size": 12511,
-          "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
-        },
         "engine/core.py": {
           "size": 25190,
           "sha256": "865e054dc925966111b76cb52e851e3205247cea9f97e42ebacd6348760f86e3"
+        },
+        "engine.js": {
+          "size": 12511,
+          "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
         },
         "kb.json": {
           "size": 31668,
@@ -97,13 +97,13 @@
           "size": 2480,
           "sha256": "c3b672d91b0bf1a2ff545c8a85aeaf6cd3d0854aa03dcc25a72a99c19ef77efb"
         },
-        "engine.js": {
-          "size": 12511,
-          "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
-        },
         "engine/core.py": {
           "size": 25190,
           "sha256": "865e054dc925966111b76cb52e851e3205247cea9f97e42ebacd6348760f86e3"
+        },
+        "engine.js": {
+          "size": 12511,
+          "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
         },
         "kb.json": {
           "size": 35433,
@@ -146,13 +146,13 @@
           "size": 2480,
           "sha256": "384864f7a6097517cba761f380f672751530bdc491ec610e79582c5f5771cdcf"
         },
-        "engine.js": {
-          "size": 12511,
-          "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
-        },
         "engine/core.py": {
           "size": 25190,
           "sha256": "865e054dc925966111b76cb52e851e3205247cea9f97e42ebacd6348760f86e3"
+        },
+        "engine.js": {
+          "size": 12511,
+          "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
         },
         "kb.json": {
           "size": 33608,
@@ -175,6 +175,14 @@
       "shards": {},
       "engine_md5": "ae204bb4c610a4d6d6c82f3b742c7f1c",
       "files": {
+        ".gitignore": {
+          "size": 43,
+          "sha256": "856d3fdd756775132bb6e1d2eb1661655915aee74acafceb3dddc731017e2b2d"
+        },
+        "LICENSE": {
+          "size": 1099,
+          "sha256": "87be29e1d7bbbfc6fb4ff13ccc02cc4aebf954a04279c2c92fd47ff0faa64da6"
+        },
         "README.md": {
           "size": 3809,
           "sha256": "1dd704bb9eae66da148560cd449597f23409912492df22848084a4d12840cadc"
@@ -187,13 +195,13 @@
           "size": 2552,
           "sha256": "ab47b6097cf8c777a5e017576b7bfdcd66623a391b404152df6c397610e944d1"
         },
-        "engine.js": {
-          "size": 12511,
-          "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
-        },
         "engine/core.py": {
           "size": 25190,
           "sha256": "865e054dc925966111b76cb52e851e3205247cea9f97e42ebacd6348760f86e3"
+        },
+        "engine.js": {
+          "size": 12511,
+          "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
         },
         "kb.json": {
           "size": 34936,
@@ -216,6 +224,14 @@
       "shards": {},
       "engine_md5": "ae204bb4c610a4d6d6c82f3b742c7f1c",
       "files": {
+        ".gitignore": {
+          "size": 43,
+          "sha256": "856d3fdd756775132bb6e1d2eb1661655915aee74acafceb3dddc731017e2b2d"
+        },
+        "LICENSE": {
+          "size": 1099,
+          "sha256": "87be29e1d7bbbfc6fb4ff13ccc02cc4aebf954a04279c2c92fd47ff0faa64da6"
+        },
         "README.md": {
           "size": 4141,
           "sha256": "d6be44a8c155eaadd0411cf6d35e681b066c8fa043bdd999d1a7f31d7176baa1"
@@ -277,13 +293,13 @@
           "size": 2513,
           "sha256": "3b4df24e2ed7d6fc83bbb292bb680b5b289d8c581e50d2bc6bcd07a8261641ad"
         },
-        "engine.js": {
-          "size": 12511,
-          "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
-        },
         "engine/core.py": {
           "size": 25190,
           "sha256": "865e054dc925966111b76cb52e851e3205247cea9f97e42ebacd6348760f86e3"
+        },
+        "engine.js": {
+          "size": 12511,
+          "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
         },
         "kb.json": {
           "size": 36517,
@@ -326,13 +342,13 @@
           "size": 4538,
           "sha256": "ded2ea0c8d1324954bf3efb3a13caac4ef1613ed1da375cb12e3313b952e5282"
         },
-        "engine.js": {
-          "size": 12511,
-          "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
-        },
         "engine/core.py": {
           "size": 25190,
           "sha256": "865e054dc925966111b76cb52e851e3205247cea9f97e42ebacd6348760f86e3"
+        },
+        "engine.js": {
+          "size": 12511,
+          "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
         },
         "kb.json": {
           "size": 35745,
@@ -375,13 +391,13 @@
           "size": 2576,
           "sha256": "b1a8039f9b07680aeb5ba4faacdd69e73cb2e1e207ac538d013bfb729aa4a5f9"
         },
-        "engine.js": {
-          "size": 12511,
-          "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
-        },
         "engine/core.py": {
           "size": 25190,
           "sha256": "865e054dc925966111b76cb52e851e3205247cea9f97e42ebacd6348760f86e3"
+        },
+        "engine.js": {
+          "size": 12511,
+          "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
         },
         "kb.json": {
           "size": 35878,
@@ -424,13 +440,13 @@
           "size": 2250,
           "sha256": "087b0aa0fbf9f94bd275c47de1fd12baf4fdeb0f8a953a47f7984cb32e146e66"
         },
-        "engine.js": {
-          "size": 12511,
-          "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
-        },
         "engine/core.py": {
           "size": 25190,
           "sha256": "865e054dc925966111b76cb52e851e3205247cea9f97e42ebacd6348760f86e3"
+        },
+        "engine.js": {
+          "size": 12511,
+          "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
         },
         "kb.json": {
           "size": 34892,
@@ -477,13 +493,13 @@
           "size": 2500,
           "sha256": "823b2ca94fe035daeac0555e2d6210230bc6e0949297d84a6f62f5cb6049c3b1"
         },
-        "engine.js": {
-          "size": 12511,
-          "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
-        },
         "engine/core.py": {
           "size": 25190,
           "sha256": "865e054dc925966111b76cb52e851e3205247cea9f97e42ebacd6348760f86e3"
+        },
+        "engine.js": {
+          "size": 12511,
+          "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
         },
         "kb.json": {
           "size": 36689,
@@ -526,13 +542,13 @@
           "size": 2549,
           "sha256": "27c836cc3888c890ed6be53455ca495d24ffe2e4bf1956e25564b7424e65e9ad"
         },
-        "engine.js": {
-          "size": 12511,
-          "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
-        },
         "engine/core.py": {
           "size": 25190,
           "sha256": "865e054dc925966111b76cb52e851e3205247cea9f97e42ebacd6348760f86e3"
+        },
+        "engine.js": {
+          "size": 12511,
+          "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
         },
         "kb.json": {
           "size": 35210,
@@ -551,7 +567,7 @@
       "description": "基于 MYCIN 置信度的冲煮参数推理 · 26 条产生式规则",
       "domain": "",
       "rules": 26,
-      "cases_total": 3600,
+      "cases_total": 10000,
       "shards": {},
       "engine_md5": "ae204bb4c610a4d6d6c82f3b742c7f1c",
       "files": {
@@ -568,20 +584,20 @@
           "sha256": "a2ed1efb6db5552e3697d3f3258360cf186c37ba4335b3a8ed6e9bee0555e7a5"
         },
         "cases.json": {
-          "size": 1716576,
-          "sha256": "10da1712916de8b4eb7ea95497ac994ad372279f56bfec64bafec638fee6cbc0"
+          "size": 4708429,
+          "sha256": "7fe1bf435462d38b70db5262b812f9c5416251cc48fa8627f15dae96a44d3ef5"
         },
         "cli.py": {
           "size": 2482,
           "sha256": "027972e9c481248008a040dfcbaad9592d082b3362ba529c1a2911d5ccc4a090"
         },
-        "engine.js": {
-          "size": 12511,
-          "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
-        },
         "engine/core.py": {
           "size": 25190,
           "sha256": "865e054dc925966111b76cb52e851e3205247cea9f97e42ebacd6348760f86e3"
+        },
+        "engine.js": {
+          "size": 12511,
+          "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
         },
         "kb.json": {
           "size": 34327,
@@ -600,7 +616,7 @@
       "description": "DBA 排障助手 · 故障定位 / 排查步骤 / 修复与预防",
       "domain": "",
       "rules": 26,
-      "cases_total": 3600,
+      "cases_total": 10000,
       "shards": {},
       "engine_md5": "ae204bb4c610a4d6d6c82f3b742c7f1c",
       "files": {
@@ -617,20 +633,20 @@
           "sha256": "5b2b88e678807a9eb5942dbb1a3a1204881b188a7383acd25a25e153c5f2c590"
         },
         "cases.json": {
-          "size": 2154597,
-          "sha256": "f563c8aa58d732a17b0aaadb577750457ee09737cf54b06403ab7e4d67e16fcb"
+          "size": 6004209,
+          "sha256": "aa1fc72a29c2ac0c2ab3173fd2bd181afec133be2b420b8db98aa4e8ffcab56c"
         },
         "cli.py": {
           "size": 2551,
           "sha256": "aeb3f518eee8c2a1cdec6946cd8cb868f1412da19de11439a3286a7b2ab30ec8"
         },
-        "engine.js": {
-          "size": 12511,
-          "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
-        },
         "engine/core.py": {
           "size": 25190,
           "sha256": "865e054dc925966111b76cb52e851e3205247cea9f97e42ebacd6348760f86e3"
+        },
+        "engine.js": {
+          "size": 12511,
+          "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
         },
         "kb.json": {
           "size": 39878,
@@ -673,13 +689,13 @@
           "size": 2535,
           "sha256": "18a0565a50be727c96731ff0917a05fccc45306d8f9a8c5821377e24db1e4ea0"
         },
-        "engine.js": {
-          "size": 12511,
-          "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
-        },
         "engine/core.py": {
           "size": 25190,
           "sha256": "865e054dc925966111b76cb52e851e3205247cea9f97e42ebacd6348760f86e3"
+        },
+        "engine.js": {
+          "size": 12511,
+          "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
         },
         "kb.json": {
           "size": 46932,
@@ -722,13 +738,13 @@
           "size": 2420,
           "sha256": "9be3000bc94c4ebb995d7bfac530bcec9aec94429db2ba29f9f8fd05cbc40948"
         },
-        "engine.js": {
-          "size": 12511,
-          "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
-        },
         "engine/core.py": {
           "size": 25190,
           "sha256": "865e054dc925966111b76cb52e851e3205247cea9f97e42ebacd6348760f86e3"
+        },
+        "engine.js": {
+          "size": 12511,
+          "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
         },
         "kb.json": {
           "size": 35309,
@@ -771,13 +787,13 @@
           "size": 2386,
           "sha256": "f7f61660aaf04132e82c6e760e4376c656b0c08fc14e780113a4418802e8f470"
         },
-        "engine.js": {
-          "size": 12511,
-          "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
-        },
         "engine/core.py": {
           "size": 25190,
           "sha256": "865e054dc925966111b76cb52e851e3205247cea9f97e42ebacd6348760f86e3"
+        },
+        "engine.js": {
+          "size": 12511,
+          "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
         },
         "kb.json": {
           "size": 40369,
@@ -820,13 +836,13 @@
           "size": 2495,
           "sha256": "ae821d475e41b1a5643d4bafbaf527ad9b1f1448ebfc1f216a241c9a82a0b336"
         },
-        "engine.js": {
-          "size": 12511,
-          "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
-        },
         "engine/core.py": {
           "size": 25190,
           "sha256": "865e054dc925966111b76cb52e851e3205247cea9f97e42ebacd6348760f86e3"
+        },
+        "engine.js": {
+          "size": 12511,
+          "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
         },
         "kb.json": {
           "size": 30459,
@@ -869,13 +885,13 @@
           "size": 2374,
           "sha256": "d319f64fe667e01f7d929fa2dbb23e6efdf6866c2f1ea4c6fcacfcdb64b1f27e"
         },
-        "engine.js": {
-          "size": 12511,
-          "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
-        },
         "engine/core.py": {
           "size": 25190,
           "sha256": "865e054dc925966111b76cb52e851e3205247cea9f97e42ebacd6348760f86e3"
+        },
+        "engine.js": {
+          "size": 12511,
+          "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
         },
         "kb.json": {
           "size": 42858,
@@ -918,13 +934,13 @@
           "size": 2489,
           "sha256": "7e761abefbbcbef4c08524acfd180a81c12d6c42e5f8e8ab8ad9f43637bed859"
         },
-        "engine.js": {
-          "size": 12511,
-          "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
-        },
         "engine/core.py": {
           "size": 25190,
           "sha256": "865e054dc925966111b76cb52e851e3205247cea9f97e42ebacd6348760f86e3"
+        },
+        "engine.js": {
+          "size": 12511,
+          "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
         },
         "kb.json": {
           "size": 27527,
@@ -967,13 +983,13 @@
           "size": 2374,
           "sha256": "d6d141a3bf0fded23cc8ca8af60996236f14cb500372652870fdd8300a241d45"
         },
-        "engine.js": {
-          "size": 12511,
-          "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
-        },
         "engine/core.py": {
           "size": 25190,
           "sha256": "865e054dc925966111b76cb52e851e3205247cea9f97e42ebacd6348760f86e3"
+        },
+        "engine.js": {
+          "size": 12511,
+          "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
         },
         "kb.json": {
           "size": 47615,
@@ -1016,13 +1032,13 @@
           "size": 2387,
           "sha256": "905a974d0ae4fb22f33bdb1d7eacf42c4c049e8e3bc5ff78cdd44f0c7ec6563d"
         },
-        "engine.js": {
-          "size": 12511,
-          "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
-        },
         "engine/core.py": {
           "size": 25190,
           "sha256": "865e054dc925966111b76cb52e851e3205247cea9f97e42ebacd6348760f86e3"
+        },
+        "engine.js": {
+          "size": 12511,
+          "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
         },
         "kb.json": {
           "size": 16731,
@@ -1065,13 +1081,13 @@
           "size": 2496,
           "sha256": "6f80197acc3b73790987eba4e84019827ef0106636c5acc778e690de535c7dfc"
         },
-        "engine.js": {
-          "size": 12511,
-          "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
-        },
         "engine/core.py": {
           "size": 25190,
           "sha256": "865e054dc925966111b76cb52e851e3205247cea9f97e42ebacd6348760f86e3"
+        },
+        "engine.js": {
+          "size": 12511,
+          "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
         },
         "kb.json": {
           "size": 40187,
@@ -1114,13 +1130,13 @@
           "size": 2486,
           "sha256": "5dbbf43587aed3be42a91236da92eac28759e38886a19dc99e4ca606cc52746e"
         },
-        "engine.js": {
-          "size": 12511,
-          "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
-        },
         "engine/core.py": {
           "size": 25190,
           "sha256": "865e054dc925966111b76cb52e851e3205247cea9f97e42ebacd6348760f86e3"
+        },
+        "engine.js": {
+          "size": 12511,
+          "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
         },
         "kb.json": {
           "size": 35887,
@@ -1139,7 +1155,7 @@
       "description": "网络排障助手 · 故障定位 / 诊断命令 / 修复建议",
       "domain": "",
       "rules": 26,
-      "cases_total": 3600,
+      "cases_total": 10000,
       "shards": {},
       "engine_md5": "ae204bb4c610a4d6d6c82f3b742c7f1c",
       "files": {
@@ -1156,20 +1172,20 @@
           "sha256": "ef271e3fa95bee51f460b18a1b582d67be36b03feec62b287c360ace57b3bbc7"
         },
         "cases.json": {
-          "size": 2015431,
-          "sha256": "bff0340db2df5d01506231a2b1cc4ceb1b7bdc4f1c5b4f932c9e59a8e04aff28"
+          "size": 5617749,
+          "sha256": "a37c2449aff055be81a777a5d2bc085c827941fa02076cf5e2d305d67cbb3ef3"
         },
         "cli.py": {
           "size": 2539,
           "sha256": "8a8a165c754f982575582a141b9fe3d2e41137a1c28d7db0f079a8e18dc6dde9"
         },
-        "engine.js": {
-          "size": 12511,
-          "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
-        },
         "engine/core.py": {
           "size": 25190,
           "sha256": "865e054dc925966111b76cb52e851e3205247cea9f97e42ebacd6348760f86e3"
+        },
+        "engine.js": {
+          "size": 12511,
+          "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
         },
         "kb.json": {
           "size": 37560,
@@ -1212,13 +1228,13 @@
           "size": 2498,
           "sha256": "8dd00d85e277f4d0fe94af3a2d74e17af0d559309e4965d1987266e2b1979743"
         },
-        "engine.js": {
-          "size": 12511,
-          "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
-        },
         "engine/core.py": {
           "size": 25190,
           "sha256": "865e054dc925966111b76cb52e851e3205247cea9f97e42ebacd6348760f86e3"
+        },
+        "engine.js": {
+          "size": 12511,
+          "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
         },
         "kb.json": {
           "size": 33548,
@@ -1241,6 +1257,14 @@
       "shards": {},
       "engine_md5": "ae204bb4c610a4d6d6c82f3b742c7f1c",
       "files": {
+        ".gitignore": {
+          "size": 43,
+          "sha256": "856d3fdd756775132bb6e1d2eb1661655915aee74acafceb3dddc731017e2b2d"
+        },
+        "LICENSE": {
+          "size": 1099,
+          "sha256": "87be29e1d7bbbfc6fb4ff13ccc02cc4aebf954a04279c2c92fd47ff0faa64da6"
+        },
         "README.md": {
           "size": 3816,
           "sha256": "744667d1697947689385271171e67604596b412bc9c7c4ac94afc0312da23617"
@@ -1253,13 +1277,13 @@
           "size": 2573,
           "sha256": "05a9f1bec4312eb460c900f965d4adeded5526c2bbe63492d465aaaede00c62a"
         },
-        "engine.js": {
-          "size": 12511,
-          "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
-        },
         "engine/core.py": {
           "size": 25190,
           "sha256": "865e054dc925966111b76cb52e851e3205247cea9f97e42ebacd6348760f86e3"
+        },
+        "engine.js": {
+          "size": 12511,
+          "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
         },
         "kb.json": {
           "size": 35349,
@@ -1282,6 +1306,14 @@
       "shards": {},
       "engine_md5": "ae204bb4c610a4d6d6c82f3b742c7f1c",
       "files": {
+        ".gitignore": {
+          "size": 43,
+          "sha256": "856d3fdd756775132bb6e1d2eb1661655915aee74acafceb3dddc731017e2b2d"
+        },
+        "LICENSE": {
+          "size": 1099,
+          "sha256": "87be29e1d7bbbfc6fb4ff13ccc02cc4aebf954a04279c2c92fd47ff0faa64da6"
+        },
         "README.md": {
           "size": 3768,
           "sha256": "3e3da57a11336ba24a3a71e9a068262abfbb828bf2db503684f1e9d91e74afee"
@@ -1294,13 +1326,13 @@
           "size": 2570,
           "sha256": "33261b6537981a592b8b92a3457200e1191b6b9714b041b892c7ccb7e6421c79"
         },
-        "engine.js": {
-          "size": 12511,
-          "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
-        },
         "engine/core.py": {
           "size": 25190,
           "sha256": "865e054dc925966111b76cb52e851e3205247cea9f97e42ebacd6348760f86e3"
+        },
+        "engine.js": {
+          "size": 12511,
+          "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
         },
         "kb.json": {
           "size": 33383,
@@ -1343,13 +1375,13 @@
           "size": 2421,
           "sha256": "b7d0bcbf33d5f0b2b188b250f8403efe45906814fab1603a8b46fd33ff89b0a9"
         },
-        "engine.js": {
-          "size": 12511,
-          "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
-        },
         "engine/core.py": {
           "size": 25190,
           "sha256": "865e054dc925966111b76cb52e851e3205247cea9f97e42ebacd6348760f86e3"
+        },
+        "engine.js": {
+          "size": 12511,
+          "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
         },
         "kb.json": {
           "size": 34802,
@@ -1392,13 +1424,13 @@
           "size": 2492,
           "sha256": "27707bbdeb23cc7d6afbfe2ed73432b8c07bbc20a30908050273301aa0547203"
         },
-        "engine.js": {
-          "size": 12511,
-          "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
-        },
         "engine/core.py": {
           "size": 25190,
           "sha256": "865e054dc925966111b76cb52e851e3205247cea9f97e42ebacd6348760f86e3"
+        },
+        "engine.js": {
+          "size": 12511,
+          "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
         },
         "kb.json": {
           "size": 37896,
@@ -1417,7 +1449,7 @@
       "description": "病虫害 / 营养缺乏鉴别诊断 · 物理 / 生物 / 农药三级防治",
       "domain": "",
       "rules": 26,
-      "cases_total": 3600,
+      "cases_total": 10000,
       "shards": {},
       "engine_md5": "ae204bb4c610a4d6d6c82f3b742c7f1c",
       "files": {
@@ -1434,20 +1466,20 @@
           "sha256": "e5e855b1984124ea85f25962e87581c438189cc988fd1c48f8eba1c207c92d60"
         },
         "cases.json": {
-          "size": 1752052,
-          "sha256": "8b3ae872a660b54b44ab9ea3507322169948898b64c67302ba6224b247a49ac9"
+          "size": 4889024,
+          "sha256": "f8c5c1eb0587964d11b90fef0fcb36fc855a811859dc591df0615f5185d56465"
         },
         "cli.py": {
           "size": 2493,
           "sha256": "f9c3fdb142815533786720536204cdaa1df962e05143a693803aa5ea45173e3e"
         },
-        "engine.js": {
-          "size": 12511,
-          "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
-        },
         "engine/core.py": {
           "size": 25190,
           "sha256": "865e054dc925966111b76cb52e851e3205247cea9f97e42ebacd6348760f86e3"
+        },
+        "engine.js": {
+          "size": 12511,
+          "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
         },
         "kb.json": {
           "size": 38743,
@@ -1490,13 +1522,13 @@
           "size": 2582,
           "sha256": "37a874407efe52e3d421901acc303f330e1e85d63b234037bf644176e2f61cb6"
         },
-        "engine.js": {
-          "size": 12511,
-          "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
-        },
         "engine/core.py": {
           "size": 25190,
           "sha256": "865e054dc925966111b76cb52e851e3205247cea9f97e42ebacd6348760f86e3"
+        },
+        "engine.js": {
+          "size": 12511,
+          "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
         },
         "kb.json": {
           "size": 36287,
@@ -1539,13 +1571,13 @@
           "size": 2400,
           "sha256": "61749570556723b85867c531b2ee0bcf94f64885d11b67fbaf57cd2b0cb85819"
         },
-        "engine.js": {
-          "size": 12511,
-          "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
-        },
         "engine/core.py": {
           "size": 25190,
           "sha256": "865e054dc925966111b76cb52e851e3205247cea9f97e42ebacd6348760f86e3"
+        },
+        "engine.js": {
+          "size": 12511,
+          "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
         },
         "kb.json": {
           "size": 31779,
@@ -1588,13 +1620,13 @@
           "size": 2496,
           "sha256": "dd99a3f9d6e91a323e8495bcd7a52dededb843155b8a73c7223dbb8e31442376"
         },
-        "engine.js": {
-          "size": 12511,
-          "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
-        },
         "engine/core.py": {
           "size": 25190,
           "sha256": "865e054dc925966111b76cb52e851e3205247cea9f97e42ebacd6348760f86e3"
+        },
+        "engine.js": {
+          "size": 12511,
+          "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
         },
         "kb.json": {
           "size": 36706,
@@ -1637,13 +1669,13 @@
           "size": 2549,
           "sha256": "fab98663ca34440c5a317327604692ee57e270466f553bc37f045807a4deeff4"
         },
-        "engine.js": {
-          "size": 12511,
-          "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
-        },
         "engine/core.py": {
           "size": 25190,
           "sha256": "865e054dc925966111b76cb52e851e3205247cea9f97e42ebacd6348760f86e3"
+        },
+        "engine.js": {
+          "size": 12511,
+          "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
         },
         "kb.json": {
           "size": 35745,
@@ -1666,6 +1698,14 @@
       "shards": {},
       "engine_md5": "ae204bb4c610a4d6d6c82f3b742c7f1c",
       "files": {
+        ".gitignore": {
+          "size": 43,
+          "sha256": "856d3fdd756775132bb6e1d2eb1661655915aee74acafceb3dddc731017e2b2d"
+        },
+        "LICENSE": {
+          "size": 1099,
+          "sha256": "87be29e1d7bbbfc6fb4ff13ccc02cc4aebf954a04279c2c92fd47ff0faa64da6"
+        },
         "README.md": {
           "size": 3895,
           "sha256": "de525580599845b5a34460ec2a5d6242772539d076b2db7011e9477a7e6461ec"
@@ -1678,13 +1718,13 @@
           "size": 2534,
           "sha256": "cbccab506c1d9b2e5db1b3a0387422ebe6322d8c16a684fb9f9e6fba7f5e7dcd"
         },
-        "engine.js": {
-          "size": 12511,
-          "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
-        },
         "engine/core.py": {
           "size": 25190,
           "sha256": "865e054dc925966111b76cb52e851e3205247cea9f97e42ebacd6348760f86e3"
+        },
+        "engine.js": {
+          "size": 12511,
+          "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
         },
         "kb.json": {
           "size": 36525,
@@ -1727,13 +1767,13 @@
           "size": 2327,
           "sha256": "1eefc5c3f4f84150e170402bae69815b33cfa59db6cf59d8e1fa2a628a80d9cb"
         },
-        "engine.js": {
-          "size": 12511,
-          "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
-        },
         "engine/core.py": {
           "size": 25190,
           "sha256": "865e054dc925966111b76cb52e851e3205247cea9f97e42ebacd6348760f86e3"
+        },
+        "engine.js": {
+          "size": 12511,
+          "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
         },
         "kb.json": {
           "size": 31768,
@@ -1776,13 +1816,13 @@
           "size": 2480,
           "sha256": "32d371063f15da1dbeab887b91e0b9fd31f8171e5193c0f3b1791160066ca32a"
         },
-        "engine.js": {
-          "size": 12511,
-          "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
-        },
         "engine/core.py": {
           "size": 25190,
           "sha256": "865e054dc925966111b76cb52e851e3205247cea9f97e42ebacd6348760f86e3"
+        },
+        "engine.js": {
+          "size": 12511,
+          "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
         },
         "kb.json": {
           "size": 34128,
@@ -1805,6 +1845,14 @@
       "shards": {},
       "engine_md5": "ae204bb4c610a4d6d6c82f3b742c7f1c",
       "files": {
+        ".gitignore": {
+          "size": 43,
+          "sha256": "856d3fdd756775132bb6e1d2eb1661655915aee74acafceb3dddc731017e2b2d"
+        },
+        "LICENSE": {
+          "size": 1099,
+          "sha256": "87be29e1d7bbbfc6fb4ff13ccc02cc4aebf954a04279c2c92fd47ff0faa64da6"
+        },
         "README.md": {
           "size": 3742,
           "sha256": "9e87c11b4e931393ad96aa08a3c6ca6e7d1a29f2d8cfc8943d84f6d4499d52c9"
@@ -1817,13 +1865,13 @@
           "size": 2542,
           "sha256": "ea61d96a6a0a80011c2102521d8a66b86642737e1485cacbf7ab3de69a0eb3da"
         },
-        "engine.js": {
-          "size": 12511,
-          "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
-        },
         "engine/core.py": {
           "size": 25190,
           "sha256": "865e054dc925966111b76cb52e851e3205247cea9f97e42ebacd6348760f86e3"
+        },
+        "engine.js": {
+          "size": 12511,
+          "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
         },
         "kb.json": {
           "size": 34136,
@@ -1866,13 +1914,13 @@
           "size": 2480,
           "sha256": "da8a4b7d8b37b5dbb601f20de17dd1f44701e6f4fe32995b68fb45ef7fc211b3"
         },
-        "engine.js": {
-          "size": 12511,
-          "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
-        },
         "engine/core.py": {
           "size": 25190,
           "sha256": "865e054dc925966111b76cb52e851e3205247cea9f97e42ebacd6348760f86e3"
+        },
+        "engine.js": {
+          "size": 12511,
+          "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
         },
         "kb.json": {
           "size": 35650,
@@ -1915,13 +1963,13 @@
           "size": 2543,
           "sha256": "eb255aa244229faad4ef19d73d02a2bbdcf600dad4d1e3179ec9f3bb979cad23"
         },
-        "engine.js": {
-          "size": 12511,
-          "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
-        },
         "engine/core.py": {
           "size": 25190,
           "sha256": "865e054dc925966111b76cb52e851e3205247cea9f97e42ebacd6348760f86e3"
+        },
+        "engine.js": {
+          "size": 12511,
+          "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
         },
         "kb.json": {
           "size": 34265,
