@@ -3,9 +3,9 @@
   "owner": "solcat1007",
   "matrix_repo": "solcat-expert-matrix",
   "shared_engine_md5": "ae204bb4c610a4d6d6c82f3b742c7f1c",
-  "expert_count": 40,
-  "total_rules": 1003,
-  "total_cases": 208000,
+  "expert_count": 41,
+  "total_rules": 1026,
+  "total_cases": 218000,
   "stage_ladder": [
     3600,
     10000,
@@ -704,6 +704,55 @@
         "kb.py": {
           "size": 20791,
           "sha256": "3e2a5a1efff565a7635af10aa922491d0da1d10cc0f809338a8e135de667c043"
+        }
+      }
+    },
+    {
+      "slug": "drone",
+      "repo": "drone-expert",
+      "name": "无人机飞行与故障诊断专家系统",
+      "description": "基于 MYCIN 置信度的飞行异常与故障研判 · 22 条产生式规则",
+      "domain": "",
+      "rules": 23,
+      "cases_total": 10000,
+      "shards": {},
+      "engine_md5": "ae204bb4c610a4d6d6c82f3b742c7f1c",
+      "files": {
+        ".gitignore": {
+          "size": 43,
+          "sha256": "856d3fdd756775132bb6e1d2eb1661655915aee74acafceb3dddc731017e2b2d"
+        },
+        "LICENSE": {
+          "size": 1099,
+          "sha256": "87be29e1d7bbbfc6fb4ff13ccc02cc4aebf954a04279c2c92fd47ff0faa64da6"
+        },
+        "README.md": {
+          "size": 4419,
+          "sha256": "410cf23a80edbc9f251f2fa81ae29d642c1e03a10d268814b4162c66bf05494f"
+        },
+        "cases.json": {
+          "size": 9190413,
+          "sha256": "af5d31c83b44b391163a747a70ed615e02c31fe366e5927411d8dd1cbf3ef4a2"
+        },
+        "cli.py": {
+          "size": 2660,
+          "sha256": "239e56579a6be4980af3d6c4c1411cd2796d50372043619bb8512915879853c3"
+        },
+        "engine/core.py": {
+          "size": 25190,
+          "sha256": "865e054dc925966111b76cb52e851e3205247cea9f97e42ebacd6348760f86e3"
+        },
+        "engine.js": {
+          "size": 12511,
+          "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
+        },
+        "kb.json": {
+          "size": 42815,
+          "sha256": "c794fe3c60a4a642cb1d5c6b5b686e275e9e2b38de0f5dbcc9b35d198156da8f"
+        },
+        "kb.py": {
+          "size": 21904,
+          "sha256": "9f7ba3dcc2034dd4a95ba7a6f8cd414688baa2d6e75cf0ec33a29e1254498f11"
         }
       }
     },
