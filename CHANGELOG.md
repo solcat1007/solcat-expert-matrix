@@ -1,5 +1,13 @@
 # CHANGELOG · SOLCAT 专家系统矩阵
 
+## 2026-12-26 · 全矩阵工程化完善（统一 CLI / 41 域覆盖 / 跨端 CI / 文档对齐）
+
+- **全 41 领域 `cli.py --demo` 统一就绪**：补全 `car`、`career`、`chef`、`emergency`、`logic-puzzle`、`pet`、`psychology`、`study` 8 个领域的 `--demo` 无交互演示分支，并移除 `cli.py` 启动/退出时自动覆写 `kb.json` 的副作用。
+- **矩阵统一命令行工具**：新增 `tools/matrix_cli.py`（支持 `--list` / `--inspect` / `--demo` / `--run` / `--backward` / `--audit` / `--json`）与共享静态审计模块 `tools/kb_audit.py`（41 个知识库 0 ERROR / 0 WARN）。
+- **语料模板与元数据 100% 覆盖**：`corpus/domain_config.py` 补全此前缺失的 14 个领域配置（27 → 41 全覆盖）；`matrix.json` 补全全部 41 个专家的 `domain` 分类字段，新增 `tools/update_manifest.py` 自动重算清单。
+- **跨端验收与换行符规范**：升级 `tools/verify_matrix.py` 与 `.github/workflows/ci.yml`，在原有校验基础上新增 7 项 KB 静态审计、`core.py` 内核一致、`kb.py`/`kb.json` 规则数一致、`cli.py --demo` 全量实测及 Node.js `kernel/engine.js` 双端对拍验证；新增 `.gitattributes` 统一 LF 换行符。
+- **文档去重与对齐**：清理 38 个专家子目录 `README.md` 残留的已下线前端站点说明，并同步 `coffee` / `dba` / `network` / `plant` 等领域的 `10,000` 案例数与 `photo` 规则数。
+
 ## 2026-12-26 · 新增无人机专家系统（每日矩阵丰富）
 
 - **新建第 41 个领域专家系统**：`experts/drone/`「无人机飞行与故障诊断专家系统」，22 条真实产生式规则 + 1 条专属彩蛋规则（`SOLCAT-DRONE-2K26` / 口令 `solcat飞行`），覆盖电池供电、动力系统、导航飞控、链路通信、航线气象、影像与点检六大链路。

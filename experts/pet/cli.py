@@ -40,13 +40,25 @@ def choose(title, options, multi=False):
 
 
 def main():
-    export_kb()
     kb = build_pet_kb()
     print("=" * 62)
     print("🐾  宠物健康问诊专家系统（猫狗）  v2.1")
     print(f"    已加载 {len(kb)} 条规则 · MYCIN CF 不确定性推理")
     print("=" * 62)
     print("⚠ 仅供科普与娱乐，不替代执业兽医诊断。病情危急请立即就医。")
+    if "--demo" in sys.argv:
+        result = diagnose({
+            "物种": "猫",
+            "症状": ["泌尿问题", "呕吐"],
+            "持续时长": "1-3天",
+            "精神状态": "萎靡",
+            "食欲": "下降",
+        }, verbose=True)
+        print("\n【汇总】")
+        print("  护理分级:", result["care"]["name"] if result["care"] else "未判定")
+        print("  结论数量:", len(result["conclusions"]), " 建议数量:", len(result["advice"]))
+        print("  规则总数:", result["kb_size"])
+        return
 
     facts = {}
     for key, options in OPTION_SETS.items():

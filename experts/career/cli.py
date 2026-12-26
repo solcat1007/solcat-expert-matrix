@@ -41,13 +41,24 @@ def choose(title, options, multi=False):
 
 
 def main():
-    export_kb()
     kb = build_career_kb()
     print("=" * 62)
     print("🧭  IT 职业规划专家系统  v2.1")
     print(f"    已加载 {len(kb)} 条规则 · MYCIN CF 不确定性推理")
     print("=" * 62)
     print("仅供参考，实际发展取决于个人努力、行业环境与时机的综合作用。")
+    if "--demo" in sys.argv:
+        result = plan({
+            "技能": ["Python", "SQL", "机器学习", "深度学习", "PyTorch"],
+            "兴趣": "算法模型",
+            "工作年限": "3-5年",
+            "学历": "硕士",
+            "期望": ["高薪", "创新"],
+        }, verbose=True)
+        print("\n【汇总】")
+        print("  推荐岗位:", len(result["jobs"]), " 建议:", len(result["advice"]))
+        print("  规则总数:", result["kb_size"])
+        return
 
     facts = {}
     for key, options in OPTION_SETS.items():

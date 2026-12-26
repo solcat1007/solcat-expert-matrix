@@ -14,6 +14,10 @@ from kb import PUZZLES, solve, backward_demo, export_web, EGG_KEYWORD
 def main():
     print("🧩 逻辑推理谜题专家系统 CLI v2.1")
     print("用产生式规则解决经典逻辑谜题，展示完整推理链。\n")
+    if "--demo" in sys.argv:
+        solve(1)
+        backward_demo(1, "解答")
+        return
     here = os.path.dirname(os.path.abspath(__file__))
 
     while True:

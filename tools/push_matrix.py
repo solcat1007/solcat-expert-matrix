@@ -72,9 +72,11 @@ def main():
 
     matrix = json.loads((ROOT / "matrix.json").read_text(encoding="utf-8"))
     tasks = []
-    for name in ("README.md", "CHANGELOG.md", "matrix.json", "LICENSE", ".gitignore",
+    for name in ("README.md", "CHANGELOG.md", "matrix.json", "LICENSE", ".gitignore", ".gitattributes",
+                 ".github/workflows/ci.yml",
                  "kernel/engine.js", "kernel/core.py",
                  "tools/sync_matrix.py", "tools/verify_matrix.py", "tools/push_matrix.py",
+                 "tools/kb_audit.py", "tools/matrix_cli.py", "tools/update_manifest.py",
                  "corpus/gen_corpus.py", "corpus/domain_config.py"):
         p = ROOT / name
         if p.exists():

@@ -40,12 +40,25 @@ def choose(title, options, multi=False):
 
 
 def main():
-    export_kb()
     kb = build_emergency_kb()
     print("=" * 62)
     print("🚑  急救处置指导专家系统  v2.1")
     print(f"    已加载 {len(kb)} 条规则 · MYCIN CF 不确定性推理")
     print("=" * 62)
+    if "--demo" in sys.argv:
+        result = plan({
+            "紧急情况类型": "噎食窒息",
+            "意识状态": "清醒",
+            "呼吸状态": "困难",
+            "出血情况": "无",
+            "环境": "公共场所",
+            "可用物资": [],
+        }, verbose=True)
+        print("\n【汇总】")
+        print("  紧急程度分级:", len(result["levels"]), " 处置步骤:", len(result["advice"]))
+        print("  规则总数:", result["kb_size"])
+        print("\n" + DISCLAIMER)
+        return
     print(DISCLAIMER)
     print("=" * 62)
 

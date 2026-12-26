@@ -39,12 +39,24 @@ def choose(title, options, multi=False):
 
 
 def main():
-    export_kb()
     kb = build_psychology_kb()
     print("=" * 62)
     print("🌱  心理调适专家系统  v2.1")
     print(f"    已加载 {len(kb)} 条规则 · MYCIN CF 不确定性推理")
     print("=" * 62)
+    if "--demo" in sys.argv:
+        result = plan({
+            "困扰类型": ["睡眠问题", "焦虑不安", "压力过大"],
+            "持续时间": "2周至1个月",
+            "严重程度": "中等",
+            "生活事件": "工作变动",
+            "支持系统": "家人朋友",
+        }, verbose=True)
+        print("\n【汇总】")
+        print("  可能状态:", len(result["states"]), " 建议:", len(result["advice"]))
+        print("  规则总数:", result["kb_size"])
+        print("\n" + DISCLAIMER)
+        return
     print(DISCLAIMER)
     print("=" * 62)
 

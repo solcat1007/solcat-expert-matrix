@@ -39,13 +39,25 @@ def choose(title, options, multi=False):
 
 
 def main():
-    export_kb()
     kb = build_study_kb()
     print("=" * 62)
     print("📚  学习方法诊断专家系统  v2.1")
     print(f"    已加载 {len(kb)} 条规则 · MYCIN CF 不确定性推理")
     print("=" * 62)
     print(DISCLAIMER)
+    if "--demo" in sys.argv:
+        result = plan({
+            "学习阶段": "高中",
+            "科目类型": "理科",
+            "主要困难": ["记不住", "考试紧张", "只输入不输出"],
+            "每天时长": "2-4小时",
+            "目标": "提分冲刺",
+        }, verbose=True)
+        print("\n【汇总】")
+        print("  问题诊断:", len(result["diagnoses"]), " 建议:", len(result["advice"]))
+        print("  规则总数:", result["kb_size"])
+        print("\n" + DISCLAIMER)
+        return
 
     facts = {}
     for key, options in OPTION_SETS.items():

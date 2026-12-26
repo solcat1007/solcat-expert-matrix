@@ -12,7 +12,7 @@
 - 解释模块：逐步可视化「规则触发 → 事实写入 → CF 合并/覆盖」全过程
 - 反向链演示：选择目标结论，查看引擎如何反推所需证据
 - 知识库全文可展开查阅；PWA 支持离线使用
-- 中文响应式 UI，手机可用
+- 命令行交互推理与矩阵 CLI 统一调用
 
 ## 规则清单（32 条）
 
@@ -59,34 +59,26 @@
 - **SOLCAT 统一协议**：按 Konami 秘籍 **`↑ ↑ ↓ ↓ ← → ← → B A`** → 解锁开发者模式（DEV MODE）。
 - **控制台签名**：打开开发者工具可见 SOLCAT EXPERT SYSTEM ENGINE v2.1 ASCII 署名；输入 `SOLCAT-ES-2K26` 为内核通用口令。
 
-
 ## 📚 案例资料库（3,600 条）
 
-在 Web 页面点击顶部的 **「📚 案例库 (3,600)」** 按钮，进入可视化资料库浏览器：
-
-- **3,600 条结构化案例**：由 32 条专家规则自动派生，每条含独立画像、案例叙述、命中的推理条件、诊断结论、置信度 CF 与处置建议。
-- **专属 SVG 配图**：每条案例实时生成一张独一无二的领域插画（按主题色 / 置信度 / 等级动态渲染），**零外链、离线可用**。
-- **检索与筛选**：支持全文搜索（诊断 / 症状 / 关键词）、按等级筛选、分页浏览（每页 12 条）、点击查看详情与推理依据。
-- **数据文件**：`cases.json`（完整数据）与 `cases.js`（前端内联版，`file://` 直接双击可用），`cases-view.js` 为浏览器组件。
+`cases.json` 收录 3,600 条由 SOLCAT 推理内核基于领域规则派生的结构化教学案例，每条包含独立画像、案例叙述、命中的推理条件、诊断结论、置信度 CF（0.6–0.99）与处置建议。
 
 > 说明：资料库为结构化教学演示数据，由推理内核基于知识库规则系统性派生，非真实个案记录。
 
 ## 文件结构
 
 ```
-car-expert/
-  index.html            单文件 Web 应用（引用 engine.js，内嵌知识库与 UI）
+experts/car/
   engine.js             共享 JS 推理内核（完整拷贝，未修改推理逻辑）
-  kb.py                 Python 知识库（复用 ../expert-system/engine/core.py）
-  cli.py                命令行交互诊断
-  kb.json               从 kb.py 导出的知识库（action_type → type 适配 Web）
-  manifest.webmanifest  PWA 清单
-  sw.js                 Service Worker 离线缓存
+  engine/core.py        Python 侧 SOLCAT 推理内核（零依赖自包含副本）
+  kb.py                 Python 知识库，导出 kb.json
+  cli.py                命令行交互与 --demo 演示入口
+  kb.json               JS 与 Python 共享的知识库
+  cases.json            3,600 条结构化教学案例资料库
   README.md             本文件
 ```
 
 ## 运行
 
-- Web：直接打开 `index.html`（或用任意静态服务器托管）。
-- Python：`python3 cli.py` 交互诊断；`python3 kb.py` 运行内置演示。
-- 自检：`python3 -m py_compile kb.py cli.py`；HTML 内联 JS 可用 `node --check` 验证。
+- Python：`python3 cli.py --demo` 示例演示；`python3 cli.py` 交互诊断；`python3 kb.py` 运行内置演示。
+- 自检：`python3 -m py_compile kb.py cli.py && node --check engine.js` 验证。

@@ -25,17 +25,21 @@
 
 ```
 solcat-expert-matrix/
-├── .github/workflows/ci.yml  # 自动化全矩阵验收（41 领域 × 推理内核 × 1,026 规则 × 21.8 万案例）
+├── .github/workflows/ci.yml  # 自动化全矩阵验收（Python + Node.js 双端内核、静态审计、CLI 实测）
+├── .gitattributes            # 强制 LF 换行符，确保跨平台 SHA256/MD5 一致
 ├── README.md                 # 本文件：矩阵总览与领域索引
 ├── CHANGELOG.md              # 矩阵版本与阶梯扩充台账
-├── matrix.json               # 机器可读清单（规则数、案例数、文件 SHA256、分片清单）
+├── matrix.json               # 机器可读清单（领域分类、规则数、案例数、文件 SHA256、分片清单）
 ├── kernel/                   # 共享推理内核基准（engine.js + core.py）
 ├── corpus/                   # 案例资料库阶梯扩充工具链（CASES_TARGET，>2 万条自动分片）
 │   ├── gen_corpus.py         # 确定性案例生成器，仅输出 cases.json / cases-XX.json
-│   └── domain_config.py      # 27 个领域的叙述模板与视觉配置
+│   └── domain_config.py      # 41 个领域的全覆盖叙述模板与视觉配置
 ├── experts/<slug>/           # 41 个专家系统完整实质文件（kb.json/kb.py/engine.js/cli.py/cases.json…）
 └── tools/
-    ├── verify_matrix.py      # 全量质量验收：内核一致性、清单校验、CF 校验、案例条目、本地推理实测
+    ├── matrix_cli.py         # 矩阵统一 CLI：--list / --inspect / --demo / --run / --audit
+    ├── kb_audit.py           # 产生式知识库 7 项形式化静态一致性审计器
+    ├── verify_matrix.py      # 全量质量验收：内核一致性、静态审计、CLI --demo、JS 跨端实测
+    ├── update_manifest.py    # 清单重算器：自动同步规则/案例数、domain 与 SHA256
     ├── push_matrix.py        # Git Data API 原子推送（含 corpus 工具链与分片）
     └── sync_matrix.py        # 只读校验器：确认独立 *-expert 仓库未被误重建
 ```
@@ -89,11 +93,17 @@ solcat-expert-matrix/
 ## 快速体验与质量验收
 
 ```bash
-# 运行单个领域的本地推理演示（零依赖，仅需 Python 3.10+）
+# 矩阵统一入口：列出全部 41 领域 / 查看事实结构 / 推理 / 静态审计
+python tools/matrix_cli.py --list
+python tools/matrix_cli.py --inspect drone
+python tools/matrix_cli.py --demo devops
+python tools/matrix_cli.py --audit all
+
+# 运行单个领域的本地推理演示（零依赖，41 个领域均支持 --demo）
 cd experts/devops && python cli.py --demo
 
-# 执行全矩阵 41 领域完整质量验收（内核一致性、SHA256、CF 区间、分片计数与正向链推理实测）
-python tools/verify_matrix.py
+# 执行全矩阵 41 领域完整质量验收（内核一致性、SHA256、静态审计、CLI --demo、Python/JS 双端推理实测）
+python tools/verify_matrix.py --require-node
 ```
 
 ## 扩充与维护约定

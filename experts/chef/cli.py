@@ -37,13 +37,23 @@ def choose(title, options, multi=False):
 
 
 def main():
-    export_kb()
     kb = build_chef_kb()
     print("=" * 62)
     print("🍳  智能菜谱搭配专家系统  v2.1")
     print(f"    已加载 {len(kb)} 条规则 · MYCIN CF 不确定性推理")
     print("=" * 62)
     print("仅供参考，请根据实际食材与身体状况调整。")
+    if "--demo" in sys.argv:
+        result = recommend({
+            "食材": ["番茄", "鸡蛋", "米饭"],
+            "口味": "咸鲜",
+            "场景": "快手",
+            "忌口": [],
+        }, verbose=True)
+        print("\n【汇总】")
+        print("  推荐菜品:", len(result["dishes"]), " 建议:", len(result["advice"]))
+        print("  规则总数:", result["kb_size"])
+        return
 
     facts = {}
     for key, options in OPTION_SETS.items():

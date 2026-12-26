@@ -2,27 +2,38 @@
 """SOLCAT 专家矩阵高质量验收器。
 
 验收项目：
-  1. matrix.json 清单与实际文件 SHA256 一致；
-  2. 规则内核 engine.js 与共享内核逐字节一致（md5）；
+  1. matrix.json 清单与汇总统计、领域分类、文件 SHA256 一致；
+  2. 规则内核 engine.js 与 kernel/engine.js、engine/core.py 与 kernel/core.py 逐字节一致；
   3. 无网站前端文件（index.html / cases.js / cases-view.js / sw.js / manifest.webmanifest / icon.svg 等）；
-  4. kb.json 规则数、CF 范围 0.6–0.99、解释追踪与免责声明完整；
-  5. cases.json 的 total 与 cases-XX.json 分片 count 之和一致；
-  6. 每个专家 cli.py --demo 本地推理实测通过（含置信度与推理依据）。
+  4. kb.json 规则数与 kb.py 一致，CF 范围 0.6–0.99，通过 7 项静态形式化审计（0 ERROR / 0 WARN）；
+  5. cases.json 的 total 与 cases-XX.json 分片 count 之和一致，CF / 依据 / 唯一 ID 完整；
+  6. corpus/domain_config.py 覆盖全矩阵所有领域；
+  7. 每个专家 cli.py --demo 与 Python/JS 推理引擎实测通过，且不修改 kb.json。
 """
+import argparse
 import hashlib
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "corpus"))
 from sync_matrix import allowed, BLOCKED_NAMES
+from kb_audit import audit_kb
+from domain_config import DOMAINS
 
 ROOT = Path(__file__).resolve().parent.parent
 CASE_SHARD_RE = re.compile(r"^cases-\d+\.json$")
 SHARED_ENGINE = ROOT / "kernel" / "engine.js"
+SHARED_CORE = ROOT / "kernel" / "core.py"
+VALID_DOMAINS = {"health", "tech", "food", "nature", "learning"}
+STALE_WEB_RE = re.compile(
+    r"(?:index\.html|cases-view\.js|manifest\.webmanifest|\bsw\.js\b|\bcases\.js\b)"
+)
 
 PROBE = r'''
 import json, os, sys
@@ -35,6 +46,7 @@ builders = [getattr(kb, n) for n in dir(kb)
 assert builders, "未找到 build_*_kb 函数"
 kbobj = builders[0]()
 data = json.load(open("kb.json", encoding="utf-8"))
+assert len(kbobj.rules) == len(data["rules"]), f"kb.py 规则数 {len(kbobj.rules)} != kb.json {len(data['rules'])}"
 facts = {}
 for r in data["rules"]:
     if r.get("egg") or r.get("cf", 0) >= 0.99:
@@ -64,13 +76,53 @@ assert engine.get_explanation().steps, "解释追踪为空"
 print(f"CF_OK rules={len(kbobj.rules)} max_cf={best:.3f}")
 '''
 
+NODE_PARITY_SCRIPT = r'''
+const fs = require("fs");
+const path = require("path");
+const root = process.argv[1];
+const EE = require(path.join(root, "kernel", "engine.js"));
+const matrix = JSON.parse(fs.readFileSync(path.join(root, "matrix.json"), "utf8"));
+let count = 0;
+for (const e of matrix.experts) {
+  const kbJson = JSON.parse(fs.readFileSync(path.join(root, "experts", e.slug, "kb.json"), "utf8"));
+  const kb = EE.KnowledgeBase.fromJSON(kbJson);
+  const facts = [];
+  for (const r of kbJson.rules || []) {
+    if (r.egg || (r.cf || 0) >= 0.99) continue;
+    for (const c of (r.conditions || [])) {
+      if (c.required === false || c.negate) continue;
+      const op = String(c.op || "");
+      if (op.includes("!") || op.includes("not")) continue;
+      if (c.key && c.value !== undefined && c.value !== null) {
+        facts.push(new EE.Fact(c.key, c.value, 1.0, "test"));
+      }
+    }
+    break;
+  }
+  const engine = new EE.InferenceEngine(kb);
+  const wm = engine.forward(facts);
+  if (wm.size === 0 || engine.explanation.steps.length === 0) {
+    console.error(`FAIL JS inference: ${e.slug}`);
+    process.exit(1);
+  }
+  count++;
+}
+console.log(`NODE_OK experts=${count}`);
+'''
 
-def check_one(entry, shared_md5, run_demo=True):
+
+def check_one(entry, shared_md5, shared_core_md5, run_demo=True):
     slug = entry["slug"]
     dirpath = ROOT / "experts" / slug
     errors = []
     if not dirpath.is_dir():
         return [f"{slug}: 目录不存在"]
+
+    if entry.get("domain") not in VALID_DOMAINS:
+        errors.append(f"{slug}: matrix.json 缺少合法 domain ({entry.get('domain')!r})")
+
+    if f"{slug}-expert" not in DOMAINS and slug not in DOMAINS:
+        errors.append(f"{slug}: 缺少 corpus/domain_config.py 领域配置")
 
     files = {
         p.relative_to(dirpath).as_posix(): p
@@ -92,7 +144,7 @@ def check_one(entry, shared_md5, run_demo=True):
         if path not in files:
             errors.append(f"{slug}/{path}: 清单登记但文件缺失")
 
-    for required in ("LICENSE", ".gitignore", "README.md", "kb.json", "cases.json"):
+    for required in ("LICENSE", ".gitignore", "README.md", "kb.json", "cases.json", "engine/core.py"):
         if required not in files:
             errors.append(f"{slug}: 缺少必备文件 {required}")
 
@@ -100,6 +152,11 @@ def check_one(entry, shared_md5, run_demo=True):
         got = hashlib.md5(files["engine.js"].read_bytes()).hexdigest()
         if got != shared_md5:
             errors.append(f"{slug}: engine.js 与共享内核不一致")
+
+    if "engine/core.py" in files:
+        got_core = hashlib.md5(files["engine/core.py"].read_bytes()).hexdigest()
+        if got_core != shared_core_md5:
+            errors.append(f"{slug}: engine/core.py 与共享内核不一致")
 
     kb = json.loads(files["kb.json"].read_text(encoding="utf-8"))
     rules = kb.get("rules", [])
@@ -110,6 +167,11 @@ def check_one(entry, shared_md5, run_demo=True):
         if not isinstance(cf, (int, float)) or not (0.6 <= cf <= 0.99):
             errors.append(f"{slug}: 规则 {r.get('id')} CF 越界 {cf}")
             break
+
+    rep = audit_kb(kb)
+    for finding in rep.findings:
+        if finding.severity in ("ERROR", "WARN"):
+            errors.append(f"{slug}: KB静态审计 [{finding.code}] {finding.message}")
 
     cases = json.loads(files["cases.json"].read_text(encoding="utf-8"))
     total = int(cases.get("total", 0))
@@ -148,9 +210,11 @@ def check_one(entry, shared_md5, run_demo=True):
     readme = files["README.md"].read_text(encoding="utf-8") if "README.md" in files else ""
     if "免责" not in readme and "科普" not in readme:
         errors.append(f"{slug}: README 缺少科普/免责声明")
+    stale_hit = STALE_WEB_RE.search(readme)
+    if stale_hit:
+        errors.append(f"{slug}: README 残留已下线前端引用 ({stale_hit.group(0)})")
 
     if run_demo:
-        # 语法检查（不执行 cli.py，避免交互 input 或导出覆盖 kb.json）
         for src in ("kb.py", "cli.py", "engine/core.py"):
             p = files.get(src)
             if not p:
@@ -170,14 +234,43 @@ def check_one(entry, shared_md5, run_demo=True):
                 errors.append(f"{slug}: 本地推理实测失败: {out[-260:]}")
         except Exception as exc:
             errors.append(f"{slug}: 本地推理实测异常 {exc}")
+
+        kb_before = files["kb.json"].read_bytes()
+        try:
+            cli_proc = subprocess.run(
+                [sys.executable, "-B", "cli.py", "--demo"],
+                cwd=dirpath, input="", capture_output=True, text=True, timeout=30,
+                encoding="utf-8", errors="replace",
+                env={**os.environ, "PYTHONDONTWRITEBYTECODE": "1"},
+            )
+            if cli_proc.returncode != 0 or not cli_proc.stdout.strip():
+                errors.append(f"{slug}: cli.py --demo 失败 (rc={cli_proc.returncode})")
+            elif files["kb.json"].read_bytes() != kb_before:
+                errors.append(f"{slug}: cli.py --demo 意外修改了 kb.json")
+        except Exception as exc:
+            errors.append(f"{slug}: cli.py --demo 异常 {exc}")
     return errors
 
 
 def main():
+    ap = argparse.ArgumentParser(description="SOLCAT 专家矩阵高质量验收器")
+    ap.add_argument("--require-node", action="store_true", help="强制要求执行 Node.js engine.js 跨端校验")
+    args = ap.parse_args()
+
     matrix = json.loads((ROOT / "matrix.json").read_text(encoding="utf-8"))
     shared_md5 = hashlib.md5(SHARED_ENGINE.read_bytes()).hexdigest()
+    shared_core_md5 = hashlib.md5(SHARED_CORE.read_bytes()).hexdigest()
     if matrix["shared_engine_md5"] != shared_md5:
         print("FAIL 共享内核 md5 与清单不一致")
+        sys.exit(1)
+
+    if matrix["expert_count"] != len(matrix["experts"]):
+        print(f"FAIL expert_count={matrix['expert_count']} != len(experts)={len(matrix['experts'])}")
+        sys.exit(1)
+    sum_rules = sum(e["rules"] for e in matrix["experts"])
+    sum_cases = sum(e["cases_total"] for e in matrix["experts"])
+    if matrix["total_rules"] != sum_rules or matrix["total_cases"] != sum_cases:
+        print(f"FAIL 统计汇总不一致: rules={matrix['total_rules']}/{sum_rules}, cases={matrix['total_cases']}/{sum_cases}")
         sys.exit(1)
 
     corpus_tool = ROOT / "corpus" / "gen_corpus.py"
@@ -187,11 +280,35 @@ def main():
 
     all_errors = []
     for entry in matrix["experts"]:
-        errs = check_one(entry, shared_md5)
+        errs = check_one(entry, shared_md5, shared_core_md5)
         all_errors.extend(errs)
         print(f"{'FAIL' if errs else 'PASS'} {entry['slug']} "
+              f"[{entry.get('domain', '-')}] "
               f"(规则 {entry['rules']}, 案例 {entry['cases_total']})"
               + (": " + "; ".join(errs[:3]) if errs else ""), flush=True)
+
+    node_bin = shutil.which("node")
+    if node_bin:
+        node_proc = subprocess.run(
+            [node_bin, "-e", NODE_PARITY_SCRIPT, str(ROOT)],
+            capture_output=True, text=True, timeout=60,
+        )
+        if node_proc.returncode != 0 or "NODE_OK" not in node_proc.stdout:
+            all_errors.append(f"Node.js engine.js 校验失败: {node_proc.stdout + node_proc.stderr}")
+        else:
+            print(f"PASS JS kernel parity ({node_proc.stdout.strip()})", flush=True)
+    elif args.require_node:
+        all_errors.append("缺少 node 运行时（--require-node 已启用）")
+
+    # 矩阵统一 CLI 冒烟测试
+    cli_check = subprocess.run(
+        [sys.executable, "-B", str(ROOT / "tools" / "matrix_cli.py"), "--list", "--json"],
+        capture_output=True, text=True, timeout=20, encoding="utf-8",
+    )
+    if cli_check.returncode != 0:
+        all_errors.append(f"tools/matrix_cli.py --list 失败: {cli_check.stderr}")
+    else:
+        print("PASS tools/matrix_cli.py smoke check", flush=True)
 
     if all_errors:
         print(f"\n验收失败：{len(all_errors)} 项问题")

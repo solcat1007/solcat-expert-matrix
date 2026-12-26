@@ -2,7 +2,7 @@
 
 > 基于 MYCIN 置信度的水族生态推理 · 22 条产生式规则
 
-**SOLCAT 专家系统矩阵成员** · 统一推理内核 v2.1 · 纯前端零依赖 · 双击即用
+**SOLCAT 专家系统矩阵成员** · 统一推理内核 v2.1 · 零依赖 · 规则引擎驱动
 
 > 项目独特基因与保护边界见 [PROJECT_DNA.md](PROJECT_DNA.md)（自主开发前必读）。
 
@@ -14,12 +14,12 @@
 - **MYCIN 置信度**：每条结论带 CF 置信度，多条规则证据按确定性因子理论合成。
 - **解释追踪**：可视化展示触发了哪些规则、置信度如何演变、证据如何推出结论。
 - **冲突消解**：按优先级 + 置信度排序，支持多候选结论对比。
-- **案例资料库**：3,600 条结构化案例，可搜索 / 筛选 / 分页浏览，每条配专属 SVG 插画。
+- **案例资料库**：3,600 条由知识库规则系统性派生的结构化教学案例，见 `cases.json`。
 - **彩蛋与秘籍**：Konami 秘籍 ↑↑↓↓←→←→BA 解锁开发者模式；隐藏规则口令 `solcat水族馆`；控制台 ASCII 署名。
 
 ## 📚 案例资料库（3,600 条）
 
-点击「📚 案例库 (3,600)」按钮进入可视化浏览器：全文搜索、等级筛选、分页浏览、点击看详情与推理依据。每条案例实时生成独一无二的 SVG 插画（按主题色 / 置信度 / 等级渲染），**零外链、离线可用**。数据见 `cases.json`（完整）与 `cases.js`（前端内联版）。
+`cases.json` 收录 3,600 条由 SOLCAT 推理内核基于领域规则派生的结构化教学案例，每条包含 `id / rule / diag / level / cf / facts / narr / basis / advice / seed` 等结构化字段，案例 CF 落在 0.6–0.99 区间。
 
 > 说明：资料库为结构化教学演示数据，由推理内核基于知识库规则系统性派生，非真实个案记录。
 
@@ -27,19 +27,15 @@
 
 | 文件 | 说明 |
 | :--- | :--- |
-| `index.html` | 单文件 Web 应用（内联内核 + 领域知识库 + 交互 UI + 案例库） |
 | `engine.js` | 统一 JS 推理内核（与全矩阵逐字节一致） |
 | `kb.json` | 知识库（规则 / 事实配置 / 等级 / 彩蛋），Web 与 Python 共享 |
 | `kb.py` / `cli.py` | Python 知识库与命令行交互入口（复用 Python 内核） |
-| `cases.json` / `cases.js` / `cases-view.js` | 案例资料库数据与浏览器组件 |
-| `manifest.webmanifest` / `sw.js` | PWA 配置与 Service Worker |
+| `cases.json` | 3,600 条结构化教学案例资料库 |
+| `engine/core.py` | Python 侧 SOLCAT 推理内核（零依赖自包含副本） |
 
 ## 运行
 
 ```bash
-# Web：直接打开 index.html，或起静态服务
-python3 -m http.server 8000
-
 # Python CLI 交互 / 示例
 python3 cli.py
 python3 cli.py --demo
@@ -85,9 +81,6 @@ python3 kb.py --export
 
 ```bash
 node --check engine.js
-node --check cases-view.js
-python3 -c "import re;h=open('index.html',encoding='utf-8').read();s=re.findall(r'<script(?![^>]*src)[^>]*>(.*?)</script>',h,re.S);open('/tmp/i.js','w').write('\n'.join(s))"
-node --check /tmp/i.js
 python3 -m py_compile kb.py cli.py
 ```
 
@@ -100,7 +93,7 @@ python3 -m py_compile kb.py cli.py
 | 规则 CF 范围 | 通过 | `kb.json` 22 条规则 CF 0.84–0.99（含隐藏规则） |
 | 运行时推理 | 通过 | Playwright 实测「载入示例 → 开始推理」输出结论 94.0% 置信度 + 候选结论 + 建议 + 推理轨迹；案例库卡片/详情/搜索/翻页正常，零 pageerror |
 | Python CLI | 通过 | `python3 cli.py --demo` 输出结论与 11 步推理轨迹 |
-| 静态自检 | 通过 | `node --check`（engine.js / cases-view.js / 内联脚本）、`python3 -m py_compile kb.py cli.py` |
+| 静态自检 | 通过 | `node --check engine.js`、`python3 -m py_compile kb.py cli.py`、`python3 cli.py --demo` |
 
 ---
 

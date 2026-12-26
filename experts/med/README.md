@@ -14,17 +14,11 @@
 - 多结论候选排序（CF 由 MYCIN 公式组合、优先级冲突消解）
 - 严重程度分级：立即就医、建议就诊、居家观察、彩蛋模式
 - 反向链验证：选一个目标结论，检查当前事实是否足以证明
-- 示例一键载入 / 重置 / 响应式手机布局 / PWA 离线缓存
-
+- 支持 CLI 示例一键演示与命令行交互推理
 
 ## 📚 案例资料库（3,600 条）
 
-在 Web 页面点击顶部的 **「📚 案例库 (3,600)」** 按钮，进入可视化资料库浏览器：
-
-- **3,600 条结构化病例**：由 25 条专家规则自动派生，每条含独立画像、案例叙述、命中的推理条件、诊断结论、置信度 CF 与处置建议。
-- **专属 SVG 配图**：每条案例实时生成一张独一无二的领域插画（按主题色 / 置信度 / 等级动态渲染），**零外链、离线可用**。
-- **检索与筛选**：支持全文搜索（诊断 / 症状 / 关键词）、按等级筛选、分页浏览（每页 12 条）、点击查看详情与推理依据。
-- **数据文件**：`cases.json`（完整数据）与 `cases.js`（前端内联版，`file://` 直接双击可用），`cases-view.js` 为浏览器组件。
+`cases.json` 收录 3,600 条由 SOLCAT 推理内核基于领域规则派生的结构化教学案例，每条包含独立画像、案例叙述、命中的推理条件、诊断结论、置信度 CF（0.6–0.99）与处置建议。
 
 > 说明：资料库为结构化教学演示数据，由推理内核基于知识库规则系统性派生，非真实个案记录。
 
@@ -32,18 +26,14 @@
 
 | 文件 | 说明 |
 |---|---|
-| `index.html` | 单文件 Web 应用（内嵌推理内核与知识库） |
 | `engine.js` | 共享 JS 推理内核（完整拷贝） |
+| `engine/core.py` | Python 侧 SOLCAT 推理内核（零依赖自包含副本） |
 | `kb.py` / `cli.py` | Python 知识库与交互诊断 CLI |
 | `kb.json` | 由 `kb.py --export` 导出的知识库（Web 与 Python 规则一致） |
-| `sw.js` / `manifest.webmanifest` | PWA 离线支持 |
 
 ## 运行
 
 ```bash
-# Web：直接打开 index.html，或起静态服务
-python3 -m http.server 8000
-
 # Python CLI 交互
 python3 cli.py
 
@@ -94,9 +84,7 @@ python3 kb.py --export
 ## 自检
 
 ```bash
-# 提取 HTML 内联 JS 检查语法
-python3 -c "import re;open('/tmp/check.js','w').write(re.findall(r'<script>(.*?)</script>',open('index.html').read(),re.S)[-1])"
-node --check /tmp/check.js
+node --check engine.js
 python3 -m py_compile kb.py cli.py
 python3 cli.py --demo
 ```

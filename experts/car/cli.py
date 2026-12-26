@@ -58,6 +58,15 @@ def main():
 
     kb = build_car_kb()
     print(f"已加载知识库：{kb.name}，共 {len(kb)} 条规则\n")
+    if "--demo" in sys.argv:
+        diagnose({
+            "症状_无法启动": "是",
+            "电瓶电压": "偏低",
+            "车型": "轿车",
+            "里程": 85000,
+            "场景": "冷车",
+        })
+        return
     print("请选择事实编号（可多选，逗号分隔；直接回车跳过）；g 输入里程；e 输入彩蛋关键词；q 开始推理：")
 
     facts = {}
@@ -100,7 +109,8 @@ def main():
         print("\n未选择事实，使用演示样例。")
 
     diagnose(facts)
-    export_web(kb, os.path.join(os.path.dirname(os.path.abspath(__file__)), "kb.json"))
+    if "--export" in sys.argv:
+        export_web(kb, os.path.join(os.path.dirname(os.path.abspath(__file__)), "kb.json"))
 
 
 if __name__ == "__main__":
