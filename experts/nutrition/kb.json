@@ -47,8 +47,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "进阶方案",
-        "NU-01"
+        "NU-01",
+        "进阶方案"
       ],
       "fire_count": 0
     },
@@ -102,8 +102,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "进阶方案",
-        "NU-02"
+        "NU-02",
+        "进阶方案"
       ],
       "fire_count": 0
     },
@@ -150,8 +150,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "进阶方案",
-        "NU-03"
+        "NU-03",
+        "进阶方案"
       ],
       "fire_count": 0
     },
@@ -198,8 +198,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "进阶方案",
-        "NU-04"
+        "NU-04",
+        "进阶方案"
       ],
       "fire_count": 0
     },
@@ -294,8 +294,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "标准方案",
-        "NU-06"
+        "NU-06",
+        "标准方案"
       ],
       "fire_count": 0
     },
@@ -342,8 +342,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "进阶方案",
-        "NU-07"
+        "NU-07",
+        "进阶方案"
       ],
       "fire_count": 0
     },
@@ -438,8 +438,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "NU-09",
-        "标准方案"
+        "标准方案",
+        "NU-09"
       ],
       "fire_count": 0
     },
@@ -582,8 +582,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "进阶方案",
-        "NU-12"
+        "NU-12",
+        "进阶方案"
       ],
       "fire_count": 0
     },
@@ -630,8 +630,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "进阶方案",
-        "NU-13"
+        "NU-13",
+        "进阶方案"
       ],
       "fire_count": 0
     },
@@ -678,8 +678,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "NU-14",
-        "快速建议"
+        "快速建议",
+        "NU-14"
       ],
       "fire_count": 0
     },
@@ -774,8 +774,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "快速建议",
-        "NU-16"
+        "NU-16",
+        "快速建议"
       ],
       "fire_count": 0
     },
@@ -822,8 +822,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "标准方案",
-        "NU-17"
+        "NU-17",
+        "标准方案"
       ],
       "fire_count": 0
     },
@@ -870,8 +870,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "快速建议",
-        "NU-18"
+        "NU-18",
+        "快速建议"
       ],
       "fire_count": 0
     },
@@ -966,8 +966,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "快速建议",
-        "NU-20"
+        "NU-20",
+        "快速建议"
       ],
       "fire_count": 0
     },
@@ -1014,8 +1014,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "进阶方案",
-        "NU-21"
+        "NU-21",
+        "进阶方案"
       ],
       "fire_count": 0
     },
@@ -1110,8 +1110,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "进阶方案",
-        "NU-23"
+        "NU-23",
+        "进阶方案"
       ],
       "fire_count": 0
     },
@@ -1165,8 +1165,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "进阶方案",
-        "NU-24"
+        "NU-24",
+        "进阶方案"
       ],
       "fire_count": 0
     },
@@ -1220,8 +1220,283 @@
       "description": "",
       "enabled": true,
       "tags": [
+        "NU-25",
+        "进阶方案"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "NU-26",
+      "name": "夜间改善睡眠膳食策略",
+      "conditions": [
+        {
+          "key": "目标",
+          "op": "contains",
+          "value": "改善睡眠",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "餐次",
+          "op": "==",
+          "value": "三餐规律",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "助眠营养与色氨酸节律膳食",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:助眠营养与色氨酸节律膳食",
+          "value": "助眠营养与色氨酸节律膳食",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#NU-26",
+          "value": "改善睡眠建议晚餐清淡易消化（占全天 25%–30%），睡前 3 小时停止进食与咖啡因/浓茶；可搭配少量温牛奶、全谷物或富含镁的深绿叶菜稳定神经节律。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.87,
+      "priority": 24,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "NU-26",
+        "标准方案"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "NU-27",
+      "name": "素食伴海鲜/坚果避敏搭配",
+      "conditions": [
+        {
+          "key": "饮食偏好",
+          "op": "contains",
+          "value": "素食",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "忌口",
+          "op": "contains",
+          "value": "坚果",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "纯素无坚果植物蛋白互补方案",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:纯素无坚果植物蛋白互补方案",
+          "value": "纯素无坚果植物蛋白互补方案",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#NU-27",
+          "value": "素食且有坚果忌口时，通过「谷物+豆类」互补（杂粮饭配鹰嘴豆、豆腐、毛豆、藜麦）获取完全氨基酸，注意每日补充植物藻油 DHA 与维生素 B12。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.88,
+      "priority": 25,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "标准方案",
+        "NU-27"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "NU-28",
+      "name": "控糖伴乳糖不耐早餐替代",
+      "conditions": [
+        {
+          "key": "目标",
+          "op": "contains",
+          "value": "控糖",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "忌口",
+          "op": "contains",
+          "value": "乳糖不耐",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "控糖无乳糖优质蛋白早餐",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:控糖无乳糖优质蛋白早餐",
+          "value": "控糖无乳糖优质蛋白早餐",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "快速建议",
+          "cf": 0.82,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#NU-28",
+          "value": "乳糖不耐人群控糖期可用无糖豆浆、水煮蛋与无糖酸奶（含乳糖酶）替代普通牛奶，主食选择燕麦麸皮、荞麦等低 GI 粗粮平稳餐后血糖。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.86,
+      "priority": 24,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "NU-28",
+        "快速建议"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "NU-29",
+      "name": "减脂常吃夜宵行为冲突校正",
+      "conditions": [
+        {
+          "key": "诊断:减脂膳食",
+          "op": "==",
+          "value": "减脂膳食",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "餐次",
+          "op": "==",
+          "value": "常吃夜宵",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "减脂热量缺口被夜宵抵消预警",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:减脂热量缺口被夜宵抵消预警",
+          "value": "减脂热量缺口被夜宵抵消预警",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#NU-29",
+          "value": "【二阶推导】减脂方案依赖每日 300–500kcal 热量缺口，但常吃夜宵会瞬间填平甚至逆转缺口：把晚餐高纤维蔬菜与蛋白质吃到 7 分饱，若夜间极饿仅以 1 个蛋白或 150g 黄瓜垫腹。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.92,
+      "priority": 31,
+      "description": "二阶推理",
+      "enabled": true,
+      "tags": [
         "进阶方案",
-        "NU-25"
+        "NU-29"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "NU-30",
+      "name": "高蛋白增肌叠加少动热量溢出",
+      "conditions": [
+        {
+          "key": "诊断:增肌高蛋白协同方案",
+          "op": "==",
+          "value": "增肌高蛋白协同方案",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "运动",
+          "op": "==",
+          "value": "久坐少动",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "久坐人群高蛋白高热量易囤脂校正",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:久坐人群高蛋白高热量易囤脂校正",
+          "value": "久坐人群高蛋白高热量易囤脂校正",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#NU-30",
+          "value": "【三阶推导】已有增肌高蛋白协同倾向但当前仍处于久坐少动状态时，多余热量盈余会主要转化为内脏脂肪而非肌肉：在每周抗阻训练提升至 3 次以上前，先维持平热量高蛋白配置。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.9,
+      "priority": 32,
+      "description": "三阶推理",
+      "enabled": true,
+      "tags": [
+        "进阶方案",
+        "NU-30"
       ],
       "fire_count": 0
     },
@@ -1280,7 +1555,7 @@
       "fire_count": 0
     }
   ],
-  "egg": "SOLCAT-NUTRI-2K26",
+  "egg": "SOLCAT-ES-2K26",
   "fact_config": {
     "multi": [
       {

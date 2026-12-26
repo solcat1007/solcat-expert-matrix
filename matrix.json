@@ -4,8 +4,8 @@
   "matrix_repo": "solcat-expert-matrix",
   "shared_engine_md5": "ae204bb4c610a4d6d6c82f3b742c7f1c",
   "expert_count": 41,
-  "total_rules": 1101,
-  "total_cases": 288400,
+  "total_rules": 1141,
+  "total_cases": 333200,
   "stage_ladder": [
     3600,
     10000,
@@ -762,8 +762,8 @@
       "name": "急救处置指导专家系统",
       "description": "基于情况类型、意识、呼吸、出血、环境与物资，推理院前急救分级与处置步骤 —— 仅供科普，紧急情况立即拨打 120",
       "domain": "health",
-      "rules": 29,
-      "cases_total": 3600,
+      "rules": 34,
+      "cases_total": 10000,
       "shards": {},
       "engine_md5": "ae204bb4c610a4d6d6c82f3b742c7f1c",
       "files": {
@@ -772,8 +772,8 @@
           "sha256": "856d3fdd756775132bb6e1d2eb1661655915aee74acafceb3dddc731017e2b2d"
         },
         "cases.json": {
-          "size": 2423480,
-          "sha256": "074284a37a6fe4098870697e3920cb2b387222c204497cb48f5d40567ef190e6"
+          "size": 6843927,
+          "sha256": "ea5cdbcb73781190dcf09d5b9005fe5bb8fbb297b4ef32632b4addd764ac48cd"
         },
         "cli.py": {
           "size": 2948,
@@ -788,20 +788,20 @@
           "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
         },
         "kb.json": {
-          "size": 35309,
-          "sha256": "83d54d71c695fcac83618d275fb975191abb079dc717393c51fc14ce54cbb2ac"
+          "size": 41817,
+          "sha256": "0d724ee506d9a0076b444368ff6f2fa152501832b0222a698804a93874db852e"
         },
         "kb.py": {
-          "size": 17493,
-          "sha256": "ebfd40b63945aab843ee065eb404c83cf2a90a4f40f1ec966b67e102f0269579"
+          "size": 19936,
+          "sha256": "6ac9dc53156a7f8c462fc75f88a1c538a6cfc1ab178da906cdebdb20130e4a7f"
         },
         "LICENSE": {
           "size": 1077,
           "sha256": "f262d631b80b7e3ece8b07dec3022b923ac4e9fbee59b556527a5a0f8906e1db"
         },
         "README.md": {
-          "size": 4065,
-          "sha256": "f4c134cd767c448f0ad5cb1d95d4f0fbbc595c2c48e925dfa2410f39baccc3fc"
+          "size": 4317,
+          "sha256": "e234ad021eb163f03fe86302c3756795f68ef68ddbd5e3a06165473c424df4e9"
         }
       }
     },
@@ -909,8 +909,8 @@
       "name": "健身训练专家系统",
       "description": "增肌 · 减脂 · 力量 · 康复 · 饮食搭配 · 25+ 产生式规则",
       "domain": "health",
-      "rules": 28,
-      "cases_total": 3600,
+      "rules": 33,
+      "cases_total": 10000,
       "shards": {},
       "engine_md5": "ae204bb4c610a4d6d6c82f3b742c7f1c",
       "files": {
@@ -919,8 +919,8 @@
           "sha256": "856d3fdd756775132bb6e1d2eb1661655915aee74acafceb3dddc731017e2b2d"
         },
         "cases.json": {
-          "size": 2275582,
-          "sha256": "7159afb1e464541b7f9615bb0e6bd7be340b23df94959ae007be6672c4004f5c"
+          "size": 6391850,
+          "sha256": "ae5e5e44993c9b0786e63dd4202af29c76170379d3f023beb8160ef900615136"
         },
         "cli.py": {
           "size": 2374,
@@ -935,20 +935,20 @@
           "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
         },
         "kb.json": {
-          "size": 42858,
-          "sha256": "cc05d1fc850059278a04635b8f1ff10d156e063f5a08079d946984e80d9f1b41"
+          "size": 50510,
+          "sha256": "c36a12f4798463a3a97e56eb3edb691e51c4d38903bea14354b4a500b74e5b6d"
         },
         "kb.py": {
-          "size": 21398,
-          "sha256": "aca17bbe2ea16d3233586eef869630e991d185254c9cbf3eb8c1308bb66cb0c5"
+          "size": 23235,
+          "sha256": "4f58732945d14b2b725f4e0b3fda71aaf0a6744068b301858053cfc3ce25b61f"
         },
         "LICENSE": {
           "size": 1077,
           "sha256": "f262d631b80b7e3ece8b07dec3022b923ac4e9fbee59b556527a5a0f8906e1db"
         },
         "README.md": {
-          "size": 4036,
-          "sha256": "d5468f259de1d1d82f230469dc5ce52a8faad45233dee3aedbc4227a71f07868"
+          "size": 4405,
+          "sha256": "0c1645667bec6fe8070b16395fb7e593f9bd5353d92ce47592ccef29e3a01eda"
         }
       }
     },
@@ -1105,8 +1105,8 @@
       "name": "常见症状问诊专家系统",
       "description": "基于 MYCIN 置信度的症状鉴别推理 · 20+ 产生式规则",
       "domain": "health",
-      "rules": 26,
-      "cases_total": 3600,
+      "rules": 31,
+      "cases_total": 10000,
       "shards": {},
       "engine_md5": "ae204bb4c610a4d6d6c82f3b742c7f1c",
       "files": {
@@ -1115,8 +1115,8 @@
           "sha256": "856d3fdd756775132bb6e1d2eb1661655915aee74acafceb3dddc731017e2b2d"
         },
         "cases.json": {
-          "size": 1839055,
-          "sha256": "eab0e0978311966353c776014c0523305692a01f18c690935c2bb5b63ae91c6d"
+          "size": 5413039,
+          "sha256": "c0dfb36e1fc0a0619838f6c2cfbc88720dee4dcc7621100ada3a52b2dc42720c"
         },
         "cli.py": {
           "size": 2496,
@@ -1131,20 +1131,20 @@
           "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
         },
         "kb.json": {
-          "size": 40187,
-          "sha256": "c9c30740ee74e1dc33f2422512bf5a41a4d906befa33e8b5352c11ee2aefe2d0"
+          "size": 47987,
+          "sha256": "383c888abf44fc4f75f9f6d313032160a479e3376681e7e58fdc59eef57fd560"
         },
         "kb.py": {
-          "size": 16618,
-          "sha256": "7cde156fc6ca90d31178e267979573e9f35d4eb9620168220fe80babbfffcecf"
+          "size": 18263,
+          "sha256": "529e3ddd93f2b6ffc0019c15cde1f4f5f7a002f0de2ebce0de9961b804e8e178"
         },
         "LICENSE": {
           "size": 1063,
           "sha256": "d4f60140f4b5dbb2d90a9c03ef3e7c0814defb3e0f68d555579591db7cf9c36e"
         },
         "README.md": {
-          "size": 3585,
-          "sha256": "e1e8f034bd73ef1fdf86f9f80ad81cfe88cacaa170f4b4ea191bda1d5add0cd3"
+          "size": 3930,
+          "sha256": "f20d596079da18aeabc2113031f13b6194690b59e4abb58cb62c2beed5cc3c7c"
         }
       }
     },
@@ -1252,8 +1252,8 @@
       "name": "营养膳食诊断专家系统",
       "description": "基于 MYCIN 置信度的膳食搭配推理 · 26 条产生式规则",
       "domain": "health",
-      "rules": 26,
-      "cases_total": 3600,
+      "rules": 31,
+      "cases_total": 10000,
       "shards": {},
       "engine_md5": "ae204bb4c610a4d6d6c82f3b742c7f1c",
       "files": {
@@ -1262,8 +1262,8 @@
           "sha256": "856d3fdd756775132bb6e1d2eb1661655915aee74acafceb3dddc731017e2b2d"
         },
         "cases.json": {
-          "size": 1662044,
-          "sha256": "6d045c8ccc11fe60cf7bcfba1b435d333b51e88e401046469e232f0e6178e182"
+          "size": 4945464,
+          "sha256": "4a60dc592056d5a89cb7c3e6c458301a3f74299377331a0b8b7b956d1a11fc51"
         },
         "cli.py": {
           "size": 2498,
@@ -1278,20 +1278,20 @@
           "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
         },
         "kb.json": {
-          "size": 33548,
-          "sha256": "696b1653c0f249170a2a4e43b43d029cc8f69722ea0fac25dd5af958eda7556c"
+          "size": 41081,
+          "sha256": "0f6435e7b3c079ddde6a5e63e2ebc5f48829fcad1fd1588dd1f53470e80ea2bc"
         },
         "kb.py": {
-          "size": 14493,
-          "sha256": "d5a4a3a7ac5af561906d59d322ad64b2be2838b1f4982281c1825d87ff87bf7e"
+          "size": 16937,
+          "sha256": "afcf6cd33906af86a9485aad957e494422c24f95388afa57978ce845c0967efc"
         },
         "LICENSE": {
           "size": 1077,
           "sha256": "f262d631b80b7e3ece8b07dec3022b923ac4e9fbee59b556527a5a0f8906e1db"
         },
         "README.md": {
-          "size": 4220,
-          "sha256": "fa803dc4d5cc59fccf3e01b5fd48c3cdc9bd7f490f1d1c453652de425a2806ca"
+          "size": 4592,
+          "sha256": "8353de57f8f70041bea83f5843d9b0d36dfba113c06023872803ee054ede0d66"
         }
       }
     },
@@ -1399,8 +1399,8 @@
       "name": "宠物健康问诊专家系统（猫狗）",
       "description": "基于 CF 不确定性推理的猫狗常见疾病鉴别与护理分级 —— 仅供科普，不替代兽医诊断",
       "domain": "health",
-      "rules": 26,
-      "cases_total": 3600,
+      "rules": 31,
+      "cases_total": 10000,
       "shards": {},
       "engine_md5": "ae204bb4c610a4d6d6c82f3b742c7f1c",
       "files": {
@@ -1409,8 +1409,8 @@
           "sha256": "856d3fdd756775132bb6e1d2eb1661655915aee74acafceb3dddc731017e2b2d"
         },
         "cases.json": {
-          "size": 1805201,
-          "sha256": "6700b60170a3439a57a4491656f27d77e749b186ae30289d0145e56949ec75c8"
+          "size": 5166453,
+          "sha256": "27f852e7a04d6830c0eedb44fee5d5e9bf566618a4a9ad6c5679a5ad29e89ed2"
         },
         "cli.py": {
           "size": 2967,
@@ -1425,20 +1425,20 @@
           "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
         },
         "kb.json": {
-          "size": 34802,
-          "sha256": "59db9b9a597c88279b5ea8b4df8ac1fd4cb4337ec95faf5f030e31d8a067bfd4"
+          "size": 41719,
+          "sha256": "d858e98673b30cf26b86c0b0a29a411f522837ef6268fd3d6ada4557fdc54647"
         },
         "kb.py": {
-          "size": 15490,
-          "sha256": "f916519ae012c1e1ed0cb970165dc91395246d9f92acd32554ff8138cd3aa6ba"
+          "size": 17939,
+          "sha256": "0a0021f987d08c073cb87fb7626e67e4882ea3aedee73b697b5b3e501395b98e"
         },
         "LICENSE": {
           "size": 1063,
           "sha256": "d4f60140f4b5dbb2d90a9c03ef3e7c0814defb3e0f68d555579591db7cf9c36e"
         },
         "README.md": {
-          "size": 3873,
-          "sha256": "5b610dc64d5225c3048772ff918e9de5f9af065dde45a3ea91207fffaad8a82d"
+          "size": 4165,
+          "sha256": "b2e6ee6da953f905e0c365a53c8f440c947562e646a9b9b07c17a86469fafc82"
         }
       }
     },
@@ -1595,8 +1595,8 @@
       "name": "心理调适专家系统",
       "description": "基于困扰类型、持续时间、严重程度、生活事件与支持系统，推理可能状态与调适建议 —— 仅供科普，不替代专业帮助",
       "domain": "health",
-      "rules": 27,
-      "cases_total": 3600,
+      "rules": 32,
+      "cases_total": 10000,
       "shards": {},
       "engine_md5": "ae204bb4c610a4d6d6c82f3b742c7f1c",
       "files": {
@@ -1605,8 +1605,8 @@
           "sha256": "856d3fdd756775132bb6e1d2eb1661655915aee74acafceb3dddc731017e2b2d"
         },
         "cases.json": {
-          "size": 2223364,
-          "sha256": "8c9e853414960dea3971ac419520d13a90057adb06352554f987f90839c6a55f"
+          "size": 6417910,
+          "sha256": "5e1117f85d9f913dfe4c0da518bf44e94179894bd16a9d03b6d771052cc6d360"
         },
         "cli.py": {
           "size": 2935,
@@ -1621,20 +1621,20 @@
           "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
         },
         "kb.json": {
-          "size": 31779,
-          "sha256": "efa4ce0b09d10e001f6cfe2ac67b4c0230e17647a37f826c332a8e289a3354e7"
+          "size": 37791,
+          "sha256": "4a22dcace3c4081917ae97aacb5526442e570afedba6f4961e95a60e22e27561"
         },
         "kb.py": {
-          "size": 16083,
-          "sha256": "e33c949ebe8256597a1b982feafc6e3c54272c5063a0adb81852c2501001bf1f"
+          "size": 18337,
+          "sha256": "57e019c5178f59fedfa99a19ac603914309d334e69f9134eac82eb70aa2225d4"
         },
         "LICENSE": {
           "size": 1077,
           "sha256": "f262d631b80b7e3ece8b07dec3022b923ac4e9fbee59b556527a5a0f8906e1db"
         },
         "README.md": {
-          "size": 3871,
-          "sha256": "21c92b48928020a6131c126070030158b3bed5e8cabf5ef62820cb4b5bc0bec1"
+          "size": 4138,
+          "sha256": "11329d42c7faf3e41ddb4d49e236081ad3a87140741885490ef98e37292634ed"
         }
       }
     },
@@ -1693,8 +1693,8 @@
       "name": "护肤与皮肤问题诊断专家系统",
       "description": "基于 MYCIN 置信度的皮肤问题研判 · 22 条产生式规则",
       "domain": "health",
-      "rules": 22,
-      "cases_total": 3600,
+      "rules": 27,
+      "cases_total": 10000,
       "shards": {},
       "engine_md5": "ae204bb4c610a4d6d6c82f3b742c7f1c",
       "files": {
@@ -1703,8 +1703,8 @@
           "sha256": "856d3fdd756775132bb6e1d2eb1661655915aee74acafceb3dddc731017e2b2d"
         },
         "cases.json": {
-          "size": 2426654,
-          "sha256": "76a290bc464b7baa196e70a39657f9b8280bf663ad8f287f9c4f3e400f86a220"
+          "size": 6574997,
+          "sha256": "9f01f693c1554420ef46bd429783c6bb04702095ad00b18cfb5692d1a26ffc06"
         },
         "cli.py": {
           "size": 2549,
@@ -1719,20 +1719,20 @@
           "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
         },
         "kb.json": {
-          "size": 35745,
-          "sha256": "796dcaa34004e87c8a9604e4b565449f0a485629da0b14b8a57db8577a361b2f"
+          "size": 43673,
+          "sha256": "d2c471367161066f4003f3b074acd77bdab9cb8d41af814268ca3b336498af36"
         },
         "kb.py": {
-          "size": 16650,
-          "sha256": "c73fa098978c18465a91f06f50e2f5b8298ff141d79584456027eee7a216ab2c"
+          "size": 19236,
+          "sha256": "b8ac69c676576fcf15ceb5b3f5390208d74b2dd75d5e08546f2a78ba207d2043"
         },
         "LICENSE": {
           "size": 1077,
           "sha256": "f262d631b80b7e3ece8b07dec3022b923ac4e9fbee59b556527a5a0f8906e1db"
         },
         "README.md": {
-          "size": 3439,
-          "sha256": "2a14a77238659c27ca07b262cf1ad2457e569945bb41d9c12398615258b53a2a"
+          "size": 3443,
+          "sha256": "137e32a4224f9e247ef27da47bc76b89d95e5e70af67c229b8b32c7e5f09995d"
         }
       }
     },
@@ -1742,7 +1742,7 @@
       "name": "睡眠质量诊断专家系统",
       "description": "基于 MYCIN 置信度的睡眠问题研判 · 22 条产生式规则",
       "domain": "health",
-      "rules": 22,
+      "rules": 27,
       "cases_total": 10000,
       "shards": {},
       "engine_md5": "ae204bb4c610a4d6d6c82f3b742c7f1c",
@@ -1752,8 +1752,8 @@
           "sha256": "856d3fdd756775132bb6e1d2eb1661655915aee74acafceb3dddc731017e2b2d"
         },
         "cases.json": {
-          "size": 7386480,
-          "sha256": "36662073e1e51bcdb1936630bcf738de7f074acea06df7c8d60adc6e300621e8"
+          "size": 7153915,
+          "sha256": "6ca5bf3de2340045fbb314e08a02c1ef5889a310d46364ab15ab18ec586db356"
         },
         "cli.py": {
           "size": 2534,
@@ -1768,12 +1768,12 @@
           "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
         },
         "kb.json": {
-          "size": 36525,
-          "sha256": "1243216d864f28ef10f602cb73de69a31206641fece5b354f615d04bf104d192"
+          "size": 44418,
+          "sha256": "53b7810c325139f2403c58c543ee7d2ce20c72f2223f9a5a071f7bcc8f915c38"
         },
         "kb.py": {
-          "size": 17530,
-          "sha256": "65764698a6cc969b43f3586e7a92032e80b601a97d788b6db74b9be9453a6532"
+          "size": 20226,
+          "sha256": "dcbd343db766f0ab972dff7b4775f2d4a910416a758869da0ee615443808a5d9"
         },
         "LICENSE": {
           "size": 1077,
@@ -1781,7 +1781,7 @@
         },
         "README.md": {
           "size": 3580,
-          "sha256": "a2c1429e086276878e721ebde2792d8d3bb933828b6f23446bff0c7b641a0dab"
+          "sha256": "054aa0102af848b78370116284a127761c3ad729f66cccf6244109a0435db131"
         }
       }
     },

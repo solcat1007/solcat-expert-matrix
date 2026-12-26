@@ -528,8 +528,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "入门计划",
-        "FIT-10"
+        "FIT-10",
+        "入门计划"
       ],
       "fire_count": 0
     },
@@ -576,8 +576,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "入门计划",
-        "FIT-11"
+        "FIT-11",
+        "入门计划"
       ],
       "fire_count": 0
     },
@@ -631,8 +631,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "FIT-12",
-        "入门计划"
+        "入门计划",
+        "FIT-12"
       ],
       "fire_count": 0
     },
@@ -727,8 +727,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "FIT-14",
-        "康复优先"
+        "康复优先",
+        "FIT-14"
       ],
       "fire_count": 0
     },
@@ -775,8 +775,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "FIT-15",
-        "康复优先"
+        "康复优先",
+        "FIT-15"
       ],
       "fire_count": 0
     },
@@ -1022,8 +1022,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "入门计划",
-        "FIT-20"
+        "FIT-20",
+        "入门计划"
       ],
       "fire_count": 0
     },
@@ -1221,8 +1221,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "进阶计划",
-        "FIT-24"
+        "FIT-24",
+        "进阶计划"
       ],
       "fire_count": 0
     },
@@ -1276,8 +1276,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "进阶计划",
-        "FIT-25"
+        "FIT-25",
+        "进阶计划"
       ],
       "fire_count": 0
     },
@@ -1324,8 +1324,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "医学评估",
-        "FIT-26"
+        "FIT-26",
+        "医学评估"
       ],
       "fire_count": 0
     },
@@ -1378,6 +1378,281 @@
       "fire_count": 0
     },
     {
+      "id": "FIT-28",
+      "name": "体态改善与弹性恢复",
+      "conditions": [
+        {
+          "key": "训练目标",
+          "op": "==",
+          "value": "体态改善",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "器械条件",
+          "op": "contains",
+          "value": "瑜伽垫",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "结论",
+          "value": "体态改善与核心柔韧强化",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "结论:体态改善与核心柔韧强化",
+          "value": "体态改善与核心柔韧强化",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "路径",
+          "value": "入门计划",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#FIT-28",
+          "value": "训练方案：每周 3 次瑜伽垫核心与肩髋稳定性练习（死虫式、臀桥、YTWL），每次 25–35 分钟，重点放松胸小肌与屈髋肌群，久坐人群每小时起身活动 3 分钟。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.87,
+      "priority": 14,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "FIT-28",
+        "入门计划"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "FIT-29",
+      "name": "银发肌力与防跌倒训练",
+      "conditions": [
+        {
+          "key": "年龄",
+          "op": ">=",
+          "value": 60,
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "器械条件",
+          "op": "contains",
+          "value": "弹力带",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "结论",
+          "value": "中老年安全抗阻与平衡训练",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "结论:中老年安全抗阻与平衡训练",
+          "value": "中老年安全抗阻与平衡训练",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "路径",
+          "value": "恢复优先",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#FIT-29",
+          "value": "训练方案：使用弹力带或轻哑铃执行坐姿推举、扶椅半蹲与单腿站立平衡练习，每周 2–3 次；训练前充分热身，避免憋气发力与高冲击跳跃。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.9,
+      "priority": 18,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "FIT-29",
+        "恢复优先"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "FIT-30",
+      "name": "减脂高蛋白保肌营养协同",
+      "conditions": [
+        {
+          "key": "结论:减脂（热量控制）",
+          "op": "==",
+          "value": "减脂（热量控制）",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "饮食情况",
+          "op": "==",
+          "value": "高蛋白",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "结论",
+          "value": "减脂期高蛋白防掉肌肉协同",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "结论:减脂期高蛋白防掉肌肉协同",
+          "value": "减脂期高蛋白防掉肌肉协同",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "路径",
+          "value": "进阶计划",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#FIT-30",
+          "value": "【二阶推导】减脂制造热量缺口时若蛋白质不足易同步流失宝贵瘦体重：当前已匹配减脂控制且饮食偏好高蛋白，每日蛋白提高至 1.8g/kg 体重并保留每周 2–3 次复合力量训练。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.91,
+      "priority": 22,
+      "description": "二阶推理",
+      "enabled": true,
+      "tags": [
+        "进阶计划",
+        "FIT-30"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "FIT-31",
+      "name": "新手增肌频率叠加休息警告",
+      "conditions": [
+        {
+          "key": "结论:增肌（新手期）",
+          "op": "==",
+          "value": "增肌（新手期）",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "每周天数",
+          "op": "==",
+          "value": "6天以上",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "结论",
+          "value": "新手高频训练过度疲劳预警",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "结论:新手高频训练过度疲劳预警",
+          "value": "新手高频训练过度疲劳预警",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "路径",
+          "value": "恢复优先",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#FIT-31",
+          "value": "【二阶推导】新手神经招募与恢复能力仍在适应期，每周 6 天以上高频率分化容易积劳伤肩/腰：将周训练减至 3–4 次全身或上下肢分化，保证每晚 7.5 小时睡眠。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.88,
+      "priority": 23,
+      "description": "二阶推理",
+      "enabled": true,
+      "tags": [
+        "FIT-31",
+        "恢复优先"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "FIT-32",
+      "name": "心血管风险叠加减脂高强度禁令",
+      "conditions": [
+        {
+          "key": "结论:心血管风险提示",
+          "op": "==",
+          "value": "心血管风险提示",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "结论:减脂（热量控制）",
+          "op": "==",
+          "value": "减脂（热量控制）",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "结论",
+          "value": "心血管高危人群禁止高强度减脂HIIT",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "结论:心血管高危人群禁止高强度减脂HIIT",
+          "value": "心血管高危人群禁止高强度减脂HIIT",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "路径",
+          "value": "医学评估",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#FIT-32",
+          "value": "【三阶推导】存在心血管疾病史且处于减脂周期时，严禁盲目冲刺高强度 HIIT 或极限负重：经医师许可后，仅采用 RPE 5–6 分匀速低冲击快走/功率车，并佩戴心率带控在安全靶区。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.96,
+      "priority": 28,
+      "description": "三阶推理",
+      "enabled": true,
+      "tags": [
+        "医学评估",
+        "FIT-32"
+      ],
+      "fire_count": 0
+    },
+    {
       "id": "FIT-EGG",
       "name": "SOLCAT 传说训练法",
       "conditions": [
@@ -1426,8 +1701,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "彩蛋模式",
-        "FIT-EGG"
+        "FIT-EGG",
+        "彩蛋模式"
       ],
       "fire_count": 0
     }

@@ -54,8 +54,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "SKIN-01",
-        "进阶方案"
+        "进阶方案",
+        "SKIN-01"
       ],
       "fire_count": 0
     },
@@ -109,8 +109,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "进阶方案",
-        "SKIN-02"
+        "SKIN-02",
+        "进阶方案"
       ],
       "fire_count": 0
     },
@@ -164,8 +164,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "SKIN-03",
-        "进阶方案"
+        "进阶方案",
+        "SKIN-03"
       ],
       "fire_count": 0
     },
@@ -274,8 +274,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "SKIN-05",
-        "进阶方案"
+        "进阶方案",
+        "SKIN-05"
       ],
       "fire_count": 0
     },
@@ -384,8 +384,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "SKIN-07",
-        "标准方案"
+        "标准方案",
+        "SKIN-07"
       ],
       "fire_count": 0
     },
@@ -439,8 +439,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "标准方案",
-        "SKIN-08"
+        "SKIN-08",
+        "标准方案"
       ],
       "fire_count": 0
     },
@@ -494,8 +494,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "SKIN-09",
-        "标准方案"
+        "标准方案",
+        "SKIN-09"
       ],
       "fire_count": 0
     },
@@ -549,8 +549,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "SKIN-10",
-        "进阶方案"
+        "进阶方案",
+        "SKIN-10"
       ],
       "fire_count": 0
     },
@@ -604,8 +604,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "SKIN-11",
-        "进阶方案"
+        "进阶方案",
+        "SKIN-11"
       ],
       "fire_count": 0
     },
@@ -659,8 +659,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "SKIN-12",
-        "标准方案"
+        "标准方案",
+        "SKIN-12"
       ],
       "fire_count": 0
     },
@@ -1099,8 +1099,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "标准方案",
-        "SKIN-20"
+        "SKIN-20",
+        "标准方案"
       ],
       "fire_count": 0
     },
@@ -1154,8 +1154,290 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "快速建议",
-        "SKIN-21"
+        "SKIN-21",
+        "快速建议"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "SKIN-22",
+      "name": "防晒指数不足光老化预警",
+      "conditions": [
+        {
+          "key": "时段",
+          "op": "==",
+          "value": "晨间",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "现象",
+          "op": "contains",
+          "value": "暗沉色斑",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "防晒指数",
+          "op": "<=",
+          "value": 20,
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "日间防晒指数偏低致光老化与色斑加重",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:日间防晒指数偏低致光老化与色斑加重",
+          "value": "日间防晒指数偏低致光老化与色斑加重",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#SKIN-22",
+          "value": "通勤及户外活动防晒指数低于 SPF30 时难以阻断 UVA/UVB：每日晨间足量涂抹一元硬币大小 SPF30+ PA+++ 防晒，配硬防晒（遮阳伞/防晒帽）预防暗沉色斑加深。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.89,
+      "priority": 26,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "标准方案",
+        "SKIN-22"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "SKIN-23",
+      "name": "夏季油痘肌控油精简策略",
+      "conditions": [
+        {
+          "key": "季节",
+          "op": "==",
+          "value": "夏季",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "现象",
+          "op": "contains",
+          "value": "痘痘频发",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "夏季湿热皮脂分泌亢进致毛孔堵塞",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:夏季湿热皮脂分泌亢进致毛孔堵塞",
+          "value": "夏季湿热皮脂分泌亢进致毛孔堵塞",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#SKIN-23",
+          "value": "夏季高温潮湿导致皮脂氧化加快：精简护肤至「温和洁面 + 清爽控油乳 + 轻薄防晒」，局部点涂低浓度水杨酸或壬二酸，严禁手挤炎性痘痘。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.88,
+      "priority": 25,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "标准方案",
+        "SKIN-23"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "SKIN-24",
+      "name": "干敏期补水频次过高致水合皮炎",
+      "conditions": [
+        {
+          "key": "补水频次",
+          "op": ">=",
+          "value": 6,
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "现象",
+          "op": "contains",
+          "value": "泛红刺痛",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "高频敷贴致过度水合削弱角质屏障",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:高频敷贴致过度水合削弱角质屏障",
+          "value": "高频敷贴致过度水合削弱角质屏障",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#SKIN-24",
+          "value": "每天多次喷雾或密集敷面膜会使角质细胞过度水合膨胀、屏障间隙变大：减少敷面膜至每周 1–2 次，改用含神经酰胺/角鲨烷的封闭型保湿霜锁水。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.87,
+      "priority": 27,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "进阶方案",
+        "SKIN-24"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "SKIN-25",
+      "name": "敏感肌叠用去角质屏障双重告急",
+      "conditions": [
+        {
+          "key": "诊断:敏感肌受刺激泛红刺痛",
+          "op": "==",
+          "value": "敏感肌受刺激泛红刺痛",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "护理步骤",
+          "op": "==",
+          "value": "去角质",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "敏感泛红期严禁去角质与猛药叠加警报",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:敏感泛红期严禁去角质与猛药叠加警报",
+          "value": "敏感泛红期严禁去角质与猛药叠加警报",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#SKIN-25",
+          "value": "【二阶推导】敏感肌泛红刺痛期皮肤屏障已处于受损态，再叠加物理磨砂或酸类去角质会触发持续性炎症：立即停用一切功效精华与去角质产品，执行 28 天清水/氨基酸极简维稳修复。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.94,
+      "priority": 33,
+      "description": "二阶推理",
+      "enabled": true,
+      "tags": [
+        "进阶方案",
+        "SKIN-25"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "SKIN-26",
+      "name": "油肌过洗损伤叠加短睡修护失效",
+      "conditions": [
+        {
+          "key": "诊断:油性肌肤过度清洁致屏障受损",
+          "op": "==",
+          "value": "油性肌肤过度清洁致屏障受损",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "睡眠时长",
+          "op": "<=",
+          "value": 6,
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "屏障受损遇睡眠不足夜间修护双重延迟",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:屏障受损遇睡眠不足夜间修护双重延迟",
+          "value": "屏障受损遇睡眠不足夜间修护双重延迟",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#SKIN-26",
+          "value": "【三阶推导】过度清洁导致的油皮屏障受损本就依赖夜间皮肤细胞分裂修复，若睡眠时长长期不足 6 小时则出油与脱皮交替恶化：降至早晚各洗 1 次并力争 23 点前入睡。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.91,
+      "priority": 34,
+      "description": "三阶推理",
+      "enabled": true,
+      "tags": [
+        "进阶方案",
+        "SKIN-26"
       ],
       "fire_count": 0
     },
@@ -1208,8 +1490,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "SKIN-EGG",
-        "彩蛋模式"
+        "彩蛋模式",
+        "SKIN-EGG"
       ],
       "fire_count": 0
     }

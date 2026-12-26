@@ -309,8 +309,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "建议就诊",
-        "MED-05"
+        "MED-05",
+        "建议就诊"
       ],
       "fire_count": 0
     },
@@ -371,8 +371,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "建议就诊",
-        "MED-06"
+        "MED-06",
+        "建议就诊"
       ],
       "fire_count": 0
     },
@@ -674,8 +674,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "建议就诊",
-        "MED-11"
+        "MED-11",
+        "建议就诊"
       ],
       "fire_count": 0
     },
@@ -729,8 +729,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "MED-12",
-        "立即就医"
+        "立即就医",
+        "MED-12"
       ],
       "fire_count": 0
     },
@@ -922,8 +922,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "立即就医",
-        "MED-15"
+        "MED-15",
+        "立即就医"
       ],
       "fire_count": 0
     },
@@ -1342,8 +1342,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "MED-22",
-        "立即就医"
+        "立即就医",
+        "MED-22"
       ],
       "fire_count": 0
     },
@@ -1397,8 +1397,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "MED-23",
-        "立即就医"
+        "立即就医",
+        "MED-23"
       ],
       "fire_count": 0
     },
@@ -1534,6 +1534,295 @@
       "fire_count": 0
     },
     {
+      "id": "MED-26",
+      "name": "急性胃肠痉挛伴腹痛腹泻",
+      "conditions": [
+        {
+          "key": "症状",
+          "op": "contains",
+          "value": "腹痛",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "症状",
+          "op": "contains",
+          "value": "腹泻",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "急性胃肠炎伴肠痉挛",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:急性胃肠炎伴肠痉挛",
+          "value": "急性胃肠炎伴肠痉挛",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "建议就诊",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#MED-26",
+          "value": "腹痛伴水样泻多提示饮食不洁或病毒性肠胃炎：少量多次补充口服补液盐，暂停乳制品、油腻与辛辣食物；若出现剧烈绞痛、高热或血便须立即就医。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.89,
+      "priority": 26,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "建议就诊",
+        "MED-26"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "MED-27",
+      "name": "过敏性结膜炎眼痒流泪",
+      "conditions": [
+        {
+          "key": "症状",
+          "op": "contains",
+          "value": "眼痒",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "症状",
+          "op": "contains",
+          "value": "流泪",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "基础病",
+          "op": "contains",
+          "value": "过敏史",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "过敏性结膜炎",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:过敏性结膜炎",
+          "value": "过敏性结膜炎",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "居家观察",
+          "cf": 0.8,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#MED-27",
+          "value": "季节性眼痒伴流泪且无明显黄白色脓性分泌物，常见于花粉/尘螨所致过敏性结膜炎：避免揉眼加重充血，可用人工泪液冲洗或冷敷缓解，必要时眼科开具抗过敏滴眼液。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.88,
+      "priority": 22,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "居家观察",
+        "MED-27"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "MED-28",
+      "name": "高血压伴头晕视物异常急诊",
+      "conditions": [
+        {
+          "key": "基础病",
+          "op": "contains",
+          "value": "高血压",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "症状",
+          "op": "contains",
+          "value": "头晕",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "症状",
+          "op": "contains",
+          "value": "视物异常",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "高血压危象/靶器官损伤警报",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:高血压危象/靶器官损伤警报",
+          "value": "高血压危象/靶器官损伤警报",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "立即就医",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#MED-28",
+          "value": "高血压患者突发头晕叠加视物异常，警惕血压急剧升高或眼底/脑血管事件：立即静坐测量血压，切勿自行加倍吞服短效降压药，持续异常请立即呼叫 120。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.96,
+      "priority": 36,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "立即就医",
+        "MED-28"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "MED-29",
+      "name": "流感叠加呼吸困难高危升级",
+      "conditions": [
+        {
+          "key": "诊断:流行性感冒",
+          "op": "==",
+          "value": "流行性感冒",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "症状",
+          "op": "contains",
+          "value": "呼吸困难",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "重症流感并发下呼吸道受累预警",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:重症流感并发下呼吸道受累预警",
+          "value": "重症流感并发下呼吸道受累预警",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "立即就医",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#MED-29",
+          "value": "【二阶推导】在高度疑似流行性感冒基础上出现呼吸困难，提示可能向病毒性肺炎或呼吸窘迫进展：不要在家硬扛退烧，立即前往发热门诊/急诊行血氧监测与胸部影像评估。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.96,
+      "priority": 38,
+      "description": "二阶推理",
+      "enabled": true,
+      "tags": [
+        "立即就医",
+        "MED-29"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "MED-30",
+      "name": "流感兼高血压退热用药提醒",
+      "conditions": [
+        {
+          "key": "诊断:流行性感冒",
+          "op": "==",
+          "value": "流行性感冒",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "基础病",
+          "op": "contains",
+          "value": "高血压",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "流感合并高血压安全用药警示",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:流感合并高血压安全用药警示",
+          "value": "流感合并高血压安全用药警示",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "建议就诊",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#MED-30",
+          "value": "【三阶推导】高血压患者患流感时，须警惕部分复方感冒药中的伪麻黄碱会引起血压骤升：退热选单一对乙酰氨基酚并遵医嘱，勿叠加多种复方感冒药，保持监测血压。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.92,
+      "priority": 34,
+      "description": "三阶推理",
+      "enabled": true,
+      "tags": [
+        "建议就诊",
+        "MED-30"
+      ],
+      "fire_count": 0
+    },
+    {
       "id": "MED-EGG",
       "name": "SOLCAT 综合征（彩蛋）",
       "conditions": [
@@ -1582,8 +1871,8 @@
       "description": "隐藏彩蛋规则：输入 solcat综合征 触发",
       "enabled": true,
       "tags": [
-        "MED-EGG",
-        "彩蛋模式"
+        "彩蛋模式",
+        "MED-EGG"
       ],
       "fire_count": 0
     }

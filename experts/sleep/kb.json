@@ -164,8 +164,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "SL-03",
-        "进阶方案"
+        "进阶方案",
+        "SL-03"
       ],
       "fire_count": 0
     },
@@ -219,8 +219,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "进阶方案",
-        "SL-04"
+        "SL-04",
+        "进阶方案"
       ],
       "fire_count": 0
     },
@@ -274,8 +274,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "进阶方案",
-        "SL-05"
+        "SL-05",
+        "进阶方案"
       ],
       "fire_count": 0
     },
@@ -329,8 +329,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "进阶方案",
-        "SL-06"
+        "SL-06",
+        "进阶方案"
       ],
       "fire_count": 0
     },
@@ -384,8 +384,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "标准方案",
-        "SL-07"
+        "SL-07",
+        "标准方案"
       ],
       "fire_count": 0
     },
@@ -494,8 +494,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "SL-09",
-        "标准方案"
+        "标准方案",
+        "SL-09"
       ],
       "fire_count": 0
     },
@@ -604,8 +604,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "SL-11",
-        "标准方案"
+        "标准方案",
+        "SL-11"
       ],
       "fire_count": 0
     },
@@ -714,8 +714,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "快速建议",
-        "SL-13"
+        "SL-13",
+        "快速建议"
       ],
       "fire_count": 0
     },
@@ -824,8 +824,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "SL-15",
-        "标准方案"
+        "标准方案",
+        "SL-15"
       ],
       "fire_count": 0
     },
@@ -872,8 +872,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "进阶方案",
-        "SL-16"
+        "SL-16",
+        "进阶方案"
       ],
       "fire_count": 0
     },
@@ -927,8 +927,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "SL-17",
-        "标准方案"
+        "标准方案",
+        "SL-17"
       ],
       "fire_count": 0
     },
@@ -1037,8 +1037,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "标准方案",
-        "SL-19"
+        "SL-19",
+        "标准方案"
       ],
       "fire_count": 0
     },
@@ -1092,8 +1092,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "快速建议",
-        "SL-20"
+        "SL-20",
+        "快速建议"
       ],
       "fire_count": 0
     },
@@ -1147,8 +1147,283 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "快速建议",
-        "SL-21"
+        "SL-21",
+        "快速建议"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "SL-22",
+      "name": "多梦伴随睡眠环境噪音干扰",
+      "conditions": [
+        {
+          "key": "睡眠问题",
+          "op": "contains",
+          "value": "多梦",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "环境因素",
+          "op": "contains",
+          "value": "噪音干扰",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "环境噪音微觉醒致多梦浅睡",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:环境噪音微觉醒致多梦浅睡",
+          "value": "环境噪音微觉醒致多梦浅睡",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#SL-22",
+          "value": "夜间持续间歇噪音不会每次让人完全醒来，但会不断打断深睡眠、使人停留在 REM 多梦期：尝试降噪耳塞或 40dB 稳定粉红噪音掩蔽突发性声响。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.87,
+      "priority": 24,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "SL-22",
+        "标准方案"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "SL-23",
+      "name": "卧床过久低睡眠效率校正",
+      "conditions": [
+        {
+          "key": "卧床时长",
+          "op": ">=",
+          "value": 9,
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "睡眠问题",
+          "op": "contains",
+          "value": "频繁夜醒",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "过度卧床稀释睡眠驱动力（CBT-I刺激控制）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:过度卧床稀释睡眠驱动力（CBT-I刺激控制）",
+          "value": "过度卧床稀释睡眠驱动力（CBT-I刺激控制）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#SL-23",
+          "value": "卧床超过 9 小时但依然醒来疲惫或夜醒，反而破坏床与快速入睡的条件反射：采用认知行为疗法（CBT-I）固定起床时间，躺下超过 20 分钟睡不着即离床去微光区看书。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.89,
+      "priority": 26,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "进阶方案",
+        "SL-23"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "SL-24",
+      "name": "高压早醒抑郁情绪筛查提醒",
+      "conditions": [
+        {
+          "key": "睡眠问题",
+          "op": "contains",
+          "value": "早醒",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "压力水平",
+          "op": "==",
+          "value": "高",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "持续压力伴凌晨早醒情绪状态评估",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:持续压力伴凌晨早醒情绪状态评估",
+          "value": "持续压力伴凌晨早醒情绪状态评估",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#SL-24",
+          "value": "高压力下反复较平时提前 2 小时以上早醒且难再入睡，提示皮质醇节律前移或伴情绪耗竭：记录 2 周睡眠与情绪日记，若伴持续兴趣减退建议心理/睡眠门诊评估。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.91,
+      "priority": 27,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "SL-24",
+        "进阶方案"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "SL-25",
+      "name": "高剂量咖啡因叠加刷屏双重延迟",
+      "conditions": [
+        {
+          "key": "诊断:睡前刷屏致褪黑素分泌受抑",
+          "op": "==",
+          "value": "睡前刷屏致褪黑素分泌受抑",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "咖啡杯数",
+          "op": ">=",
+          "value": 3,
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "蓝光抑褪黑素叠加高咖啡因双通道失眠",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:蓝光抑褪黑素叠加高咖啡因双通道失眠",
+          "value": "蓝光抑褪黑素叠加高咖啡因双通道失眠",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#SL-25",
+          "value": "【二阶推导】睡前刷屏抑制褪黑素分泌同时又摄入多杯咖啡因拮抗腺苷睡意，两条独立睡眠开关同时被卡死：实行「14:00 后零咖啡因 + 22:30 手机放客厅充电」双戒断两周。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.94,
+      "priority": 31,
+      "description": "二阶推理",
+      "enabled": true,
+      "tags": [
+        "进阶方案",
+        "SL-25"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "SL-26",
+      "name": "疑似OSA打鼾伴晨起头痛专病就诊",
+      "conditions": [
+        {
+          "key": "诊断:打鼾憋醒伴日间嗜睡（OSA 风险）",
+          "op": "==",
+          "value": "打鼾憋醒伴日间嗜睡（OSA 风险）",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "日间状态",
+          "op": "contains",
+          "value": "晨起头痛",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "阻塞性睡眠呼吸暂停(OSA)伴高碳酸血症预警",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:阻塞性睡眠呼吸暂停(OSA)伴高碳酸血症预警",
+          "value": "阻塞性睡眠呼吸暂停(OSA)伴高碳酸血症预警",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#SL-26",
+          "value": "【三阶推导】在已高度疑似打鼾憋醒型睡眠呼吸暂停（OSA）基础上再出现晨起头痛，强烈提示夜间反复低通气导致二氧化碳潴留与缺氧：切勿仅靠安眠药或调整枕头拖延，尽快至医院睡眠医学中心行多导睡眠监测（PSG）。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.95,
+      "priority": 35,
+      "description": "三阶推理",
+      "enabled": true,
+      "tags": [
+        "SL-26",
+        "进阶方案"
       ],
       "fire_count": 0
     },

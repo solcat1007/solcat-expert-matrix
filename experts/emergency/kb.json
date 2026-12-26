@@ -1228,6 +1228,240 @@
       "fire_count": 0
     },
     {
+      "id": "EM-28",
+      "name": "割伤伴急救包现场处置",
+      "conditions": [
+        {
+          "key": "紧急情况类型",
+          "op": "==",
+          "value": "割伤",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "出血情况",
+          "op": "==",
+          "value": "少量",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "可用物资",
+          "op": "contains",
+          "value": "急救包",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "分级:轻度（碘伏消毒加压包扎）",
+          "value": "轻度（碘伏消毒加压包扎）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议·EM-28",
+          "value": "① 戴一次性手套并用生理盐水/清水冲洗伤口异物；② 用无菌纱布压迫止血后涂碘伏消毒；③ 贴无菌敷料包扎，注意破伤风免疫史与红肿化脓迹象。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.88,
+      "priority": 9,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "院前处置",
+        "急救"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "EM-29",
+      "name": "扭伤伴冰袋早期冰敷",
+      "conditions": [
+        {
+          "key": "紧急情况类型",
+          "op": "==",
+          "value": "扭伤",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "可用物资",
+          "op": "contains",
+          "value": "冰袋",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "分级:轻度（RICE 制动冷敷）",
+          "value": "轻度（RICE 制动冷敷）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议·EM-29",
+          "value": "① 立即停止活动并抬高患肢；② 用毛巾包裹冰袋间断冰敷 15–20 分钟（防冻伤）；③ 弹性绷带适度加压，48 小时内禁热敷与揉搓，若无法负重须拍片排除骨折。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.89,
+      "priority": 10,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "院前处置",
+        "急救"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "EM-30",
+      "name": "中暑清醒现场补液降温",
+      "conditions": [
+        {
+          "key": "紧急情况类型",
+          "op": "==",
+          "value": "中暑",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "意识状态",
+          "op": "in",
+          "value": [
+            "清醒"
+          ],
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "环境",
+          "op": "in",
+          "value": [
+            "户外",
+            "工厂工地"
+          ],
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "分级:中度（转移阴凉物理降温）",
+          "value": "中度（转移阴凉物理降温）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议·EM-30",
+          "value": "① 迅速转移至阴凉通风处平卧解开领口；② 湿毛巾冷敷颈部/腋下/腹股沟大血管处；③ 意识清醒可小口饮用淡盐水或口服补液盐；④ 体温持续不降或意识模糊立即拨打 120。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.91,
+      "priority": 12,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "院前处置",
+        "急救"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "EM-31",
+      "name": "大出血叠加纱布应急止血",
+      "conditions": [
+        {
+          "key": "分级:紧急（立即压迫止血并拨打 120）",
+          "op": "==",
+          "value": "紧急（立即压迫止血并拨打 120）",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "可用物资",
+          "op": "contains",
+          "value": "纱布",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "分级:危急（双层纱布持续加压止血）",
+          "value": "危急（双层纱布持续加压止血）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议·EM-31",
+          "value": "【二阶推导】在已确认大量出血并拨打 120 前提下，立即叠放厚纱布直接按压出血点并保持持续垂直加压；若纱布渗透切勿揭开原纱布，直接在上方叠加新纱布继续压迫并抬高伤肢。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.96,
+      "priority": 19,
+      "description": "二阶推理",
+      "enabled": true,
+      "tags": [
+        "院前处置",
+        "急救"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "EM-32",
+      "name": "无呼吸昏迷协同取用AED",
+      "conditions": [
+        {
+          "key": "分级:危急（立即 CPR + 120）",
+          "op": "==",
+          "value": "危急（立即 CPR + 120）",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "可用物资",
+          "op": "contains",
+          "value": "AED",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "分级:危急（黄金4分钟CPR+AED除颤）",
+          "value": "危急（黄金4分钟CPR+AED除颤）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议·EM-32",
+          "value": "【三阶推导】呼吸停止且现场可取 AED 时，一人不间断执行 100–120 次/分胸外按压，另一人立即开机贴片并按语音提示分析除颤，最大限度缩短无灌注中断时间。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.98,
+      "priority": 21,
+      "description": "三阶推理",
+      "enabled": true,
+      "tags": [
+        "院前处置",
+        "急救"
+      ],
+      "fire_count": 0
+    },
+    {
       "id": "EM-EGG-01",
       "name": "【隐藏】SOLCAT 急救侠 · 黄金四分钟",
       "conditions": [
