@@ -4,8 +4,8 @@
   "matrix_repo": "solcat-expert-matrix",
   "shared_engine_md5": "ae204bb4c610a4d6d6c82f3b742c7f1c",
   "expert_count": 41,
-  "total_rules": 1061,
-  "total_cases": 250000,
+  "total_rules": 1101,
+  "total_cases": 288400,
   "stage_ladder": [
     3600,
     10000,
@@ -121,8 +121,8 @@
       "name": "烘焙翻车诊断专家系统",
       "description": "基于 MYCIN 置信度的烘焙翻车归因推理 · 22 条产生式规则",
       "domain": "food",
-      "rules": 22,
-      "cases_total": 3600,
+      "rules": 27,
+      "cases_total": 10000,
       "shards": {},
       "engine_md5": "ae204bb4c610a4d6d6c82f3b742c7f1c",
       "files": {
@@ -131,8 +131,8 @@
           "sha256": "856d3fdd756775132bb6e1d2eb1661655915aee74acafceb3dddc731017e2b2d"
         },
         "cases.json": {
-          "size": 2040357,
-          "sha256": "22e4a7f8b6547f2fd18a42d409b0e00d76a9d9893bddc048c506477b9888818e"
+          "size": 5916228,
+          "sha256": "95d384b8b8a9a7d780450261ca551b38915d3f0e14972f160d010233bb7a7166"
         },
         "cli.py": {
           "size": 2480,
@@ -147,20 +147,20 @@
           "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
         },
         "kb.json": {
-          "size": 33608,
-          "sha256": "c07b80833f20f7cf8ce0abd7b36836854b9b96fa58e11c6ab6283cf6d13d1760"
+          "size": 41227,
+          "sha256": "2286dbadea4bc94e070d0eb58e72891a5af7a2028e34e60e90bc9849dba6d8de"
         },
         "kb.py": {
-          "size": 14446,
-          "sha256": "964c1939a32831582ce54541009415c15c8e14f7643b2c11bca2b3a0783705c6"
+          "size": 16835,
+          "sha256": "0b6075ab05359fd750aa829193379063aa4789acb5419b0991caf0421ab616eb"
         },
         "LICENSE": {
           "size": 1077,
           "sha256": "f262d631b80b7e3ece8b07dec3022b923ac4e9fbee59b556527a5a0f8906e1db"
         },
         "README.md": {
-          "size": 3328,
-          "sha256": "7055eec8065bb93a92c022e771d59851e84e8eb2c56c8c2d228d61a532516994"
+          "size": 3332,
+          "sha256": "f4e56abc24fcbf00e39313ff74da5b3c2206e4a93c359bbf52e46702bcb0e7f3"
         }
       }
     },
@@ -170,7 +170,7 @@
       "name": "精酿啤酒品鉴诊断专家系统",
       "description": "基于 MYCIN 置信度的风格与风味研判 · 22 条产生式规则",
       "domain": "food",
-      "rules": 22,
+      "rules": 27,
       "cases_total": 10000,
       "shards": {},
       "engine_md5": "ae204bb4c610a4d6d6c82f3b742c7f1c",
@@ -180,8 +180,8 @@
           "sha256": "856d3fdd756775132bb6e1d2eb1661655915aee74acafceb3dddc731017e2b2d"
         },
         "cases.json": {
-          "size": 6348365,
-          "sha256": "0772b56037b66d309f34796ed5e155cdc8348d9821f3832d30f498f95d16949d"
+          "size": 6129573,
+          "sha256": "43bb26da7ee549877d63299de4b6e245074860f537fa5d591de64d40ef3a48a4"
         },
         "cli.py": {
           "size": 2552,
@@ -196,12 +196,12 @@
           "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
         },
         "kb.json": {
-          "size": 34936,
-          "sha256": "80844f39ce6183cff4dceae7011f6a4f007c6f64e60b421c0ee7b10c039197cf"
+          "size": 42463,
+          "sha256": "e9019cd1ca4f1e6f24400ce211300d512d0d559745085b425b5f05358bbc76e7"
         },
         "kb.py": {
-          "size": 16030,
-          "sha256": "99b23581e603e30b71f2a36956004e1eb00e52469b078340d7866eade5404f6d"
+          "size": 18384,
+          "sha256": "dabf72d20c70285736a2f2aaec7f8c53a22898cae0f79d89b7bb345aa3d23ad0"
         },
         "LICENSE": {
           "size": 1077,
@@ -209,7 +209,7 @@
         },
         "README.md": {
           "size": 3491,
-          "sha256": "0d2a90c0ad4049dca7835d28a8f68ffcbfc5118c7f47e617fa53c86e6dc015b0"
+          "sha256": "7953e61bd4f7b7bde1452c0b80d016307381b3f2fd3ff32394ae92e4e820b8a2"
         }
       }
     },
@@ -415,8 +415,8 @@
       "name": "智能菜谱搭配专家系统",
       "description": "根据手头食材、口味、场景与忌口，用 CF 不确定性推理推荐菜谱 —— 仅供参考，祝你吃得开心",
       "domain": "food",
-      "rules": 28,
-      "cases_total": 3600,
+      "rules": 33,
+      "cases_total": 10000,
       "shards": {},
       "engine_md5": "ae204bb4c610a4d6d6c82f3b742c7f1c",
       "files": {
@@ -425,8 +425,8 @@
           "sha256": "856d3fdd756775132bb6e1d2eb1661655915aee74acafceb3dddc731017e2b2d"
         },
         "cases.json": {
-          "size": 1906145,
-          "sha256": "83aa507146b33d941f58603791c0e97de321617e98d9be30be5b3c8bc2718002"
+          "size": 5236921,
+          "sha256": "8bb690878c63ef0cb76ef95560166360826e0bbe2fedf00a99aab8e7c9a7cead"
         },
         "cli.py": {
           "size": 2651,
@@ -441,20 +441,20 @@
           "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
         },
         "kb.json": {
-          "size": 34892,
-          "sha256": "92b48e19c0ec2eb21ed1549ad4a198e9148158c33c953e45f60f1f0030f3cddc"
+          "size": 41137,
+          "sha256": "3c0df4d275cf496a769582c35888ce28de1f9b4fc68e701f453b3376924d1d0d"
         },
         "kb.py": {
-          "size": 14197,
-          "sha256": "9c0a756c24a89f7fc629560edb9313e755716ecbc44ea0cc25c9dee5fc6534f6"
+          "size": 16219,
+          "sha256": "e03114033f62750d04a3b1e4060b808a7bf14111167dbdb0a3bdbd5d97b716cc"
         },
         "LICENSE": {
           "size": 1063,
           "sha256": "d4f60140f4b5dbb2d90a9c03ef3e7c0814defb3e0f68d555579591db7cf9c36e"
         },
         "README.md": {
-          "size": 3557,
-          "sha256": "03459cd4eba481f52e1b9fb54aadab8e828948462c142cf94b17b72d0049c47b"
+          "size": 3795,
+          "sha256": "81803794103cad5f1fda9eb2f32d1e1e3929d922083e0d6f386a3b7f1acf2d6b"
         }
       }
     },
@@ -517,8 +517,8 @@
       "name": "鸡尾酒调制与配方诊断专家系统",
       "description": "基于 MYCIN 置信度的鸡尾酒调制研判 · 22 条产生式规则",
       "domain": "food",
-      "rules": 22,
-      "cases_total": 3600,
+      "rules": 27,
+      "cases_total": 10000,
       "shards": {},
       "engine_md5": "ae204bb4c610a4d6d6c82f3b742c7f1c",
       "files": {
@@ -527,8 +527,8 @@
           "sha256": "856d3fdd756775132bb6e1d2eb1661655915aee74acafceb3dddc731017e2b2d"
         },
         "cases.json": {
-          "size": 2341143,
-          "sha256": "bab5ea432b841dfa37a4a5063a9709bead488ceb461eceb825e74079c7f985e3"
+          "size": 6325091,
+          "sha256": "eaa4d1709f586e0af5dada25a001564ec61b8440d873a8b3c9580b511790c76c"
         },
         "cli.py": {
           "size": 2549,
@@ -543,20 +543,20 @@
           "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
         },
         "kb.json": {
-          "size": 35210,
-          "sha256": "5b152cbc18d6824864865963b0d4220c410491d236e04fa073fdfe80dc9f2426"
+          "size": 42671,
+          "sha256": "c4f37d3761393d65406f60069b14aa02df36cea1d4d7124f29cb7f469a54ba28"
         },
         "kb.py": {
-          "size": 16317,
-          "sha256": "234a038dd43fff67c22569c5b827313e4178dcb66579f4733a6d374e96cf4695"
+          "size": 18635,
+          "sha256": "270fe884cd5b1c897cd4d28af1b028ae9e384840f198ff79411699c6acb8ba49"
         },
         "LICENSE": {
           "size": 1077,
           "sha256": "f262d631b80b7e3ece8b07dec3022b923ac4e9fbee59b556527a5a0f8906e1db"
         },
         "README.md": {
-          "size": 3343,
-          "sha256": "eeba58328326eb2d8c69b2890e74142348d6f4cd67242a07dfc7592e4ea82d8a"
+          "size": 3347,
+          "sha256": "f2fd924de982e09f47ec167669117346bdcbfebae233f88fa4a27c928dfda1e8"
         }
       }
     },
@@ -566,7 +566,7 @@
       "name": "咖啡冲煮诊断专家系统",
       "description": "基于 MYCIN 置信度的冲煮参数推理 · 26 条产生式规则",
       "domain": "food",
-      "rules": 26,
+      "rules": 31,
       "cases_total": 10000,
       "shards": {},
       "engine_md5": "ae204bb4c610a4d6d6c82f3b742c7f1c",
@@ -576,8 +576,8 @@
           "sha256": "856d3fdd756775132bb6e1d2eb1661655915aee74acafceb3dddc731017e2b2d"
         },
         "cases.json": {
-          "size": 4708429,
-          "sha256": "7fe1bf435462d38b70db5262b812f9c5416251cc48fa8627f15dae96a44d3ef5"
+          "size": 4948504,
+          "sha256": "a16e6c6ce2c4429b65d0d114f7b43886417489f53523729a3e82499d6348181e"
         },
         "cli.py": {
           "size": 2482,
@@ -592,20 +592,20 @@
           "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
         },
         "kb.json": {
-          "size": 34327,
-          "sha256": "bbba8b6315c607baf0a63f81f92b208e11a13fecb503f474bf15914c6b34882a"
+          "size": 41679,
+          "sha256": "c031d253af4b3ba21497b2ee69fa10c44f1462e12853f0c50081c3030f4970c6"
         },
         "kb.py": {
-          "size": 14387,
-          "sha256": "53a83419f42977b9af1216b606cd1aa9ca3473f5d643a698e16b1f5dbd1d09b3"
+          "size": 16667,
+          "sha256": "ea71fc7e01c40c1bdc8aaa23922224f3fd79cca5651feaf846a30abccc2492bf"
         },
         "LICENSE": {
           "size": 1077,
           "sha256": "f262d631b80b7e3ece8b07dec3022b923ac4e9fbee59b556527a5a0f8906e1db"
         },
         "README.md": {
-          "size": 4441,
-          "sha256": "0457d53a948d36f856c1dbaa0f9a858bb6e7e6d5931736fe49a0d6641b2aaf65"
+          "size": 4800,
+          "sha256": "5fef113bb768c4c9b7d65fcfaf755a29ffcbb36f81ba277e4cc6d62832d2ffbc"
         }
       }
     },
@@ -1350,8 +1350,8 @@
       "name": "香水选香与香调诊断专家系统",
       "description": "基于 MYCIN 置信度的选香与香调研判 · 22 条产生式规则",
       "domain": "food",
-      "rules": 22,
-      "cases_total": 3600,
+      "rules": 27,
+      "cases_total": 10000,
       "shards": {},
       "engine_md5": "ae204bb4c610a4d6d6c82f3b742c7f1c",
       "files": {
@@ -1360,8 +1360,8 @@
           "sha256": "856d3fdd756775132bb6e1d2eb1661655915aee74acafceb3dddc731017e2b2d"
         },
         "cases.json": {
-          "size": 2095733,
-          "sha256": "c4703d76fa91212855bfb621a581295eabfab496f84e3880d04511c0068117d3"
+          "size": 5699317,
+          "sha256": "b453bbc75529c9de27304f1a376b4ecd911cfeb5f615d24b5dbd79223ffbc92a"
         },
         "cli.py": {
           "size": 2570,
@@ -1376,20 +1376,20 @@
           "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
         },
         "kb.json": {
-          "size": 33383,
-          "sha256": "bf061dc23f739a3ac45d7bb2f5c6c2aa0184d23a2566ebae2a035b293d601cf5"
+          "size": 40756,
+          "sha256": "a7d1d87e0ab2cf16596c6d69d973c0d9745232c827910632a494bc9c7342b9f4"
         },
         "kb.py": {
-          "size": 15057,
-          "sha256": "7705bf0b733bbd273c7aaed3b3127690ac56396ad8d0987ed102e4acd7611f75"
+          "size": 17311,
+          "sha256": "4ce34c4b6114f144860d460a63530e1396279ca9b1ebb6d83376e04db995f62d"
         },
         "LICENSE": {
           "size": 1077,
           "sha256": "f262d631b80b7e3ece8b07dec3022b923ac4e9fbee59b556527a5a0f8906e1db"
         },
         "README.md": {
-          "size": 3426,
-          "sha256": "3e8278e3db3f1220091f82cb5be7bf5bdb3b705a434f3b8743f2b09f5187e201"
+          "size": 3430,
+          "sha256": "cd7010f71654e79e5fc065128cf80982d929a0b915300a39ddbd2e0906452777"
         }
       }
     },
@@ -1840,8 +1840,8 @@
       "name": "茶叶冲泡诊断专家系统",
       "description": "基于 MYCIN 置信度的冲泡参数推理 · 26 条产生式规则",
       "domain": "food",
-      "rules": 26,
-      "cases_total": 3600,
+      "rules": 31,
+      "cases_total": 10000,
       "shards": {},
       "engine_md5": "ae204bb4c610a4d6d6c82f3b742c7f1c",
       "files": {
@@ -1850,8 +1850,8 @@
           "sha256": "856d3fdd756775132bb6e1d2eb1661655915aee74acafceb3dddc731017e2b2d"
         },
         "cases.json": {
-          "size": 1671790,
-          "sha256": "d1de5c9d3fe2fc899aaf7961c9dd9d731beba32e089f126744b22103b63278ff"
+          "size": 4843859,
+          "sha256": "d7d90f3b8c573f1e4e451448005288c8cf0be38a6a595d2dacdf586578eb1653"
         },
         "cli.py": {
           "size": 2480,
@@ -1866,20 +1866,20 @@
           "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
         },
         "kb.json": {
-          "size": 34128,
-          "sha256": "fc1cb1ac92bd7bfce537750e540de94c5490206bf2a17dcef3d9c126dbb32984"
+          "size": 41500,
+          "sha256": "5bc193dce6c1208bc75faa88f71262e6beeed5bdeeda4fb189ea659c82babdc3"
         },
         "kb.py": {
-          "size": 14322,
-          "sha256": "d3a582b90f4356451688eec2f33b97f1e4de81a5fbe6e5ee891bffff5d46d7b2"
+          "size": 16574,
+          "sha256": "e2a3890affe627a8c6e387f6e3f0627cd8706b3dee0360b298b2c13ffa45e1d3"
         },
         "LICENSE": {
           "size": 1077,
           "sha256": "f262d631b80b7e3ece8b07dec3022b923ac4e9fbee59b556527a5a0f8906e1db"
         },
         "README.md": {
-          "size": 4179,
-          "sha256": "acb80e936e0a30f8cf83b1da54b996f731f4b6d2c3ada6ac3c59829ff2964fdf"
+          "size": 4565,
+          "sha256": "704991c0f7e7d9d54285920614882a4e4a669458e6e034bd92958b41f8cf74b8"
         }
       }
     },
@@ -1987,8 +1987,8 @@
       "name": "葡萄酒品鉴与侍酒诊断专家系统",
       "description": "基于 MYCIN 置信度的葡萄酒品鉴研判 · 22 条产生式规则",
       "domain": "food",
-      "rules": 22,
-      "cases_total": 3600,
+      "rules": 27,
+      "cases_total": 10000,
       "shards": {},
       "engine_md5": "ae204bb4c610a4d6d6c82f3b742c7f1c",
       "files": {
@@ -1997,8 +1997,8 @@
           "sha256": "856d3fdd756775132bb6e1d2eb1661655915aee74acafceb3dddc731017e2b2d"
         },
         "cases.json": {
-          "size": 2120518,
-          "sha256": "46b58f7345f9aafcf4ff6b177ff941da935f6c34323b940172d105d56220ab3d"
+          "size": 6164453,
+          "sha256": "223fe192f12fb36a1749ff74d93bd6b3bc070907a0bd29f162f26cb86f6df135"
         },
         "cli.py": {
           "size": 2543,
@@ -2013,20 +2013,20 @@
           "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
         },
         "kb.json": {
-          "size": 34265,
-          "sha256": "d4936b6a5a7f08802e2880a7978cb9e6d2abe030ff6e872c58f01c091dc28bc2"
+          "size": 42215,
+          "sha256": "d2e7147203a2f95fcf0b539a069c95d6e711f31be6440fd0757327eb03388f95"
         },
         "kb.py": {
-          "size": 15673,
-          "sha256": "f24a9921cc4f90bbf4ec005d8f2a2e2a3738df9a382c5ccbdc6680c28d8ec0da"
+          "size": 18170,
+          "sha256": "a6c1b0ec364584e4fcdd64180d460a856c2583760784c8672039cf85fe82bb7c"
         },
         "LICENSE": {
           "size": 1077,
           "sha256": "f262d631b80b7e3ece8b07dec3022b923ac4e9fbee59b556527a5a0f8906e1db"
         },
         "README.md": {
-          "size": 3308,
-          "sha256": "6ff884fcd7f5ebb74f0994dc08af9d03de0e99dfc9616c065e8be651e42bdf1d"
+          "size": 3312,
+          "sha256": "b1762f5481c66d6be2fa15bfb0b5d7768ef266346ce3ff317e6a8135c1c1a056"
         }
       }
     }

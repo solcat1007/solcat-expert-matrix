@@ -54,8 +54,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "标准方案",
-        "CF-01"
+        "CF-01",
+        "标准方案"
       ],
       "fire_count": 0
     },
@@ -157,8 +157,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "进阶方案",
-        "CF-03"
+        "CF-03",
+        "进阶方案"
       ],
       "fire_count": 0
     },
@@ -253,8 +253,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "标准方案",
-        "CF-05"
+        "CF-05",
+        "标准方案"
       ],
       "fire_count": 0
     },
@@ -349,8 +349,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "CF-07",
-        "标准方案"
+        "标准方案",
+        "CF-07"
       ],
       "fire_count": 0
     },
@@ -548,8 +548,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "标准方案",
-        "CF-11"
+        "CF-11",
+        "标准方案"
       ],
       "fire_count": 0
     },
@@ -658,8 +658,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "进阶方案",
-        "CF-13"
+        "CF-13",
+        "进阶方案"
       ],
       "fire_count": 0
     },
@@ -754,8 +754,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "快速建议",
-        "CF-15"
+        "CF-15",
+        "快速建议"
       ],
       "fire_count": 0
     },
@@ -946,8 +946,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "CF-19",
-        "快速建议"
+        "快速建议",
+        "CF-19"
       ],
       "fire_count": 0
     },
@@ -1049,8 +1049,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "进阶方案",
-        "CF-21"
+        "CF-21",
+        "进阶方案"
       ],
       "fire_count": 0
     },
@@ -1104,8 +1104,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "进阶方案",
-        "CF-22"
+        "CF-22",
+        "进阶方案"
       ],
       "fire_count": 0
     },
@@ -1214,8 +1214,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "CF-24",
-        "标准方案"
+        "标准方案",
+        "CF-24"
       ],
       "fire_count": 0
     },
@@ -1264,6 +1264,281 @@
       "tags": [
         "CF-25",
         "快速建议"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "CF-26",
+      "name": "爱乐压便携细粉控时",
+      "conditions": [
+        {
+          "key": "器具",
+          "op": "contains",
+          "value": "爱乐压",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "研磨",
+          "op": "==",
+          "value": "中细",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "爱乐压倒置浸泡参数推荐",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:爱乐压倒置浸泡参数推荐",
+          "value": "爱乐压倒置浸泡参数推荐",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "快速建议",
+          "cf": 0.82,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#CF-26",
+          "value": "爱乐压推荐粉水比 1:15、中细研磨、水温 90℃，采用倒置法注入热水搅拌 5 圈，1 分 30 秒后平稳下压 30 秒完成，兼具手冲干净度与醇厚度。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.87,
+      "priority": 24,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "快速建议",
+        "CF-26"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "CF-27",
+      "name": "冷萃长浸泡粗研磨防木味",
+      "conditions": [
+        {
+          "key": "器具",
+          "op": "contains",
+          "value": "冷萃",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "研磨",
+          "op": "==",
+          "value": "粗",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "冷萃粗研磨防苦涩木质杂味",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:冷萃粗研磨防苦涩木质杂味",
+          "value": "冷萃粗研磨防苦涩木质杂味",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#CF-27",
+          "value": "冷萃浸泡长达 10–14 小时，务必选用粗研磨（海盐粒大小）与 1:10–1:12 浓缩粉水比冷藏萃取，过滤后按口味加冰水或鲜奶稀释。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.89,
+      "priority": 25,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "CF-27",
+        "标准方案"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "CF-28",
+      "name": "深烘法压壶温和低苦参数",
+      "conditions": [
+        {
+          "key": "器具",
+          "op": "contains",
+          "value": "法压壶",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "烘焙",
+          "op": "contains",
+          "value": "深烘",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "深烘法压低水温防过萃焦苦",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:深烘法压低水温防过萃焦苦",
+          "value": "深烘法压低水温防过萃焦苦",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#CF-28",
+          "value": "深烘豆多孔易萃取，法压壶使用时水温降至 85–88℃、粗研磨、总浸泡 3 分 30 秒内平稳压下滤网并立即倒出全部咖啡液。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.88,
+      "priority": 25,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "CF-28",
+        "标准方案"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "CF-29",
+      "name": "浅烘手冲花果香参数定型",
+      "conditions": [
+        {
+          "key": "诊断:浅烘手冲方案",
+          "op": "==",
+          "value": "浅烘手冲方案",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "诊断:花果香风味",
+          "op": "==",
+          "value": "花果香风味",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "浅烘V60高甜花果香精细水粉方案",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:浅烘V60高甜花果香精细水粉方案",
+          "value": "浅烘V60高甜花果香精细水粉方案",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#CF-29",
+          "value": "【二阶推导】浅烘 V60 追求花果香时，配合 92℃ 软水、1:15 粉水比与三段式注水（闷蒸 30s + 两段中心绕圈），总时长严格卡在 2:00–2:15 即可锁定明亮酸甜。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.94,
+      "priority": 31,
+      "description": "二阶推理",
+      "enabled": true,
+      "tags": [
+        "进阶方案",
+        "CF-29"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "CF-30",
+      "name": "意式过萃叠加浓比调整",
+      "conditions": [
+        {
+          "key": "诊断:意式过萃（流速过慢）",
+          "op": "==",
+          "value": "意式过萃（流速过慢）",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "粉水比",
+          "op": "<=",
+          "value": 12,
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "意式堵粉过萃与粉液比校准",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:意式堵粉过萃与粉液比校准",
+          "value": "意式堵粉过萃与粉液比校准",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#CF-30",
+          "value": "【三阶推导】意式萃取超过 40 秒且粉水比偏浓时容易出焦苦涩尾韵：调粗研磨 1 格、粉量减 0.5g 或统一 1:2 液重比（18g 粉出 36g 液，26–30 秒）。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.92,
+      "priority": 32,
+      "description": "三阶推理",
+      "enabled": true,
+      "tags": [
+        "进阶方案",
+        "CF-30"
       ],
       "fire_count": 0
     },
@@ -1322,7 +1597,7 @@
       "fire_count": 0
     }
   ],
-  "egg": "SOLCAT-BREW-2K26",
+  "egg": "SOLCAT-ES-2K26",
   "fact_config": {
     "multi": [
       {

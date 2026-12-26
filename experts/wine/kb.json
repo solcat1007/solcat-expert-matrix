@@ -109,8 +109,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "WINE-02",
-        "进阶方案"
+        "进阶方案",
+        "WINE-02"
       ],
       "fire_count": 0
     },
@@ -212,8 +212,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "WINE-04",
-        "标准方案"
+        "标准方案",
+        "WINE-04"
       ],
       "fire_count": 0
     },
@@ -274,8 +274,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "WINE-05",
-        "标准方案"
+        "标准方案",
+        "WINE-05"
       ],
       "fire_count": 0
     },
@@ -336,8 +336,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "WINE-06",
-        "标准方案"
+        "标准方案",
+        "WINE-06"
       ],
       "fire_count": 0
     },
@@ -391,8 +391,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "WINE-07",
-        "标准方案"
+        "标准方案",
+        "WINE-07"
       ],
       "fire_count": 0
     },
@@ -556,8 +556,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "WINE-10",
-        "标准方案"
+        "标准方案",
+        "WINE-10"
       ],
       "fire_count": 0
     },
@@ -604,8 +604,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "进阶方案",
-        "WINE-11"
+        "WINE-11",
+        "进阶方案"
       ],
       "fire_count": 0
     },
@@ -652,8 +652,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "WINE-12",
-        "标准方案"
+        "标准方案",
+        "WINE-12"
       ],
       "fire_count": 0
     },
@@ -707,8 +707,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "WINE-13",
-        "快速建议"
+        "快速建议",
+        "WINE-13"
       ],
       "fire_count": 0
     },
@@ -762,8 +762,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "WINE-14",
-        "快速建议"
+        "快速建议",
+        "WINE-14"
       ],
       "fire_count": 0
     },
@@ -817,8 +817,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "WINE-15",
-        "标准方案"
+        "标准方案",
+        "WINE-15"
       ],
       "fire_count": 0
     },
@@ -865,8 +865,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "WINE-16",
-        "标准方案"
+        "标准方案",
+        "WINE-16"
       ],
       "fire_count": 0
     },
@@ -1085,8 +1085,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "WINE-20",
-        "快速建议"
+        "快速建议",
+        "WINE-20"
       ],
       "fire_count": 0
     },
@@ -1140,8 +1140,297 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "WINE-21",
-        "标准方案"
+        "标准方案",
+        "WINE-21"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "WINE-22",
+      "name": "高酸白葡配海鲜提鲜",
+      "conditions": [
+        {
+          "key": "类型",
+          "op": "contains",
+          "value": "白葡萄酒",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "场合",
+          "op": "==",
+          "value": "日常佐餐",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "温度",
+          "op": "<=",
+          "value": 12,
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "高酸白葡萄酒佐海鲜柠檬效应搭配",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:高酸白葡萄酒佐海鲜柠檬效应搭配",
+          "value": "高酸白葡萄酒佐海鲜柠檬效应搭配",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "快速建议",
+          "cf": 0.82,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#WINE-22",
+          "value": "年轻干白（如长相思、夏布利）的清爽高酸能完美替代柠檬汁去除贝类鱼鲜腥味，冰镇至 8–10℃ 佐生蚝或清蒸海鲜极佳。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.87,
+      "priority": 23,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "WINE-22",
+        "快速建议"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "WINE-23",
+      "name": "暴晒储存加速衰败警告",
+      "conditions": [
+        {
+          "key": "储存",
+          "op": "==",
+          "value": "暴晒",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "酒龄",
+          "op": "<=",
+          "value": 10,
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "紫外线与高温暴晒致酒液早衰变质",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:紫外线与高温暴晒致酒液早衰变质",
+          "value": "紫外线与高温暴晒致酒液早衰变质",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#WINE-23",
+          "value": "阳光紫外线与超过 25℃ 高温会在数周内破坏酒中花青素与果香，使瓶塞热胀冷缩渗漏氧化：立即转移至阴凉避光处，开瓶试饮确认无醋/煮熟果干味再饮用。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.94,
+      "priority": 28,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "进阶方案",
+        "WINE-23"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "WINE-24",
+      "name": "宴请红酒标准侍酒温度",
+      "conditions": [
+        {
+          "key": "类型",
+          "op": "contains",
+          "value": "红葡萄酒",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "场合",
+          "op": "==",
+          "value": "宴请",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "温度",
+          "op": ">=",
+          "value": 20,
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "正式宴请红葡萄酒适饮温区控制",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:正式宴请红葡萄酒适饮温区控制",
+          "value": "正式宴请红葡萄酒适饮温区控制",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#WINE-24",
+          "value": "正式宴请饱满红葡萄酒最佳侍酒温度在 16–18℃（略低于中国室内常温）：开瓶前入冰桶微冰 10 分钟即可让单宁紧致、果香立体。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.88,
+      "priority": 25,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "标准方案",
+        "WINE-24"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "WINE-25",
+      "name": "老酒醒酒过长香气溃散",
+      "conditions": [
+        {
+          "key": "诊断:老酒需缓慢轻柔醒酒",
+          "op": "==",
+          "value": "老酒需缓慢轻柔醒酒",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "诊断:过度醒酒导致香气消散",
+          "op": "==",
+          "value": "过度醒酒导致香气消散",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "陈年老酒过度醒酒致三类香气挥发殆尽",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:陈年老酒过度醒酒致三类香气挥发殆尽",
+          "value": "陈年老酒过度醒酒致三类香气挥发殆尽",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#WINE-25",
+          "value": "【二阶推导】10 年以上老酒单宁已随陈年自然柔化、脆弱的三类陈年香气（松露/雪松/皮革）经不起大宽口醒酒器久放：立即回瓶加塞延缓氧化，杯中轻摇现喝。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.93,
+      "priority": 31,
+      "description": "二阶推理",
+      "enabled": true,
+      "tags": [
+        "进阶方案",
+        "WINE-25"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "WINE-26",
+      "name": "高酒龄未妥善收藏衰败复核",
+      "conditions": [
+        {
+          "key": "诊断:过了适饮期的老酒",
+          "op": "==",
+          "value": "过了适饮期的老酒",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "储存",
+          "op": "==",
+          "value": "常温室内",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "高龄老酒常温储存加速适饮期结束警报",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:高龄老酒常温储存加速适饮期结束警报",
+          "value": "高龄老酒常温储存加速适饮期结束警报",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#WINE-26",
+          "value": "【三阶推导】20 年以上高酒龄酒款若在非恒温酒柜环境下长期存放，极可能已跨越适饮期峰值进入衰败阶段：开瓶前准备老酒开瓶器（Ah-So）防止脆木塞断裂，倒杯先闻辨氧化度。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.92,
+      "priority": 32,
+      "description": "三阶推理",
+      "enabled": true,
+      "tags": [
+        "WINE-26",
+        "进阶方案"
       ],
       "fire_count": 0
     },
@@ -1194,8 +1483,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "WINE-EGG",
-        "彩蛋模式"
+        "彩蛋模式",
+        "WINE-EGG"
       ],
       "fire_count": 0
     }

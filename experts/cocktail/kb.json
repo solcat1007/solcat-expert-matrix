@@ -54,8 +54,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "COCK-01",
-        "进阶方案"
+        "进阶方案",
+        "COCK-01"
       ],
       "fire_count": 0
     },
@@ -109,8 +109,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "COCK-02",
-        "进阶方案"
+        "进阶方案",
+        "COCK-02"
       ],
       "fire_count": 0
     },
@@ -219,8 +219,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "COCK-04",
-        "标准方案"
+        "标准方案",
+        "COCK-04"
       ],
       "fire_count": 0
     },
@@ -274,8 +274,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "COCK-05",
-        "进阶方案"
+        "进阶方案",
+        "COCK-05"
       ],
       "fire_count": 0
     },
@@ -322,8 +322,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "COCK-06",
-        "标准方案"
+        "标准方案",
+        "COCK-06"
       ],
       "fire_count": 0
     },
@@ -377,8 +377,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "COCK-07",
-        "标准方案"
+        "标准方案",
+        "COCK-07"
       ],
       "fire_count": 0
     },
@@ -425,8 +425,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "COCK-08",
-        "标准方案"
+        "标准方案",
+        "COCK-08"
       ],
       "fire_count": 0
     },
@@ -480,8 +480,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "COCK-09",
-        "标准方案"
+        "标准方案",
+        "COCK-09"
       ],
       "fire_count": 0
     },
@@ -535,8 +535,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "COCK-10",
-        "标准方案"
+        "标准方案",
+        "COCK-10"
       ],
       "fire_count": 0
     },
@@ -590,8 +590,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "进阶方案",
-        "COCK-11"
+        "COCK-11",
+        "进阶方案"
       ],
       "fire_count": 0
     },
@@ -645,8 +645,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "标准方案",
-        "COCK-12"
+        "COCK-12",
+        "标准方案"
       ],
       "fire_count": 0
     },
@@ -762,8 +762,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "COCK-14",
-        "标准方案"
+        "标准方案",
+        "COCK-14"
       ],
       "fire_count": 0
     },
@@ -817,8 +817,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "COCK-15",
-        "标准方案"
+        "标准方案",
+        "COCK-15"
       ],
       "fire_count": 0
     },
@@ -927,8 +927,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "COCK-17",
-        "快速建议"
+        "快速建议",
+        "COCK-17"
       ],
       "fire_count": 0
     },
@@ -982,8 +982,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "COCK-18",
-        "快速建议"
+        "快速建议",
+        "COCK-18"
       ],
       "fire_count": 0
     },
@@ -1092,8 +1092,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "COCK-20",
-        "标准方案"
+        "标准方案",
+        "COCK-20"
       ],
       "fire_count": 0
     },
@@ -1153,6 +1153,281 @@
       "fire_count": 0
     },
     {
+      "id": "COCK-22",
+      "name": "高球气泡逃逸修正",
+      "conditions": [
+        {
+          "key": "杯型",
+          "op": "==",
+          "value": "高球杯",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "现象",
+          "op": "contains",
+          "value": "口感寡淡",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "直调搅拌过度致高球气泡流失",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:直调搅拌过度致高球气泡流失",
+          "value": "直调搅拌过度致高球气泡流失",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "快速建议",
+          "cf": 0.82,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#COCK-22",
+          "value": "高球杯苏打水/汤力水注入后只用吧勺自杯底轻提 1–2 次即可：过度搅拌会瞬间驱散二氧化碳并降低冰块持久度。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.87,
+      "priority": 23,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "快速建议",
+        "COCK-22"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "COCK-23",
+      "name": "柯林杯长饮酸甜平衡",
+      "conditions": [
+        {
+          "key": "杯型",
+          "op": "==",
+          "value": "柯林杯",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "技法",
+          "op": "==",
+          "value": "摇和法",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "柯林长饮酸甜比例偏失调",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:柯林长饮酸甜比例偏失调",
+          "value": "柯林长饮酸甜比例偏失调",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#COCK-23",
+          "value": "金菲士/汤姆柯林斯标准黄金酸甜比为「基酒 45ml : 鲜榨柠檬汁 25ml : 糖浆 15–20ml」，摇和后加足冰补苏打水提亮尾段。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.88,
+      "priority": 24,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "COCK-23",
+        "标准方案"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "COCK-24",
+      "name": "伏特加果味低刺激聚会方案",
+      "conditions": [
+        {
+          "key": "基酒",
+          "op": "contains",
+          "value": "伏特加",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "场合",
+          "op": "==",
+          "value": "聚会畅饮",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "伏特加中性基酒压低酒精冲鼻感",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:伏特加中性基酒压低酒精冲鼻感",
+          "value": "伏特加中性基酒压低酒精冲鼻感",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "快速建议",
+          "cf": 0.82,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#COCK-24",
+          "value": "聚会多人偏爱易入口风格时，伏特加配鲜橙汁/蔓越莓与少许橙皮利口酒最稳妥，加入大块透明老冰延缓融水。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.85,
+      "priority": 22,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "快速建议",
+        "COCK-24"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "COCK-25",
+      "name": "未冰镇摇和伴寡淡双重失误",
+      "conditions": [
+        {
+          "key": "诊断:摇和时冰块不足／未充分冰镇",
+          "op": "==",
+          "value": "摇和时冰块不足／未充分冰镇",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "现象",
+          "op": "contains",
+          "value": "口感寡淡",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "冰块质量差且摇和过度导致水感失衡",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:冰块质量差且摇和过度导致水感失衡",
+          "value": "冰块质量差且摇和过度导致水感失衡",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#COCK-25",
+          "value": "【二阶推导】已判定摇和未充分降温且口感寡淡，根源往往是用碎冰/小冰块摇和：小冰表面积大融水快，改用大颗实心冰块大力快速摇和 10–12 秒即止。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.92,
+      "priority": 31,
+      "description": "二阶推理",
+      "enabled": true,
+      "tags": [
+        "COCK-25",
+        "进阶方案"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "COCK-26",
+      "name": "餐前偏甜叠加酸度过高校正",
+      "conditions": [
+        {
+          "key": "诊断:餐前酒应偏干，甜度过高",
+          "op": "==",
+          "value": "餐前酒应偏干，甜度过高",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "酸度",
+          "op": ">=",
+          "value": 25,
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "餐前开胃酒糖酸双高掩盖基酒风味",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:餐前开胃酒糖酸双高掩盖基酒风味",
+          "value": "餐前开胃酒糖酸双高掩盖基酒风味",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#COCK-26",
+          "value": "【三阶推导】餐前酒糖浆与酸性果汁双双过量会做成「高酒精度果汁」，完全失去开胃干爽感：下杯尝试经典干马天尼或内格罗尼思路，糖浆减半改用苦艾酒平衡。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.9,
+      "priority": 32,
+      "description": "三阶推理",
+      "enabled": true,
+      "tags": [
+        "COCK-26",
+        "进阶方案"
+      ],
+      "fire_count": 0
+    },
+    {
       "id": "COCK-EGG",
       "name": "SOLCAT 酒吧master（彩蛋）",
       "conditions": [
@@ -1201,8 +1476,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "彩蛋模式",
-        "COCK-EGG"
+        "COCK-EGG",
+        "彩蛋模式"
       ],
       "fire_count": 0
     }

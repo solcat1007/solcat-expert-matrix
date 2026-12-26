@@ -219,8 +219,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "进阶方案",
-        "TE-04"
+        "TE-04",
+        "进阶方案"
       ],
       "fire_count": 0
     },
@@ -267,8 +267,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "TE-05",
-        "标准方案"
+        "标准方案",
+        "TE-05"
       ],
       "fire_count": 0
     },
@@ -315,8 +315,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "TE-06",
-        "标准方案"
+        "标准方案",
+        "TE-06"
       ],
       "fire_count": 0
     },
@@ -363,8 +363,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "TE-07",
-        "快速建议"
+        "快速建议",
+        "TE-07"
       ],
       "fire_count": 0
     },
@@ -411,8 +411,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "TE-08",
-        "标准方案"
+        "标准方案",
+        "TE-08"
       ],
       "fire_count": 0
     },
@@ -459,8 +459,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "快速建议",
-        "TE-09"
+        "TE-09",
+        "快速建议"
       ],
       "fire_count": 0
     },
@@ -507,8 +507,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "标准方案",
-        "TE-10"
+        "TE-10",
+        "标准方案"
       ],
       "fire_count": 0
     },
@@ -555,8 +555,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "标准方案",
-        "TE-11"
+        "TE-11",
+        "标准方案"
       ],
       "fire_count": 0
     },
@@ -603,8 +603,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "快速建议",
-        "TE-12"
+        "TE-12",
+        "快速建议"
       ],
       "fire_count": 0
     },
@@ -850,8 +850,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "TE-17",
-        "标准方案"
+        "标准方案",
+        "TE-17"
       ],
       "fire_count": 0
     },
@@ -946,8 +946,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "快速建议",
-        "TE-19"
+        "TE-19",
+        "快速建议"
       ],
       "fire_count": 0
     },
@@ -1097,8 +1097,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "进阶方案",
-        "TE-22"
+        "TE-22",
+        "进阶方案"
       ],
       "fire_count": 0
     },
@@ -1152,8 +1152,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "TE-23",
-        "进阶方案"
+        "进阶方案",
+        "TE-23"
       ],
       "fire_count": 0
     },
@@ -1207,8 +1207,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "TE-24",
-        "标准方案"
+        "标准方案",
+        "TE-24"
       ],
       "fire_count": 0
     },
@@ -1262,8 +1262,283 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "进阶方案",
-        "TE-25"
+        "TE-25",
+        "进阶方案"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "TE-26",
+      "name": "白茶冷泡清甜不涩",
+      "conditions": [
+        {
+          "key": "茶类",
+          "op": "contains",
+          "value": "白茶",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "口味",
+          "op": "contains",
+          "value": "清淡鲜爽",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "白茶冷泡低咖啡因甘甜茶汤",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:白茶冷泡低咖啡因甘甜茶汤",
+          "value": "白茶冷泡低咖啡因甘甜茶汤",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "快速建议",
+          "cf": 0.82,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#TE-26",
+          "value": "夏季或怕失眠时可将白毫银针/白牡丹按 1:80 投入冷水壶冷藏 4–6 小时，冷泡几乎不浸出苦涩茶多酚，氨基酸鲜甜感突出。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.87,
+      "priority": 24,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "TE-26",
+        "快速建议"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "TE-27",
+      "name": "花茶闷泡失鲜防苦",
+      "conditions": [
+        {
+          "key": "茶类",
+          "op": "contains",
+          "value": "花茶",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "浸泡时间",
+          "op": ">=",
+          "value": 60,
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "茉莉花茶防高温久闷熟汤味",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:茉莉花茶防高温久闷熟汤味",
+          "value": "茉莉花茶防高温久闷熟汤味",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "快速建议",
+          "cf": 0.82,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#TE-27",
+          "value": "茉莉花茶本质以绿茶为茶坯，沸水加盖久闷容易出现「熟汤味」：用 85–90℃ 水、开放式玻璃杯或盖碗不盖闷，30 秒内出汤留鲜花香。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.86,
+      "priority": 24,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "快速建议",
+        "TE-27"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "TE-28",
+      "name": "乌龙浓比高冲激香",
+      "conditions": [
+        {
+          "key": "茶类",
+          "op": "contains",
+          "value": "乌龙茶",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "茶水比",
+          "op": "==",
+          "value": "1:20",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "乌龙茶1:20高投茶快出汤功夫泡",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:乌龙茶1:20高投茶快出汤功夫泡",
+          "value": "乌龙茶1:20高投茶快出汤功夫泡",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#TE-28",
+          "value": "1:20 高投茶量配合 95–100℃ 沸水高冲入盖碗，前 3 泡 5–10 秒快出汤不留根，可充分激发岩茶岩韵与铁观音高扬兰花香。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.9,
+      "priority": 26,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "TE-28",
+        "标准方案"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "TE-29",
+      "name": "乌龙盖碗功夫标准链路",
+      "conditions": [
+        {
+          "key": "诊断:乌龙茶冲泡",
+          "op": "==",
+          "value": "乌龙茶冲泡",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "诊断:盖碗技巧",
+          "op": "==",
+          "value": "盖碗技巧",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "乌龙茶醒茶-盖碗快出汤全链路流程",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:乌龙茶醒茶-盖碗快出汤全链路流程",
+          "value": "乌龙茶醒茶-盖碗快出汤全链路流程",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#TE-29",
+          "value": "【二阶推导】乌龙茶盖碗冲泡应先用沸水快速润茶醒茶 3 秒倒掉（不饮），待条索微舒展后再按首泡 8 秒、二泡 5 秒节奏快出汤。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.92,
+      "priority": 31,
+      "description": "二阶推理",
+      "enabled": true,
+      "tags": [
+        "TE-29",
+        "进阶方案"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "TE-30",
+      "name": "绿茶沸水叠加久闷双修正",
+      "conditions": [
+        {
+          "key": "诊断:水温修正",
+          "op": "==",
+          "value": "水温修正",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "诊断:浸泡控制",
+          "op": "==",
+          "value": "浸泡控制",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "绿茶高温久闷苦涩烫熟双重挽救方案",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:绿茶高温久闷苦涩烫熟双重挽救方案",
+          "value": "绿茶高温久闷苦涩烫熟双重挽救方案",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#TE-30",
+          "value": "【三阶推导】绿茶既用了 100℃ 沸水又浸泡过长，茶多酚与咖啡碱过量析出必定极苦涩：立即全部沥出茶汤，改用冷凉山泉水兑淡降涩，下泡待水温降至 80–85℃ 后低斟快出。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.93,
+      "priority": 32,
+      "description": "三阶推理",
+      "enabled": true,
+      "tags": [
+        "TE-30",
+        "进阶方案"
       ],
       "fire_count": 0
     },
@@ -1322,7 +1597,7 @@
       "fire_count": 0
     }
   ],
-  "egg": "SOLCAT-TEA-2K26",
+  "egg": "SOLCAT-ES-2K26",
   "fact_config": {
     "multi": [
       {

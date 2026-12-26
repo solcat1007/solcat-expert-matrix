@@ -2,8 +2,8 @@
 
 [![CI](https://github.com/solcat1007/solcat-expert-matrix/actions/workflows/ci.yml/badge.svg)](https://github.com/solcat1007/solcat-expert-matrix/actions/workflows/ci.yml)
 ![Experts](https://img.shields.io/badge/experts-41-0f766e)
-![Rules](https://img.shields.io/badge/rules-1061-2563eb)
-![Cases](https://img.shields.io/badge/cases-250000-b45309)
+![Rules](https://img.shields.io/badge/rules-1101-2563eb)
+![Cases](https://img.shields.io/badge/cases-288400-b45309)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
 > **唯一权威仓库**：账号大归类后，本仓库收拢 SOLCAT 全部 **41 个领域专家系统** 的知识库、推理内核、案例资料库与命令行工具。原独立 `*-expert` 仓库已归档合并至 `experts/<slug>/` 并停止单独分发。
@@ -13,9 +13,9 @@
 | 指标 | 数值 |
 | :--- | ---: |
 | 专家系统数量 | **41** |
-| 产生式规则总数 | **1,061** |
-| 案例资料库总量 | **250,000** |
-| 已达 1 万条阶段目标 | **16 / 41**（`aquarium` / `astronomy` / `beer` / `bicycle` / `camping` / `coffee` / `dba` / `devops` / `drone` / `fishing` / `music` / `network` / `photo` / `plant` / `sleep` / `weather`） |
+| 产生式规则总数 | **1,101** |
+| 案例资料库总量 | **288,400** |
+| 已达 1 万条阶段目标 | **22 / 41**（`aquarium` / `astronomy` / `baking` / `beer` / `bicycle` / `camping` / `chef` / `cocktail` / `coffee` / `dba` / `devops` / `drone` / `fishing` / `music` / `network` / `perfume` / `photo` / `plant` / `sleep` / `tea` / `weather` / `wine`） |
 | 资料库阶梯目标 | 3,600 → 1 万 → 10 万 → 20 万 |
 | 共享推理内核 | `kernel/engine.js`（MD5 `ae204bb4c610a4d6d6c82f3b742c7f1c`） |
 
@@ -50,16 +50,16 @@ solcat-expert-matrix/
 | :--- | :--- | :--- | ---: | ---: | :--- |
 | [aquarium](experts/aquarium/) | 水族箱生态诊断专家系统 | `nature` | 27 | 10,000 | 已并入 `experts/aquarium/` |
 | [astronomy](experts/astronomy/) | 天文观测诊断专家系统 | `nature` | 31 | 10,000 | 已并入 `experts/astronomy/` |
-| [baking](experts/baking/) | 烘焙翻车诊断专家系统 | `food` | 22 | 3,600 | 已并入 `experts/baking/` |
-| [beer](experts/beer/) | 精酿啤酒品鉴诊断专家系统 | `food` | 22 | 10,000 | 已并入 `experts/beer/` |
+| [baking](experts/baking/) | 烘焙翻车诊断专家系统 | `food` | 27 | 10,000 | 已并入 `experts/baking/` |
+| [beer](experts/beer/) | 精酿啤酒品鉴诊断专家系统 | `food` | 27 | 10,000 | 已并入 `experts/beer/` |
 | [bicycle](experts/bicycle/) | 自行车故障诊断与养护专家系统 | `nature` | 28 | 10,000 | 已并入 `experts/bicycle/` |
 | [camping](experts/camping/) | 露营装备与故障研判专家系统 | `nature` | 27 | 10,000 | 已并入 `experts/camping/` |
 | [car](experts/car/) | 汽车故障诊断专家系统 | `tech` | 32 | 3,600 | 已并入 `experts/car/` |
 | [career](experts/career/) | IT 职业规划专家系统 | `tech` | 27 | 3,600 | 已并入 `experts/career/` |
-| [chef](experts/chef/) | 智能菜谱搭配专家系统 | `food` | 28 | 3,600 | 已并入 `experts/chef/` |
+| [chef](experts/chef/) | 智能菜谱搭配专家系统 | `food` | 33 | 10,000 | 已并入 `experts/chef/` |
 | [chess](experts/chess/) | 国际象棋局面诊断专家系统 | `learning` | 28 | 3,600 | 已并入 `experts/chess/` |
-| [cocktail](experts/cocktail/) | 鸡尾酒调制与配方诊断专家系统 | `food` | 22 | 3,600 | 已并入 `experts/cocktail/` |
-| [coffee](experts/coffee/) | 咖啡冲煮诊断专家系统 | `food` | 26 | 10,000 | 已并入 `experts/coffee/` |
+| [cocktail](experts/cocktail/) | 鸡尾酒调制与配方诊断专家系统 | `food` | 27 | 10,000 | 已并入 `experts/cocktail/` |
+| [coffee](experts/coffee/) | 咖啡冲煮诊断专家系统 | `food` | 31 | 10,000 | 已并入 `experts/coffee/` |
 | [dba](experts/dba/) | 数据库故障诊断专家系统 | `tech` | 26 | 10,000 | 已并入 `experts/dba/` |
 | [devops](experts/devops/) | DevOps 故障排查专家系统 | `tech` | 31 | 10,000 | 已并入 `experts/devops/` |
 | [drone](experts/drone/) | 无人机飞行与故障诊断专家系统 | `tech` | 23 | 10,000 | 已并入 `experts/drone/` |
@@ -75,7 +75,7 @@ solcat-expert-matrix/
 | [network](experts/network/) | 网络故障诊断专家系统 | `tech` | 26 | 10,000 | 已并入 `experts/network/` |
 | [nutrition](experts/nutrition/) | 营养膳食诊断专家系统 | `health` | 26 | 3,600 | 已并入 `experts/nutrition/` |
 | [pc-build](experts/pc-build/) | 电脑装机兼容性诊断专家系统 | `tech` | 22 | 3,600 | 已并入 `experts/pc-build/` |
-| [perfume](experts/perfume/) | 香水选香与香调诊断专家系统 | `food` | 22 | 3,600 | 已并入 `experts/perfume/` |
+| [perfume](experts/perfume/) | 香水选香与香调诊断专家系统 | `food` | 27 | 10,000 | 已并入 `experts/perfume/` |
 | [pet](experts/pet/) | 宠物健康问诊专家系统（猫狗） | `health` | 26 | 3,600 | 已并入 `experts/pet/` |
 | [photo](experts/photo/) | 摄影参数诊断专家系统 | `learning` | 27 | 10,000 | 已并入 `experts/photo/` |
 | [plant](experts/plant/) | 植物病虫害诊断专家系统 | `nature` | 31 | 10,000 | 已并入 `experts/plant/` |
@@ -85,10 +85,10 @@ solcat-expert-matrix/
 | [skincare](experts/skincare/) | 护肤与皮肤问题诊断专家系统 | `health` | 22 | 3,600 | 已并入 `experts/skincare/` |
 | [sleep](experts/sleep/) | 睡眠质量诊断专家系统 | `health` | 22 | 10,000 | 已并入 `experts/sleep/` |
 | [study](experts/study/) | 学习方法诊断专家系统 | `learning` | 27 | 3,600 | 已并入 `experts/study/` |
-| [tea](experts/tea/) | 茶叶冲泡诊断专家系统 | `food` | 26 | 3,600 | 已并入 `experts/tea/` |
+| [tea](experts/tea/) | 茶叶冲泡诊断专家系统 | `food` | 31 | 10,000 | 已并入 `experts/tea/` |
 | [watch](experts/watch/) | 腕表选购与养护诊断专家系统 | `tech` | 22 | 3,600 | 已并入 `experts/watch/` |
 | [weather](experts/weather/) | 天气现象研判专家系统 | `nature` | 31 | 10,000 | 已并入 `experts/weather/` |
-| [wine](experts/wine/) | 葡萄酒品鉴与侍酒诊断专家系统 | `food` | 22 | 3,600 | 已并入 `experts/wine/` |
+| [wine](experts/wine/) | 葡萄酒品鉴与侍酒诊断专家系统 | `food` | 27 | 10,000 | 已并入 `experts/wine/` |
 
 ## 快速体验与质量验收
 

@@ -109,8 +109,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "BE-02",
-        "进阶方案"
+        "进阶方案",
+        "BE-02"
       ],
       "fire_count": 0
     },
@@ -219,8 +219,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "BE-04",
-        "进阶方案"
+        "进阶方案",
+        "BE-04"
       ],
       "fire_count": 0
     },
@@ -604,8 +604,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "标准方案",
-        "BE-11"
+        "BE-11",
+        "标准方案"
       ],
       "fire_count": 0
     },
@@ -659,8 +659,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "标准方案",
-        "BE-12"
+        "BE-12",
+        "标准方案"
       ],
       "fire_count": 0
     },
@@ -714,8 +714,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "BE-13",
-        "标准方案"
+        "标准方案",
+        "BE-13"
       ],
       "fire_count": 0
     },
@@ -769,8 +769,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "BE-14",
-        "进阶方案"
+        "进阶方案",
+        "BE-14"
       ],
       "fire_count": 0
     },
@@ -824,8 +824,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "标准方案",
-        "BE-15"
+        "BE-15",
+        "标准方案"
       ],
       "fire_count": 0
     },
@@ -879,8 +879,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "BE-16",
-        "快速建议"
+        "快速建议",
+        "BE-16"
       ],
       "fire_count": 0
     },
@@ -1099,8 +1099,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "BE-20",
-        "快速建议"
+        "快速建议",
+        "BE-20"
       ],
       "fire_count": 0
     },
@@ -1160,6 +1160,281 @@
       "fire_count": 0
     },
     {
+      "id": "BE-22",
+      "name": "奶酪拼盘配比利时修道院",
+      "conditions": [
+        {
+          "key": "配餐场景",
+          "op": "contains",
+          "value": "奶酪",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "风格",
+          "op": "contains",
+          "value": "比利时",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "奶酪配餐（比利时修道院/赛松）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:奶酪配餐（比利时修道院/赛松）",
+          "value": "奶酪配餐（比利时修道院/赛松）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#BE-22",
+          "value": "高酯香与微碳酸杀口感的比利时修道院/赛松能瞬间切开陈年硬质奶酪与蓝纹奶酪的厚重油脂，推荐 8–10℃ 郁金香杯品饮。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.89,
+      "priority": 24,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "标准方案",
+        "BE-22"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "BE-23",
+      "name": "酸啤解腻聚会开胃",
+      "conditions": [
+        {
+          "key": "风格",
+          "op": "contains",
+          "value": "酸啤",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "饮用场景",
+          "op": "contains",
+          "value": "聚会",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "聚会开胃果味酸啤（Gose/柏林酸小麦）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:聚会开胃果味酸啤（Gose/柏林酸小麦）",
+          "value": "聚会开胃果味酸啤（Gose/柏林酸小麦）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "快速建议",
+          "cf": 0.82,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#BE-23",
+          "value": "酸啤低苦高爽脆酸度极适合聚会开场与油炸小食解腻：推荐百香果/树莓 Gose 或轻酒精度柏林酸小麦，冰镇至 6℃ 饮用。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.88,
+      "priority": 23,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "BE-23",
+        "快速建议"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "BE-24",
+      "name": "高预算陈年囤货桶陈优选",
+      "conditions": [
+        {
+          "key": "储存方式",
+          "op": "contains",
+          "value": "囤货陈放",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "预算",
+          "op": ">=",
+          "value": 80,
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "高预算囤货陈年（过桶世涛/大麦酒）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:高预算囤货陈年（过桶世涛/大麦酒）",
+          "value": "高预算囤货陈年（过桶世涛/大麦酒）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#BE-24",
+          "value": "高酒精度深色过桶精酿适合阴凉避光（12–15℃）直立陈放 1–3 年，酒精刺激感随时间柔化并演化出雪莉/波本与黑巧余韵。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.9,
+      "priority": 25,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "BE-24",
+        "进阶方案"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "BE-25",
+      "name": "高IBU美式IPA冷链保鲜联动",
+      "conditions": [
+        {
+          "key": "诊断:高苦度（高IBU）",
+          "op": "==",
+          "value": "高苦度（高IBU）",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "储存方式",
+          "op": "contains",
+          "value": "常温久放",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "高苦干投IPA常温氧化失香高危预警",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:高苦干投IPA常温氧化失香高危预警",
+          "value": "高苦干投IPA常温氧化失香高危预警",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#BE-25",
+          "value": "【二阶推导】美式高苦度 IPA 极依赖酒花挥发性萜烯香气，一旦常温久放就会迅速丧失热带水果香只留粗糙苦味：购买时务必看灌装日期（3 个月内最佳）并全程 4℃ 冷藏。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.94,
+      "priority": 31,
+      "description": "二阶推理",
+      "enabled": true,
+      "tags": [
+        "BE-25",
+        "进阶方案"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "BE-26",
+      "name": "陈年桶陈世涛配甜点升华",
+      "conditions": [
+        {
+          "key": "诊断:桶陈精酿（木质/酒桶香）",
+          "op": "==",
+          "value": "桶陈精酿（木质/酒桶香）",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "配餐场景",
+          "op": "contains",
+          "value": "甜点",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "桶陈帝国世涛佐黑巧甜点巅峰搭配",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:桶陈帝国世涛佐黑巧甜点巅峰搭配",
+          "value": "桶陈帝国世涛佐黑巧甜点巅峰搭配",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#BE-26",
+          "value": "【三阶推导】桶陈精酿木质香草感与甜点微苦黑巧/焦糖布丁形成风味共振，饮前从冰箱取出回温 15 分钟至 12℃ 再入郁金香杯体验最佳。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.92,
+      "priority": 32,
+      "description": "三阶推理",
+      "enabled": true,
+      "tags": [
+        "BE-26",
+        "进阶方案"
+      ],
+      "fire_count": 0
+    },
+    {
       "id": "BE-EGG",
       "name": "SOLCAT 酿酒师（彩蛋）",
       "conditions": [
@@ -1208,8 +1483,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "彩蛋模式",
-        "BE-EGG"
+        "BE-EGG",
+        "彩蛋模式"
       ],
       "fire_count": 0
     }

@@ -233,8 +233,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "BAK-04",
-        "快速建议"
+        "快速建议",
+        "BAK-04"
       ],
       "fire_count": 0
     },
@@ -288,8 +288,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "BAK-05",
-        "标准方案"
+        "标准方案",
+        "BAK-05"
       ],
       "fire_count": 0
     },
@@ -350,8 +350,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "BAK-06",
-        "进阶方案"
+        "进阶方案",
+        "BAK-06"
       ],
       "fire_count": 0
     },
@@ -405,8 +405,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "BAK-07",
-        "标准方案"
+        "标准方案",
+        "BAK-07"
       ],
       "fire_count": 0
     },
@@ -790,8 +790,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "BAK-14",
-        "标准方案"
+        "标准方案",
+        "BAK-14"
       ],
       "fire_count": 0
     },
@@ -900,8 +900,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "快速建议",
-        "BAK-16"
+        "BAK-16",
+        "快速建议"
       ],
       "fire_count": 0
     },
@@ -962,8 +962,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "BAK-17",
-        "标准方案"
+        "标准方案",
+        "BAK-17"
       ],
       "fire_count": 0
     },
@@ -1188,6 +1188,288 @@
       "fire_count": 0
     },
     {
+      "id": "BAK-22",
+      "name": "戚风湿度与火候平衡",
+      "conditions": [
+        {
+          "key": "烘焙品类",
+          "op": "contains",
+          "value": "戚风蛋糕",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "烤制阶段",
+          "op": "==",
+          "value": "烘烤中",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "戚风表皮过干或内部偏湿",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:戚风表皮过干或内部偏湿",
+          "value": "戚风表皮过干或内部偏湿",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#BAK-22",
+          "value": "戚风烤至 25 分钟后表面上色已足时及时加盖锡纸，并调至 150℃ 延长 15 分钟彻底烤透芯部，出炉轻震一次立即倒扣晾凉。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.88,
+      "priority": 22,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "标准方案",
+        "BAK-22"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "BAK-23",
+      "name": "饼干烤温低摊薄补救",
+      "conditions": [
+        {
+          "key": "烘焙品类",
+          "op": "contains",
+          "value": "饼干",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "烤箱温度",
+          "op": "<=",
+          "value": 155,
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "低温慢烤致曲奇融油摊平",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:低温慢烤致曲奇融油摊平",
+          "value": "低温慢烤致曲奇融油摊平",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "快速建议",
+          "cf": 0.82,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#BAK-23",
+          "value": "曲奇入炉后未迅速定型会摊成薄脆片：挤好面糊先冷藏 20 分钟固化黄油，烤箱充分预热至 175–180℃ 中层快烤定型。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.86,
+      "priority": 23,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "快速建议",
+        "BAK-23"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "BAK-24",
+      "name": "面包二次醒发过温渗油",
+      "conditions": [
+        {
+          "key": "烘焙品类",
+          "op": "contains",
+          "value": "面包",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "烤制阶段",
+          "op": "==",
+          "value": "发酵",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "黄油状态",
+          "op": "==",
+          "value": "过软出油",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "醒发温度过高黄油融出致变形",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:醒发温度过高黄油融出致变形",
+          "value": "醒发温度过高黄油融出致变形",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#BAK-24",
+          "value": "含高糖高黄油的甜面包二发温度切勿超过 38℃：控制在 33–35℃、湿度 75% 慢发至 1.8 倍大，手指轻按缓慢回弹即可入炉。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.89,
+      "priority": 24,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "标准方案",
+        "BAK-24"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "BAK-25",
+      "name": "蛋白消泡兼底部湿心复盘",
+      "conditions": [
+        {
+          "key": "诊断:蛋白霜消泡致塌陷",
+          "op": "==",
+          "value": "蛋白霜消泡致塌陷",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "翻车现象",
+          "op": "contains",
+          "value": "底部湿心",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "消泡水蛋液沉底布丁层形成",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:消泡水蛋液沉底布丁层形成",
+          "value": "消泡水蛋液沉底布丁层形成",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#BAK-25",
+          "value": "【二阶推导】打发搅拌消泡后游离蛋白液在重力和烘烤初期下沉，必定在蛋糕底形成紧实布丁层：下批需控蛋清无水无油、分三次加糖打至硬性小弯钩，并以切拌取代画圈。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.93,
+      "priority": 31,
+      "description": "二阶推理",
+      "enabled": true,
+      "tags": [
+        "进阶方案",
+        "BAK-25"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "BAK-26",
+      "name": "布丁层叠加小炉过冲救场",
+      "conditions": [
+        {
+          "key": "诊断:消泡水蛋液沉底布丁层形成",
+          "op": "==",
+          "value": "消泡水蛋液沉底布丁层形成",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "烤箱温度",
+          "op": ">=",
+          "value": 190,
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "面糊消泡遇小炉高温外焦内生复合翻车",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:面糊消泡遇小炉高温外焦内生复合翻车",
+          "value": "面糊消泡遇小炉高温外焦内生复合翻车",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#BAK-26",
+          "value": "【三阶推导】消泡沉底遇上小型烤箱上火过冲时，外皮迅速焦化而内部湿心永远烤不熟：立即用温度计校准实际炉温（常低设 20℃），改放最下层并全程水浴法慢烤。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.91,
+      "priority": 32,
+      "description": "三阶推理",
+      "enabled": true,
+      "tags": [
+        "BAK-26",
+        "进阶方案"
+      ],
+      "fire_count": 0
+    },
+    {
       "id": "BAK-EGG",
       "name": "SOLCAT 甜点大师（彩蛋）",
       "conditions": [
@@ -1236,8 +1518,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "彩蛋模式",
-        "BAK-EGG"
+        "BAK-EGG",
+        "彩蛋模式"
       ],
       "fire_count": 0
     }

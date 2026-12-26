@@ -44,8 +44,11 @@ FALLBACK_VALUES = {
 def cond_to_fact(c):
     key, op, val = c.get("key", ""), c.get("op", ""), c.get("value", "")
     neg = c.get("negate", False)
-    if key.startswith("诊断:"):
+    if any(key.startswith(p) for p in ("诊断:", "菜品:", "岗位:", "推荐:", "方案:", "结论:")):
         show, basis = f"前置判断「{val}」", f"前置推导「{val}」"
+    elif op == "in" and isinstance(val, list):
+        joined = "/".join(str(x) for x in val)
+        show, basis = f"{key}为{joined}", f"{key}∈[{joined}]"
     elif op == "contains":
         show = f"{key}{val}"
         basis = f"{key}含「{val}」"
@@ -76,7 +79,10 @@ def rule_actions(r):
             advice = advice or v
         elif k in ("分级", "level", "紧急程度") or "分级" in k:
             level = level or v
-        elif k in ("诊断", "结论", "diag") or ("诊断:" in k):
+        elif (
+            k in ("诊断", "结论", "diag")
+            or any(k.startswith(p) for p in ("诊断:", "菜品:", "岗位:", "推荐:", "方案:", "结论:"))
+        ):
             diag = diag or v
     return diag or r.get("name", ""), advice, level or r.get("level", "") or (r.get("tags") or [""])[0]
 

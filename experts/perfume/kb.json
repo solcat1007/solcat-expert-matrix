@@ -219,8 +219,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "PF-04",
-        "标准方案"
+        "标准方案",
+        "PF-04"
       ],
       "fire_count": 0
     },
@@ -439,8 +439,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "PF-08",
-        "进阶方案"
+        "进阶方案",
+        "PF-08"
       ],
       "fire_count": 0
     },
@@ -494,8 +494,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "PF-09",
-        "快速建议"
+        "快速建议",
+        "PF-09"
       ],
       "fire_count": 0
     },
@@ -604,8 +604,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "标准方案",
-        "PF-11"
+        "PF-11",
+        "标准方案"
       ],
       "fire_count": 0
     },
@@ -652,8 +652,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "PF-12",
-        "进阶方案"
+        "进阶方案",
+        "PF-12"
       ],
       "fire_count": 0
     },
@@ -762,8 +762,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "标准方案",
-        "PF-14"
+        "PF-14",
+        "标准方案"
       ],
       "fire_count": 0
     },
@@ -872,8 +872,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "PF-16",
-        "快速建议"
+        "快速建议",
+        "PF-16"
       ],
       "fire_count": 0
     },
@@ -1092,8 +1092,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "标准方案",
-        "PF-20"
+        "PF-20",
+        "标准方案"
       ],
       "fire_count": 0
     },
@@ -1147,8 +1147,283 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "PF-21",
-        "快速建议"
+        "快速建议",
+        "PF-21"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "PF-22",
+      "name": "四季通用中性皮微喷",
+      "conditions": [
+        {
+          "key": "肤质",
+          "op": "==",
+          "value": "中性皮",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "喷洒次数",
+          "op": "<=",
+          "value": 4,
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "中性皮标准脉冲点穿香方案",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:中性皮标准脉冲点穿香方案",
+          "value": "中性皮标准脉冲点穿香方案",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "快速建议",
+          "cf": 0.82,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#PF-22",
+          "value": "中性皮肤持香适中，日常通勤 2–3 喷于耳后与手腕内侧即可（勿揉搓手腕以免破坏前调挥发分子结构）。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.85,
+      "priority": 22,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "快速建议",
+        "PF-22"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "PF-23",
+      "name": "香精Parfum高浓度减喷",
+      "conditions": [
+        {
+          "key": "浓度等级",
+          "op": "==",
+          "value": "Parfum香精",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "使用场合",
+          "op": "contains",
+          "value": "日常通勤",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "Parfum高浓度点涂控制扩散半径",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:Parfum高浓度点涂控制扩散半径",
+          "value": "Parfum高浓度点涂控制扩散半径",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#PF-23",
+          "value": "香精（Parfum）香精浓度达 20–30%，留香极长且前中调浓厚：单次仅需 1–2 喷于锁骨或衣领内侧，密闭办公环境严防扩散过度。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.89,
+      "priority": 25,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "PF-23",
+        "标准方案"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "PF-24",
+      "name": "花香调春风轻盈穿香",
+      "conditions": [
+        {
+          "key": "香调族",
+          "op": "==",
+          "value": "花香",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "季节",
+          "op": "==",
+          "value": "春",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "春日白花/玫瑰水雾感穿香法",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:春日白花/玫瑰水雾感穿香法",
+          "value": "春日白花/玫瑰水雾感穿香法",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "快速建议",
+          "cf": 0.82,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#PF-24",
+          "value": "春季微风中花香分子扩散自然：可采用「香雾雨」法向空中喷 2 下走入，让花香均匀附着发梢与外衣形成温柔伪体香。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.87,
+      "priority": 23,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "快速建议",
+        "PF-24"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "PF-25",
+      "name": "干皮配古龙水双重留香短板",
+      "conditions": [
+        {
+          "key": "诊断:古龙水留香短需补喷",
+          "op": "==",
+          "value": "古龙水留香短需补喷",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "肤质",
+          "op": "==",
+          "value": "干皮",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "干皮穿EDC留香不足护体叠香方案",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:干皮穿EDC留香不足护体叠香方案",
+          "value": "干皮穿EDC留香不足护体叠香方案",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#PF-25",
+          "value": "【二阶推导】干皮油脂膜薄叠加 EDC 古龙水低浓度，香气往往 1 小时内散尽：先在手腕与颈侧涂抹无香保湿乳霜锁香，再配合同香调体乳或分装瓶补喷。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.91,
+      "priority": 31,
+      "description": "二阶推理",
+      "enabled": true,
+      "tags": [
+        "PF-25",
+        "进阶方案"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "PF-26",
+      "name": "高温油皮叠喷致晕香预警",
+      "conditions": [
+        {
+          "key": "诊断:高温浓香闷热",
+          "op": "==",
+          "value": "高温浓香闷热",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "喷洒次数",
+          "op": ">=",
+          "value": 8,
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "高温甜腻浓香叠加过量喷洒强晕香警报",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:高温甜腻浓香叠加过量喷洒强晕香警报",
+          "value": "高温甜腻浓香叠加过量喷洒强晕香警报",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#PF-26",
+          "value": "【三阶推导】高温环境下浓香扩散速度倍增且油皮会显著放大甜脂感，若此时再高频喷洒极易引发周围人晕香不适：立即用湿纸巾轻拭多余香水，夏季请换柑橘或水生淡香。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.94,
+      "priority": 32,
+      "description": "三阶推理",
+      "enabled": true,
+      "tags": [
+        "PF-26",
+        "进阶方案"
       ],
       "fire_count": 0
     },
@@ -1201,8 +1476,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "PF-EGG",
-        "彩蛋模式"
+        "彩蛋模式",
+        "PF-EGG"
       ],
       "fire_count": 0
     }
