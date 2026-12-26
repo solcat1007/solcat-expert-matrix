@@ -446,8 +446,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "PCBUILD-08",
-        "进阶方案"
+        "进阶方案",
+        "PCBUILD-08"
       ],
       "fire_count": 0
     },
@@ -501,8 +501,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "标准方案",
-        "PCBUILD-09"
+        "PCBUILD-09",
+        "标准方案"
       ],
       "fire_count": 0
     },
@@ -611,8 +611,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "进阶方案",
-        "PCBUILD-11"
+        "PCBUILD-11",
+        "进阶方案"
       ],
       "fire_count": 0
     },
@@ -666,8 +666,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "PCBUILD-12",
-        "标准方案"
+        "标准方案",
+        "PCBUILD-12"
       ],
       "fire_count": 0
     },
@@ -721,8 +721,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "标准方案",
-        "PCBUILD-13"
+        "PCBUILD-13",
+        "标准方案"
       ],
       "fire_count": 0
     },
@@ -783,8 +783,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "PCBUILD-14",
-        "快速建议"
+        "快速建议",
+        "PCBUILD-14"
       ],
       "fire_count": 0
     },
@@ -900,8 +900,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "快速建议",
-        "PCBUILD-16"
+        "PCBUILD-16",
+        "快速建议"
       ],
       "fire_count": 0
     },
@@ -955,8 +955,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "标准方案",
-        "PCBUILD-17"
+        "PCBUILD-17",
+        "标准方案"
       ],
       "fire_count": 0
     },
@@ -1010,8 +1010,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "标准方案",
-        "PCBUILD-18"
+        "PCBUILD-18",
+        "标准方案"
       ],
       "fire_count": 0
     },
@@ -1065,8 +1065,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "PCBUILD-19",
-        "快速建议"
+        "快速建议",
+        "PCBUILD-19"
       ],
       "fire_count": 0
     },
@@ -1120,8 +1120,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "PCBUILD-20",
-        "快速建议"
+        "快速建议",
+        "PCBUILD-20"
       ],
       "fire_count": 0
     },
@@ -1175,8 +1175,283 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "PCBUILD-21",
+        "标准方案",
+        "PCBUILD-21"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "PCBUILD-22",
+      "name": "DDR5高频XMP/EXPO超频不稳蓝屏",
+      "conditions": [
+        {
+          "key": "内存类型",
+          "op": "==",
+          "value": "DDR5",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "现象",
+          "op": "contains",
+          "value": "死机蓝屏",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "DDR5高频四插槽或内存时序过紧蓝屏",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:DDR5高频四插槽或内存时序过紧蓝屏",
+          "value": "DDR5高频四插槽或内存时序过紧蓝屏",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#PCBUILD-22",
+          "value": "DDR5 插满四条或开启过高 XMP/EXPO 极易引起 IMC 控制器不稳并死机蓝屏：优先插在 2/4 槽位，降一档频率（如 6400→6000MT/s）并适当加 0.05V VDDQ 或更新主板最新 AGESA/BIOS。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.89,
+      "priority": 25,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "PCBUILD-22",
         "标准方案"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "PCBUILD-23",
+      "name": "高TDP散热压不住高温降频",
+      "conditions": [
+        {
+          "key": "CPU TDP",
+          "op": ">=",
+          "value": 170,
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "现象",
+          "op": "contains",
+          "value": "温度过高",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "散热器解热功耗低于CPU满载TDP",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:散热器解热功耗低于CPU满载TDP",
+          "value": "散热器解热功耗低于CPU满载TDP",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#PCBUILD-23",
+          "value": "CPU TDP 达 170W 以上时普通单塔四热管无法压制瞬间积热：确认水冷/散热器底座保护膜已撕除、硅脂涂抹均匀，升级双塔风冷或 280/360 一体水冷并检查机箱风道。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.9,
+      "priority": 26,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "标准方案",
+        "PCBUILD-23"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "PCBUILD-24",
+      "name": "系统盘引导模式或NVMe缺失进不了系统",
+      "conditions": [
+        {
+          "key": "部件",
+          "op": "contains",
+          "value": "存储",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "现象",
+          "op": "contains",
+          "value": "无法进系统",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "UEFI/CSM引导不匹配或M.2通道冲突",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:UEFI/CSM引导不匹配或M.2通道冲突",
+          "value": "UEFI/CSM引导不匹配或M.2通道冲突",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#PCBUILD-24",
+          "value": "开机能进 BIOS 却无法进系统：核对硬盘分区格式（GPT 对应关闭 CSM 纯 UEFI 模式），检查 M.2 SSD 是否装在主板标注与 SATA 冲突的通道上。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.88,
+      "priority": 24,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "标准方案",
+        "PCBUILD-24"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "PCBUILD-25",
+      "name": "电源不足叠加高功耗显卡瞬时断电",
+      "conditions": [
+        {
+          "key": "诊断:电源额定功率不足",
+          "op": "==",
+          "value": "电源额定功率不足",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "显卡功耗",
+          "op": ">=",
+          "value": 250,
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "高功耗显卡瞬时峰值脉冲触发小电源OCP保护",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:高功耗显卡瞬时峰值脉冲触发小电源OCP保护",
+          "value": "高功耗显卡瞬时峰值脉冲触发小电源OCP保护",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#PCBUILD-25",
+          "value": "【二阶推导】电源额定功率本就偏低（≤450W）再搭配 ≥250W 独立显卡，游戏瞬时峰值功耗极易触发电源过流保护直接黑屏重启：必须更换 ATX 3.0/3.1 规范足额 750W–850W 金牌电源，严禁使用转接线。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.95,
+      "priority": 33,
+      "description": "二阶推理",
+      "enabled": true,
+      "tags": [
+        "进阶方案",
+        "PCBUILD-25"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "PCBUILD-26",
+      "name": "首次点不亮叠加内存报警自检定位",
+      "conditions": [
+        {
+          "key": "诊断:内存接触不良或未插到位",
+          "op": "==",
+          "value": "内存接触不良或未插到位",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "装机阶段",
+          "op": "==",
+          "value": "首次点亮",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "新机首次装机自检卡DRAM报错排查流程",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:新机首次装机自检卡DRAM报错排查流程",
+          "value": "新机首次装机自检卡DRAM报错排查流程",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#PCBUILD-26",
+          "value": "【三阶推导】首次点亮遇开机报警且内存接触不良时，新平台（尤其 AM5/DDR5）首次内存自检训练可能长达 1–2 分钟：断电仅插单根内存到 A2 槽、橡皮擦拭金手指后耐心等待自检灯转绿。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.93,
+      "priority": 34,
+      "description": "三阶推理",
+      "enabled": true,
+      "tags": [
+        "进阶方案",
+        "PCBUILD-26"
       ],
       "fire_count": 0
     },

@@ -55,8 +55,8 @@
       "description": "有电但起动机无反应，典型起动机或电磁开关故障",
       "enabled": true,
       "tags": [
-        "诊断",
-        "中"
+        "中",
+        "诊断"
       ],
       "fire_count": 0
     },
@@ -104,8 +104,8 @@
       "description": "电压偏低导致起动机无力",
       "enabled": true,
       "tags": [
-        "诊断",
-        "中"
+        "中",
+        "诊断"
       ],
       "fire_count": 0
     },
@@ -160,8 +160,8 @@
       "description": "冷车点火能量不足",
       "enabled": true,
       "tags": [
-        "诊断",
-        "低"
+        "低",
+        "诊断"
       ],
       "fire_count": 0
     },
@@ -209,8 +209,8 @@
       "description": "高里程 + 怠速抖动，多为积碳",
       "enabled": true,
       "tags": [
-        "诊断",
-        "低"
+        "低",
+        "诊断"
       ],
       "fire_count": 0
     },
@@ -258,8 +258,8 @@
       "description": "进气不足导致动力下降",
       "enabled": true,
       "tags": [
-        "诊断",
-        "低"
+        "低",
+        "诊断"
       ],
       "fire_count": 0
     },
@@ -307,8 +307,8 @@
       "description": "水温高伴随液位下降，存在泄漏",
       "enabled": true,
       "tags": [
-        "高",
-        "诊断"
+        "诊断",
+        "高"
       ],
       "fire_count": 0
     },
@@ -356,8 +356,8 @@
       "description": "散热风扇不工作",
       "enabled": true,
       "tags": [
-        "高",
-        "诊断"
+        "诊断",
+        "高"
       ],
       "fire_count": 0
     },
@@ -398,8 +398,8 @@
       "description": "燃烧不充分",
       "enabled": true,
       "tags": [
-        "诊断",
-        "中"
+        "中",
+        "诊断"
       ],
       "fire_count": 0
     },
@@ -454,8 +454,8 @@
       "description": "高里程冷车异响需警惕正时系统",
       "enabled": true,
       "tags": [
-        "高",
-        "诊断"
+        "诊断",
+        "高"
       ],
       "fire_count": 0
     },
@@ -503,8 +503,8 @@
       "description": "高里程密封件老化",
       "enabled": true,
       "tags": [
-        "诊断",
-        "中"
+        "中",
+        "诊断"
       ],
       "fire_count": 0
     },
@@ -552,8 +552,8 @@
       "description": "蓝烟 + 焦糊味提示机油参与燃烧",
       "enabled": true,
       "tags": [
-        "诊断",
-        "中"
+        "中",
+        "诊断"
       ],
       "fire_count": 0
     },
@@ -601,8 +601,8 @@
       "description": "供电不足导致灯光暗",
       "enabled": true,
       "tags": [
-        "诊断",
-        "中"
+        "中",
+        "诊断"
       ],
       "fire_count": 0
     },
@@ -650,8 +650,8 @@
       "description": "充电系统失效导致熄火",
       "enabled": true,
       "tags": [
-        "高",
-        "诊断"
+        "诊断",
+        "高"
       ],
       "fire_count": 0
     },
@@ -699,8 +699,8 @@
       "description": "局部电气故障",
       "enabled": true,
       "tags": [
-        "诊断",
-        "低"
+        "低",
+        "诊断"
       ],
       "fire_count": 0
     },
@@ -748,8 +748,8 @@
       "description": "单侧或双侧大灯失效",
       "enabled": true,
       "tags": [
-        "诊断",
-        "低"
+        "低",
+        "诊断"
       ],
       "fire_count": 0
     },
@@ -790,8 +790,8 @@
       "description": "闪光器负载变化",
       "enabled": true,
       "tags": [
-        "诊断",
-        "低"
+        "低",
+        "诊断"
       ],
       "fire_count": 0
     },
@@ -832,8 +832,8 @@
       "description": "磨损报警片摩擦声",
       "enabled": true,
       "tags": [
-        "诊断",
-        "中"
+        "中",
+        "诊断"
       ],
       "fire_count": 0
     },
@@ -881,8 +881,8 @@
       "description": "液位下降说明存在泄漏",
       "enabled": true,
       "tags": [
-        "高",
-        "诊断"
+        "诊断",
+        "高"
       ],
       "fire_count": 0
     },
@@ -930,8 +930,8 @@
       "description": "高速制动方向盘抖动",
       "enabled": true,
       "tags": [
-        "诊断",
-        "中"
+        "中",
+        "诊断"
       ],
       "fire_count": 0
     },
@@ -979,8 +979,8 @@
       "description": "液位正常但踏板软，提示主缸或助力器问题",
       "enabled": true,
       "tags": [
-        "高",
-        "诊断"
+        "诊断",
+        "高"
       ],
       "fire_count": 0
     },
@@ -1028,8 +1028,8 @@
       "description": "风量正常但不凉，多为缺氟",
       "enabled": true,
       "tags": [
-        "诊断",
-        "低"
+        "低",
+        "诊断"
       ],
       "fire_count": 0
     },
@@ -1070,8 +1070,8 @@
       "description": "霉菌滋生导致酸臭味",
       "enabled": true,
       "tags": [
-        "诊断",
-        "低"
+        "低",
+        "诊断"
       ],
       "fire_count": 0
     },
@@ -1119,8 +1119,8 @@
       "description": "压缩机未吸合",
       "enabled": true,
       "tags": [
-        "诊断",
-        "中"
+        "中",
+        "诊断"
       ],
       "fire_count": 0
     },
@@ -1168,8 +1168,8 @@
       "description": "风量不足且制冷差",
       "enabled": true,
       "tags": [
-        "诊断",
-        "中"
+        "中",
+        "诊断"
       ],
       "fire_count": 0
     },
@@ -1217,8 +1217,8 @@
       "description": "外观无破损但报警",
       "enabled": true,
       "tags": [
-        "诊断",
-        "中"
+        "中",
+        "诊断"
       ],
       "fire_count": 0
     },
@@ -1266,8 +1266,8 @@
       "description": "特定速度区间抖动",
       "enabled": true,
       "tags": [
-        "诊断",
-        "中"
+        "中",
+        "诊断"
       ],
       "fire_count": 0
     },
@@ -1308,8 +1308,8 @@
       "description": "异常磨损指向定位或悬挂",
       "enabled": true,
       "tags": [
-        "诊断",
-        "中"
+        "中",
+        "诊断"
       ],
       "fire_count": 0
     },
@@ -1357,8 +1357,8 @@
       "description": "自动变速箱换挡冲击",
       "enabled": true,
       "tags": [
-        "诊断",
-        "中"
+        "中",
+        "诊断"
       ],
       "fire_count": 0
     },
@@ -1399,8 +1399,8 @@
       "description": "转速上升而车速不升",
       "enabled": true,
       "tags": [
-        "高",
-        "诊断"
+        "诊断",
+        "高"
       ],
       "fire_count": 0
     },
@@ -1448,8 +1448,8 @@
       "description": "手动挡特定故障",
       "enabled": true,
       "tags": [
-        "诊断",
-        "中"
+        "中",
+        "诊断"
       ],
       "fire_count": 0
     },
@@ -1497,8 +1497,292 @@
       "description": "高里程多系统异响",
       "enabled": true,
       "tags": [
+        "中",
+        "诊断"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "SYS-01",
+      "name": "新能源高压三电报警",
+      "conditions": [
+        {
+          "key": "车型",
+          "op": "==",
+          "value": "新能源",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "症状_无法启动",
+          "op": "==",
+          "value": "是",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "电瓶电压",
+          "op": "==",
+          "value": "正常",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断:新能源高压上电互锁或12V小电瓶控制异常",
+          "value": "新能源高压上电互锁或12V小电瓶控制异常",
+          "cf": 1.0,
+          "type": "assert"
+        },
+        {
+          "key": "故障部件",
+          "value": "高压配电盒(PDU) / 高压互锁(HVIL)",
+          "cf": 1.0,
+          "type": "assert"
+        },
+        {
+          "key": "紧急程度",
+          "value": "高",
+          "cf": 1.0,
+          "type": "assert"
+        },
+        {
+          "key": "建议_SYS-01",
+          "value": "新能源车无法挂挡 READY 时切勿自行拔插橙色高压线束：先测 12V 辅助电瓶静态电压，观察仪表绝缘故障灯并联系品牌售后读取 BMS/VCU 故障码。",
+          "cf": 1.0,
+          "type": "recommend"
+        }
+      ],
+      "cf": 0.91,
+      "priority": 11,
+      "description": "新能源高压上电异常",
+      "enabled": true,
+      "tags": [
         "诊断",
-        "中"
+        "高"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "SYS-02",
+      "name": "冷车机油润滑滞后异响",
+      "conditions": [
+        {
+          "key": "场景",
+          "op": "==",
+          "value": "冷车",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "症状_异响",
+          "op": "==",
+          "value": "是",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "里程",
+          "op": ">",
+          "value": 100000,
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断:液压挺柱泄压或正时链条张紧器冷启动润滑不足",
+          "value": "液压挺柱泄压或正时链条张紧器冷启动润滑不足",
+          "cf": 1.0,
+          "type": "assert"
+        },
+        {
+          "key": "故障部件",
+          "value": "液压挺柱 / 正时张紧器",
+          "cf": 1.0,
+          "type": "assert"
+        },
+        {
+          "key": "紧急程度",
+          "value": "中",
+          "cf": 1.0,
+          "type": "assert"
+        },
+        {
+          "key": "建议_SYS-02",
+          "value": "冷启动哒哒声若数秒后消失多为机油粘度或挺柱泄压：核对机油标号是否过稠，若伴热车持续金属敲击声立即拖车防顶气门。",
+          "cf": 1.0,
+          "type": "recommend"
+        }
+      ],
+      "cf": 0.87,
+      "priority": 9,
+      "description": "高里程冷车机械异响",
+      "enabled": true,
+      "tags": [
+        "中",
+        "诊断"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "SYS-03",
+      "name": "高温缺水叠加空调热衰减预警",
+      "conditions": [
+        {
+          "key": "症状_水温高",
+          "op": "==",
+          "value": "是",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "冷却液液位",
+          "op": "==",
+          "value": "偏低",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "症状_空调不制冷",
+          "op": "==",
+          "value": "是",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断:冷却系统泄漏导致发动机过热保护并联动切断空调压缩机",
+          "value": "冷却系统泄漏导致发动机过热保护并联动切断空调压缩机",
+          "cf": 1.0,
+          "type": "assert"
+        },
+        {
+          "key": "故障部件",
+          "value": "水箱散热 / 水泵冷却链路",
+          "cf": 1.0,
+          "type": "assert"
+        },
+        {
+          "key": "紧急程度",
+          "value": "高",
+          "cf": 1.0,
+          "type": "assert"
+        },
+        {
+          "key": "建议_SYS-03",
+          "value": "行车水温过高时 ECU 会强制断开空调压缩机自保：立即关空调开暖风最大挡辅助散热，安全靠边熄火切勿拧开烫手水箱盖。",
+          "cf": 1.0,
+          "type": "recommend"
+        }
+      ],
+      "cf": 0.95,
+      "priority": 14,
+      "description": "冷却与空调联动故障",
+      "enabled": true,
+      "tags": [
+        "诊断",
+        "高"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "SYS-04",
+      "name": "高压三电异常叠加行驶熄火升级",
+      "conditions": [
+        {
+          "key": "诊断:新能源高压上电互锁或12V小电瓶控制异常",
+          "op": "==",
+          "value": "新能源高压上电互锁或12V小电瓶控制异常",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "症状_行驶熄火",
+          "op": "==",
+          "value": "是",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断:新能源高压系统行驶中下电保护（一级安全停驶）",
+          "value": "新能源高压系统行驶中下电保护（一级安全停驶）",
+          "cf": 1.0,
+          "type": "assert"
+        },
+        {
+          "key": "紧急程度",
+          "value": "高",
+          "cf": 1.0,
+          "type": "assert"
+        },
+        {
+          "key": "建议_SYS-04",
+          "value": "【二阶推导】新能源高压互锁叠加行驶中失去动力，存在随时高压下电风险：立即双闪靠边停入安全地带，车内人员撤离至护栏外并呼叫专业平板拖车。",
+          "cf": 1.0,
+          "type": "recommend"
+        }
+      ],
+      "cf": 0.96,
+      "priority": 15,
+      "description": "二阶推理",
+      "enabled": true,
+      "tags": [
+        "诊断",
+        "高"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "SYS-05",
+      "name": "过热保护叠加行车抖动拉缸预警",
+      "conditions": [
+        {
+          "key": "诊断:冷却系统泄漏导致发动机过热保护并联动切断空调压缩机",
+          "op": "==",
+          "value": "冷却系统泄漏导致发动机过热保护并联动切断空调压缩机",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "症状_怠速抖动",
+          "op": "==",
+          "value": "是",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断:高温缺水引发缸垫冲毁或失火（禁止继续行驶）",
+          "value": "高温缺水引发缸垫冲毁或失火（禁止继续行驶）",
+          "cf": 1.0,
+          "type": "assert"
+        },
+        {
+          "key": "紧急程度",
+          "value": "高",
+          "cf": 1.0,
+          "type": "assert"
+        },
+        {
+          "key": "建议_SYS-05",
+          "value": "【三阶推导】冷却液严重缺失并伴有怠速剧烈抖动，极可能已出现缸盖变形或冲缸垫：严禁再打火试图开去修理厂，立即联系救援拖车避免发动机报废。",
+          "cf": 1.0,
+          "type": "recommend"
+        }
+      ],
+      "cf": 0.97,
+      "priority": 16,
+      "description": "三阶推理",
+      "enabled": true,
+      "tags": [
+        "诊断",
+        "高"
       ],
       "fire_count": 0
     },
@@ -1533,8 +1817,8 @@
       "description": "隐藏规则：输入「solcat引擎」解锁",
       "enabled": true,
       "tags": [
-        "彩蛋",
-        "隐藏"
+        "隐藏",
+        "彩蛋"
       ],
       "fire_count": 0
     }

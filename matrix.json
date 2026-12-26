@@ -4,8 +4,8 @@
   "matrix_repo": "solcat-expert-matrix",
   "shared_engine_md5": "ae204bb4c610a4d6d6c82f3b742c7f1c",
   "expert_count": 41,
-  "total_rules": 1141,
-  "total_cases": 333200,
+  "total_rules": 1191,
+  "total_cases": 371600,
   "stage_ladder": [
     3600,
     10000,
@@ -317,8 +317,8 @@
       "name": "汽车故障诊断专家系统",
       "description": "由症状、车型、里程与发生场景出发，用产生式规则推理故障部件、紧急程度与维修建议",
       "domain": "tech",
-      "rules": 32,
-      "cases_total": 3600,
+      "rules": 37,
+      "cases_total": 10000,
       "shards": {},
       "engine_md5": "ae204bb4c610a4d6d6c82f3b742c7f1c",
       "files": {
@@ -327,8 +327,8 @@
           "sha256": "856d3fdd756775132bb6e1d2eb1661655915aee74acafceb3dddc731017e2b2d"
         },
         "cases.json": {
-          "size": 1552990,
-          "sha256": "2f214f953a4dbe5170e1979196f21f39380823ef9432044de70b1c90f124df6b"
+          "size": 4770809,
+          "sha256": "804a9cc7dba1641ac74827a0fa3e44eedfd0f9aa0c7eb1e134fb3e096a01561b"
         },
         "cli.py": {
           "size": 4820,
@@ -343,20 +343,20 @@
           "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
         },
         "kb.json": {
-          "size": 35745,
-          "sha256": "40528ea6fc311db7c481da5cf2b52674b9c43df248c2e08eed2de6e77543e299"
+          "size": 43640,
+          "sha256": "fa8de956223868d43e563787c07e658febe504dcbbc8d9e7dc07482468db16ac"
         },
         "kb.py": {
-          "size": 13950,
-          "sha256": "c9a427bbc798b9a44921f1bf6cdf0faa3a03657b0945d32e09611b638d50762b"
+          "size": 18515,
+          "sha256": "f5227a6d5015b1eabc3245bbc29eedae193e56e80960991a03efaeacfede837f"
         },
         "LICENSE": {
           "size": 1063,
           "sha256": "d4f60140f4b5dbb2d90a9c03ef3e7c0814defb3e0f68d555579591db7cf9c36e"
         },
         "README.md": {
-          "size": 5307,
-          "sha256": "b5b2f8680e872f234e091d77514e90c772aecec279388ce3cb43b2c98fb453bf"
+          "size": 5996,
+          "sha256": "e4ce5c1c348b8265308a3e60446cba3e8e26db4d7c642bf77cd7c2588dd6a3fc"
         }
       }
     },
@@ -366,8 +366,8 @@
       "name": "IT 职业规划专家系统",
       "description": "基于技能、兴趣、经验、学历与期望，用 CF 不确定性推理推荐 IT 职业方向 —— 仅供参考",
       "domain": "tech",
-      "rules": 27,
-      "cases_total": 3600,
+      "rules": 32,
+      "cases_total": 10000,
       "shards": {},
       "engine_md5": "ae204bb4c610a4d6d6c82f3b742c7f1c",
       "files": {
@@ -376,8 +376,8 @@
           "sha256": "856d3fdd756775132bb6e1d2eb1661655915aee74acafceb3dddc731017e2b2d"
         },
         "cases.json": {
-          "size": 2179023,
-          "sha256": "eb4315a539d330165e0468cd64c4c0fda763b8f36fe2ba7aff147fe3945b4753"
+          "size": 6126895,
+          "sha256": "0432a81693ea2e8a68a53ba32a2e51f11e157d7c7ed2c6641a91055509ba3cb8"
         },
         "cli.py": {
           "size": 3062,
@@ -392,20 +392,20 @@
           "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
         },
         "kb.json": {
-          "size": 35878,
-          "sha256": "e99fb088d1e7120c9b262ade0616f50eb358a1ff2b7c34985657714f7dd7d6fe"
+          "size": 42821,
+          "sha256": "faa831be9d48a69f61b3a2e8187f07a6dddc07e82344fcb81b45f48b7a8b5134"
         },
         "kb.py": {
-          "size": 15581,
-          "sha256": "362940f1d96781e2674fb3cfe3598fc715b42dccfb810670e670cf362e5c8b68"
+          "size": 18092,
+          "sha256": "2e4656a20f1e57e774fe596516453ce0c92e124725b2f36ffe0b1fe1a74e4d45"
         },
         "LICENSE": {
           "size": 1063,
           "sha256": "d4f60140f4b5dbb2d90a9c03ef3e7c0814defb3e0f68d555579591db7cf9c36e"
         },
         "README.md": {
-          "size": 3638,
-          "sha256": "c101381626dd035ada3f132c2e9266cb4e68deb4d51bfaeab6a764a98dc44167"
+          "size": 3937,
+          "sha256": "5cc0322dd2e2bbcf5b736640ed6926e3903d2c04328143777662f9156d3577a3"
         }
       }
     },
@@ -615,7 +615,7 @@
       "name": "数据库故障诊断专家系统",
       "description": "DBA 排障助手 · 故障定位 / 排查步骤 / 修复与预防",
       "domain": "tech",
-      "rules": 26,
+      "rules": 31,
       "cases_total": 10000,
       "shards": {},
       "engine_md5": "ae204bb4c610a4d6d6c82f3b742c7f1c",
@@ -625,8 +625,8 @@
           "sha256": "856d3fdd756775132bb6e1d2eb1661655915aee74acafceb3dddc731017e2b2d"
         },
         "cases.json": {
-          "size": 6004209,
-          "sha256": "aa1fc72a29c2ac0c2ab3173fd2bd181afec133be2b420b8db98aa4e8ffcab56c"
+          "size": 6156362,
+          "sha256": "fccd1c8983c22e915741fbb56df9a3e29d09c3e26677d90903e394aba3f5cbef"
         },
         "cli.py": {
           "size": 2551,
@@ -641,20 +641,20 @@
           "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
         },
         "kb.json": {
-          "size": 39878,
-          "sha256": "cd0121238ca5bde271fdb5f7e0008167fb3e050a58e7b9edfc9e1183dfd92489"
+          "size": 47561,
+          "sha256": "efcb20de94bdda5da6733c2715bd5d638bbc3e4f5139df0ae56099262ee7a0a2"
         },
         "kb.py": {
-          "size": 18928,
-          "sha256": "dbaeeaa5e848bdfdb63b9241c0c58dad9d60d360c3e73480f37a0d8bce6b3f40"
+          "size": 20734,
+          "sha256": "ab66c7aa7ac30a23eb3268eecf11d7afc85a50dae311dd2834ad2f521aafa396"
         },
         "LICENSE": {
           "size": 1077,
           "sha256": "f262d631b80b7e3ece8b07dec3022b923ac4e9fbee59b556527a5a0f8906e1db"
         },
         "README.md": {
-          "size": 4710,
-          "sha256": "4d775daa393f152a4914a685e58e755380c4cd7a18948df972e98fa5dde23503"
+          "size": 5288,
+          "sha256": "1c7463b49cc76ee47163a60f0a197dd426b0ddf2a96a48be1ad41ba35fcc8b53"
         }
       }
     },
@@ -664,7 +664,7 @@
       "name": "DevOps 故障排查专家系统",
       "description": "研发效能助手 · 根因分析 / 处置步骤 / 回滚与修复",
       "domain": "tech",
-      "rules": 31,
+      "rules": 36,
       "cases_total": 10000,
       "shards": {},
       "engine_md5": "ae204bb4c610a4d6d6c82f3b742c7f1c",
@@ -674,8 +674,8 @@
           "sha256": "856d3fdd756775132bb6e1d2eb1661655915aee74acafceb3dddc731017e2b2d"
         },
         "cases.json": {
-          "size": 6595509,
-          "sha256": "fd9fa3e7bd5a18a8ffc36eb4864508d3efa77daeb8bfbdb58efc42da955934b1"
+          "size": 6356393,
+          "sha256": "12df28e3d369257dc94d8d8225a97152f4b36d4c33024dd467a0812a064e93f3"
         },
         "cli.py": {
           "size": 2535,
@@ -690,20 +690,20 @@
           "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
         },
         "kb.json": {
-          "size": 46932,
-          "sha256": "07ba23bbe0099aa4f9ae8b7cb0ef5413ad3bc70be0e936847e07e34c1d6c6e2f"
+          "size": 54950,
+          "sha256": "3c3d6a4b700206825e6d8b1c20da293e9dffd5b281bebedb7b69c5068aed2b3d"
         },
         "kb.py": {
-          "size": 20791,
-          "sha256": "3e2a5a1efff565a7635af10aa922491d0da1d10cc0f809338a8e135de667c043"
+          "size": 23477,
+          "sha256": "b0348f74ac781782c980f6a8e84dc1a2a59e8be0468325264ca0856eb7e72d07"
         },
         "LICENSE": {
           "size": 1077,
           "sha256": "f262d631b80b7e3ece8b07dec3022b923ac4e9fbee59b556527a5a0f8906e1db"
         },
         "README.md": {
-          "size": 6273,
-          "sha256": "24323c70f30e136cb05e4f47ea248f180d60b7128884d23728dece0dc1ca2094"
+          "size": 6887,
+          "sha256": "90913d57d3219566d2f154126c8e0d2319df3229c49d2f13f069f5f4834d9a50"
         }
       }
     },
@@ -713,7 +713,7 @@
       "name": "无人机飞行与故障诊断专家系统",
       "description": "基于 MYCIN 置信度的飞行异常与故障研判 · 22 条产生式规则",
       "domain": "tech",
-      "rules": 23,
+      "rules": 28,
       "cases_total": 10000,
       "shards": {},
       "engine_md5": "ae204bb4c610a4d6d6c82f3b742c7f1c",
@@ -723,8 +723,8 @@
           "sha256": "856d3fdd756775132bb6e1d2eb1661655915aee74acafceb3dddc731017e2b2d"
         },
         "cases.json": {
-          "size": 9190413,
-          "sha256": "af5d31c83b44b391163a747a70ed615e02c31fe366e5927411d8dd1cbf3ef4a2"
+          "size": 8924981,
+          "sha256": "5c96deaae95d808adddbefa4aa96fabf6458128f5d3af021d451f8fb106edff0"
         },
         "cli.py": {
           "size": 2660,
@@ -739,12 +739,12 @@
           "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
         },
         "kb.json": {
-          "size": 42815,
-          "sha256": "c794fe3c60a4a642cb1d5c6b5b686e275e9e2b38de0f5dbcc9b35d198156da8f"
+          "size": 50808,
+          "sha256": "4f86a1bbefd8d000cc67db6814793c181744b4e50bd32c54a5b7ae87b11cb44d"
         },
         "kb.py": {
-          "size": 21904,
-          "sha256": "9f7ba3dcc2034dd4a95ba7a6f8cd414688baa2d6e75cf0ec33a29e1254498f11"
+          "size": 24688,
+          "sha256": "469724adcd3d9d854d26c746d81264c4514ceb53ea12b2eaffef0deca3ccd0c5"
         },
         "LICENSE": {
           "size": 1077,
@@ -752,7 +752,7 @@
         },
         "README.md": {
           "size": 4419,
-          "sha256": "410cf23a80edbc9f251f2fa81ae29d642c1e03a10d268814b4162c66bf05494f"
+          "sha256": "925ffa12e355aca7fed012c48fb8425e88469d7a3a57a6544c5e56dd75f9c91c"
         }
       }
     },
@@ -1203,7 +1203,7 @@
       "name": "网络故障诊断专家系统",
       "description": "网络排障助手 · 故障定位 / 诊断命令 / 修复建议",
       "domain": "tech",
-      "rules": 26,
+      "rules": 31,
       "cases_total": 10000,
       "shards": {},
       "engine_md5": "ae204bb4c610a4d6d6c82f3b742c7f1c",
@@ -1213,8 +1213,8 @@
           "sha256": "856d3fdd756775132bb6e1d2eb1661655915aee74acafceb3dddc731017e2b2d"
         },
         "cases.json": {
-          "size": 5617749,
-          "sha256": "a37c2449aff055be81a777a5d2bc085c827941fa02076cf5e2d305d67cbb3ef3"
+          "size": 5839295,
+          "sha256": "c07f523a77dbe3d585316f6956bbf4f141f6616dd1306e50232234a3dee4e1e5"
         },
         "cli.py": {
           "size": 2539,
@@ -1229,20 +1229,20 @@
           "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
         },
         "kb.json": {
-          "size": 37560,
-          "sha256": "9a1f138f087fd4c156fc0c51dfab00dceae97360f6ceb4b0a5f9f5dc340ee7b4"
+          "size": 45351,
+          "sha256": "8c4c7222e7ad61eba269d39c1dbcd2f9440a9bc34c63d8ebc647e5ce526bcffd"
         },
         "kb.py": {
-          "size": 17707,
-          "sha256": "c79db75f3ef8308f63a7236c4a40f85fd983fa453be8e1429048850a289e3f2b"
+          "size": 19633,
+          "sha256": "bd9823abb88fd80cc10ae1f9047bc7b004a3a12812d99e0578d43c1f3b84fda9"
         },
         "LICENSE": {
           "size": 1077,
           "sha256": "f262d631b80b7e3ece8b07dec3022b923ac4e9fbee59b556527a5a0f8906e1db"
         },
         "README.md": {
-          "size": 4663,
-          "sha256": "0e1d51cc5604750516254d71bec2b3019a020f1c15cce359942cf97e0d6b638e"
+          "size": 5265,
+          "sha256": "7c15634a58ae79567f7736ebb32200082d84e0a315d4ff0be75141752239c8ff"
         }
       }
     },
@@ -1301,8 +1301,8 @@
       "name": "电脑装机兼容性诊断专家系统",
       "description": "基于 MYCIN 置信度的装机兼容性研判 · 22 条产生式规则",
       "domain": "tech",
-      "rules": 22,
-      "cases_total": 3600,
+      "rules": 27,
+      "cases_total": 10000,
       "shards": {},
       "engine_md5": "ae204bb4c610a4d6d6c82f3b742c7f1c",
       "files": {
@@ -1311,8 +1311,8 @@
           "sha256": "856d3fdd756775132bb6e1d2eb1661655915aee74acafceb3dddc731017e2b2d"
         },
         "cases.json": {
-          "size": 2232837,
-          "sha256": "ee07b8057defecec4835c666078b096e184c469270379fab9f511ea3186a6adb"
+          "size": 6414671,
+          "sha256": "75681e4044322dcc4ac739c9197e529028cd8f0ec2861fa6004cc2a83d5cfd79"
         },
         "cli.py": {
           "size": 2573,
@@ -1327,20 +1327,20 @@
           "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
         },
         "kb.json": {
-          "size": 35349,
-          "sha256": "41decb9efd6adc4295ff0375f42cc854008c7394de4a43262b520546de76cfa3"
+          "size": 43202,
+          "sha256": "491a53afdec2ee117018699b7765195dfe9b6ac2bae6bb824d502c8b70867730"
         },
         "kb.py": {
-          "size": 16034,
-          "sha256": "ccf2f3b9f36acdc745ca3b09a78e4127a05e6ccf6218acadbf7905e3b654261c"
+          "size": 18666,
+          "sha256": "1dda321a9df30cdd9bb86eda1b9b5585f71dc1bcad991e25547beb6e0e451691"
         },
         "LICENSE": {
           "size": 1077,
           "sha256": "f262d631b80b7e3ece8b07dec3022b923ac4e9fbee59b556527a5a0f8906e1db"
         },
         "README.md": {
-          "size": 3471,
-          "sha256": "67cbee515ae77b1d0ac46f542c68b762770dd31804b201f983d0c607ebe9d78d"
+          "size": 3475,
+          "sha256": "791423a32a829114109a35f6526ccdbe7e73347ec0e9e7a5d982c261bac8d7ac"
         }
       }
     },
@@ -1546,8 +1546,8 @@
       "name": "AI 提示词工程诊断专家系统",
       "description": "基于 MYCIN 置信度的提示词质量研判 · 22 条产生式规则",
       "domain": "tech",
-      "rules": 22,
-      "cases_total": 3600,
+      "rules": 27,
+      "cases_total": 10000,
       "shards": {},
       "engine_md5": "ae204bb4c610a4d6d6c82f3b742c7f1c",
       "files": {
@@ -1556,8 +1556,8 @@
           "sha256": "856d3fdd756775132bb6e1d2eb1661655915aee74acafceb3dddc731017e2b2d"
         },
         "cases.json": {
-          "size": 2575414,
-          "sha256": "71210fd1ab1406d80d57563126d3957ea307dd5415de1a2e2d3575c64ce1e64e"
+          "size": 6939347,
+          "sha256": "c7bd4ad82b2421be6e0a03d2004e27823a31234d03b32a2a2ba53c2b8dd8a6d3"
         },
         "cli.py": {
           "size": 2582,
@@ -1572,20 +1572,20 @@
           "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
         },
         "kb.json": {
-          "size": 36287,
-          "sha256": "f1583bf8aa43935f6222097a0d86bcefcc20d9dc064fdda971acdd5cf2b80d6c"
+          "size": 43986,
+          "sha256": "91415ccc660d83e0d24baa28e65a41f6e1714fd730b4c370e6df102b7500d978"
         },
         "kb.py": {
-          "size": 17095,
-          "sha256": "b13ef9a9d0ad1f386c0ee092ef4681724d44c63bf744e91c276fdb9688e2425d"
+          "size": 19708,
+          "sha256": "7427526363c9a389f2bd5ffae25a4bfd4b51e5ec1ae22d54891e79bcd3077408"
         },
         "LICENSE": {
           "size": 1076,
           "sha256": "7ded1d53a1f9094ed5dc924f67485f232f65fdee9c8d1d8b35359113a7e445ea"
         },
         "README.md": {
-          "size": 3514,
-          "sha256": "d4f1ebfcd5b5ec18cc18c3325f8e90a1cfb2644b54727931b7f965f10fea5ba6"
+          "size": 3518,
+          "sha256": "7534ebbb01624a29b3c696c6035a7aa6131ec3a1d0429c7f0b52e82b0b901d4d"
         }
       }
     },
@@ -1644,8 +1644,8 @@
       "name": "网络安全事件研判专家系统",
       "description": "SOC 分析师助手 · 威胁研判 / 处置建议 / 推理轨迹",
       "domain": "tech",
-      "rules": 25,
-      "cases_total": 3600,
+      "rules": 30,
+      "cases_total": 10000,
       "shards": {},
       "engine_md5": "ae204bb4c610a4d6d6c82f3b742c7f1c",
       "files": {
@@ -1654,8 +1654,8 @@
           "sha256": "856d3fdd756775132bb6e1d2eb1661655915aee74acafceb3dddc731017e2b2d"
         },
         "cases.json": {
-          "size": 1843261,
-          "sha256": "1cdf797e902fefb9058107a19f96d7c27c437c4a66cc33835f19185b5ce0bb41"
+          "size": 5495883,
+          "sha256": "df3e14314110a7f66c7757702a9ba9f1a3246a5390250b307beff1e340940201"
         },
         "cli.py": {
           "size": 2496,
@@ -1670,20 +1670,20 @@
           "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
         },
         "kb.json": {
-          "size": 36706,
-          "sha256": "fe63c37c66c0c9caa69b55808d949a2a59a9b8f31efc7017be7af469fca5f525"
+          "size": 44616,
+          "sha256": "c3790005345cd348153d07111f5763213d0dc1b90186088a2e120868ba009be4"
         },
         "kb.py": {
-          "size": 15950,
-          "sha256": "f8255639dbc21c91910821b7454d5c6646f48318beb1b7151255d14b05eb22c3"
+          "size": 17922,
+          "sha256": "a20341ea40b241df40505389a96bd553772fc93d9034d8c432615ac2f1c9a731"
         },
         "LICENSE": {
           "size": 1063,
           "sha256": "d4f60140f4b5dbb2d90a9c03ef3e7c0814defb3e0f68d555579591db7cf9c36e"
         },
         "README.md": {
-          "size": 3505,
-          "sha256": "7fe7294d980f0599a4525ba1925eeb7706812a506eafb096d185557b93ced2eb"
+          "size": 3921,
+          "sha256": "9ff908b1c41c49ffeb0830f4740ee402e243a1c28d8dab9a9f543706ef0c26c0"
         }
       }
     },
@@ -1889,8 +1889,8 @@
       "name": "腕表选购与养护诊断专家系统",
       "description": "基于 MYCIN 置信度的选表与养护研判 · 22 条产生式规则",
       "domain": "tech",
-      "rules": 22,
-      "cases_total": 3600,
+      "rules": 27,
+      "cases_total": 10000,
       "shards": {},
       "engine_md5": "ae204bb4c610a4d6d6c82f3b742c7f1c",
       "files": {
@@ -1899,8 +1899,8 @@
           "sha256": "856d3fdd756775132bb6e1d2eb1661655915aee74acafceb3dddc731017e2b2d"
         },
         "cases.json": {
-          "size": 2218740,
-          "sha256": "7362f181cb47eeb395de700db70319393f8260240bd7da6c40979bfb6c83742e"
+          "size": 6233923,
+          "sha256": "cfb480e7ab89b318563854cbec70d32ee7780169a5d09021eb34e27a9419b66d"
         },
         "cli.py": {
           "size": 2542,
@@ -1915,20 +1915,20 @@
           "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
         },
         "kb.json": {
-          "size": 34136,
-          "sha256": "96acf59390376b095b16e101a810fcc92e4fb06122d5db91f17fc2054ab16960"
+          "size": 42207,
+          "sha256": "bcaf1e9ab587ee6854a4c8477f6eaa79da9f6fc90163d84c54e251b5b724a10f"
         },
         "kb.py": {
-          "size": 15547,
-          "sha256": "07227d699145817282725f90928f01546afa88932d4a31635f7bedc2716c8fc7"
+          "size": 18248,
+          "sha256": "69afd559b115a30489384468f218a05611f0071997c3b8ed03059db3b9a65b95"
         },
         "LICENSE": {
           "size": 1077,
           "sha256": "f262d631b80b7e3ece8b07dec3022b923ac4e9fbee59b556527a5a0f8906e1db"
         },
         "README.md": {
-          "size": 3400,
-          "sha256": "5ed23f3fe6587a37c35329bb9c356e3d1cb4c2b83f9bbacaafd1252ad705fc92"
+          "size": 3404,
+          "sha256": "e6bc5e7a30af2be05821fef43c2f0b8780243a599cadd2287e21d37619054d02"
         }
       }
     },

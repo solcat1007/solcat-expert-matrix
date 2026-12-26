@@ -54,8 +54,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "DR-01",
-        "进阶方案"
+        "进阶方案",
+        "DR-01"
       ],
       "fire_count": 0
     },
@@ -109,8 +109,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "DR-02",
-        "标准方案"
+        "标准方案",
+        "DR-02"
       ],
       "fire_count": 0
     },
@@ -164,8 +164,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "DR-03",
-        "快速建议"
+        "快速建议",
+        "DR-03"
       ],
       "fire_count": 0
     },
@@ -219,8 +219,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "DR-04",
-        "进阶方案"
+        "进阶方案",
+        "DR-04"
       ],
       "fire_count": 0
     },
@@ -274,8 +274,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "DR-05",
-        "进阶方案"
+        "进阶方案",
+        "DR-05"
       ],
       "fire_count": 0
     },
@@ -384,8 +384,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "DR-07",
-        "进阶方案"
+        "进阶方案",
+        "DR-07"
       ],
       "fire_count": 0
     },
@@ -439,8 +439,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "DR-08",
-        "进阶方案"
+        "进阶方案",
+        "DR-08"
       ],
       "fire_count": 0
     },
@@ -604,8 +604,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "DR-11",
-        "标准方案"
+        "标准方案",
+        "DR-11"
       ],
       "fire_count": 0
     },
@@ -659,8 +659,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "标准方案",
-        "DR-12"
+        "DR-12",
+        "标准方案"
       ],
       "fire_count": 0
     },
@@ -714,8 +714,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "DR-13",
-        "标准方案"
+        "标准方案",
+        "DR-13"
       ],
       "fire_count": 0
     },
@@ -769,8 +769,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "进阶方案",
-        "DR-14"
+        "DR-14",
+        "进阶方案"
       ],
       "fire_count": 0
     },
@@ -879,8 +879,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "DR-16",
-        "标准方案"
+        "标准方案",
+        "DR-16"
       ],
       "fire_count": 0
     },
@@ -1044,8 +1044,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "标准方案",
-        "DR-19"
+        "DR-19",
+        "标准方案"
       ],
       "fire_count": 0
     },
@@ -1154,8 +1154,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "DR-21",
-        "快速建议"
+        "快速建议",
+        "DR-21"
       ],
       "fire_count": 0
     },
@@ -1209,8 +1209,283 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "DR-22",
-        "快速建议"
+        "快速建议",
+        "DR-22"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "DR-23",
+      "name": "穿越机高速机动电调过热限流",
+      "conditions": [
+        {
+          "key": "机型",
+          "op": "==",
+          "value": "穿越机",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "异常现象",
+          "op": "contains",
+          "value": "电机异响/震动异常",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "穿越机高油门放电致电调MOSFET过温",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:穿越机高油门放电致电调MOSFET过温",
+          "value": "穿越机高油门放电致电调MOSFET过温",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#DR-23",
+          "value": "FPV 穿越机剧烈暴力飞行后出现动力瞬间衰减或抽搐：着陆检查电调与电机绕组温度，降低桨叶螺距或更换更高持续电流规格电调（如 45A→60A）。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.88,
+      "priority": 24,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "标准方案",
+        "DR-23"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "DR-24",
+      "name": "植保大负载电池散热与插头检查",
+      "conditions": [
+        {
+          "key": "机型",
+          "op": "==",
+          "value": "植保多旋翼",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "运维记录",
+          "op": "contains",
+          "value": "电池循环次数高",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "植保高倍率连续作业致接插件打火氧化",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:植保高倍率连续作业致接插件打火氧化",
+          "value": "植保高倍率连续作业致接插件打火氧化",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#DR-24",
+          "value": "植保多旋翼大电流高负载连续起降后切勿立即给滚烫电池充电：静置冷却至 40℃ 以下再充，定期检查 XT90/AS150 插头弹片弹性与黑化氧化痕迹。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.9,
+      "priority": 26,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "进阶方案",
+        "DR-24"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "DR-25",
+      "name": "姿态模式ATTI无GPS风飘失控预防",
+      "conditions": [
+        {
+          "key": "飞行模式",
+          "op": "==",
+          "value": "姿态/ATTI模式",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "飞行场景",
+          "op": "contains",
+          "value": "强风/阵风环境",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "ATTI姿态模式抗风失衡偏航风险",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:ATTI姿态模式抗风失衡偏航风险",
+          "value": "ATTI姿态模式抗风失衡偏航风险",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#DR-25",
+          "value": "卫星数不足自动切入 ATTI 姿态模式后飞机失去水平定点刹车能力，在强风中会随风高速漂移：立即手动推杆逆风稳住位置，提升高度避障并目视飞回。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.89,
+      "priority": 28,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "DR-25",
+        "进阶方案"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "DR-26",
+      "name": "电芯老化叠加低温双压降迫降警报",
+      "conditions": [
+        {
+          "key": "诊断:锂电池单体压差/老化致大电流下电压骤降",
+          "op": "==",
+          "value": "锂电池单体压差/老化致大电流下电压骤降",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "飞行场景",
+          "op": "contains",
+          "value": "低温环境",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "老化电芯遇低温内阻倍增触发空中断电高危",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:老化电芯遇低温内阻倍增触发空中断电高危",
+          "value": "老化电芯遇低温内阻倍增触发空中断电高危",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#DR-26",
+          "value": "【二阶推导】高循环次数老化电芯一旦在低温环境起飞，极易在大油门拉升时触发单芯跌破 3.0V 保护瞬间失控坠机：立即终止任务低空就近降落，该组电池严禁寒区飞行并作退役处理。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.96,
+      "priority": 34,
+      "description": "二阶推理",
+      "enabled": true,
+      "tags": [
+        "进阶方案",
+        "DR-26"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "DR-27",
+      "name": "综合未点检伴GPS异常禁飞审查",
+      "conditions": [
+        {
+          "key": "诊断:传感器与固件长期未维护的综合点检建议",
+          "op": "==",
+          "value": "传感器与固件长期未维护的综合点检建议",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "异常现象",
+          "op": "contains",
+          "value": "GPS定位异常",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "传感器漂移兼定位异常未校准全面停飞检修",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:传感器漂移兼定位异常未校准全面停飞检修",
+          "value": "传感器漂移兼定位异常未校准全面停飞检修",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#DR-27",
+          "value": "【三阶推导】传感器与固件长期未校准同时在飞行中出现 GPS 定位异常，飞控融合姿态估计算法不可信：立即切换平稳姿态控制降落，完整执行 IMU 六面校准、指南针校准及固件升级后再试飞。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.93,
+      "priority": 35,
+      "description": "三阶推理",
+      "enabled": true,
+      "tags": [
+        "进阶方案",
+        "DR-27"
       ],
       "fire_count": 0
     },
@@ -1263,8 +1538,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "彩蛋模式",
-        "DR-EGG"
+        "DR-EGG",
+        "彩蛋模式"
       ],
       "fire_count": 0
     }

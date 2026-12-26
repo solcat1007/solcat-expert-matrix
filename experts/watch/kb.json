@@ -384,8 +384,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "标准方案",
-        "WT-07"
+        "WT-07",
+        "标准方案"
       ],
       "fire_count": 0
     },
@@ -439,8 +439,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "标准方案",
-        "WT-08"
+        "WT-08",
+        "标准方案"
       ],
       "fire_count": 0
     },
@@ -549,8 +549,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "WT-10",
-        "快速建议"
+        "快速建议",
+        "WT-10"
       ],
       "fire_count": 0
     },
@@ -769,8 +769,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "WT-14",
-        "快速建议"
+        "快速建议",
+        "WT-14"
       ],
       "fire_count": 0
     },
@@ -824,8 +824,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "WT-15",
-        "快速建议"
+        "快速建议",
+        "WT-15"
       ],
       "fire_count": 0
     },
@@ -989,8 +989,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "进阶方案",
-        "WT-18"
+        "WT-18",
+        "进阶方案"
       ],
       "fire_count": 0
     },
@@ -1037,8 +1037,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "WT-19",
-        "快速建议"
+        "快速建议",
+        "WT-19"
       ],
       "fire_count": 0
     },
@@ -1092,8 +1092,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "标准方案",
-        "WT-20"
+        "WT-20",
+        "标准方案"
       ],
       "fire_count": 0
     },
@@ -1149,6 +1149,288 @@
       "tags": [
         "WT-21",
         "标准方案"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "WT-22",
+      "name": "高端收藏机械表防潮防磁养护",
+      "conditions": [
+        {
+          "key": "机芯类型",
+          "op": "==",
+          "value": "机械",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "购买目的",
+          "op": "contains",
+          "value": "收藏保值",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "预算档位",
+          "op": "==",
+          "value": "高端",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "高端机械收藏腕表恒湿防磁与定期洗油方案",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:高端机械收藏腕表恒湿防磁与定期洗油方案",
+          "value": "高端机械收藏腕表恒湿防磁与定期洗油方案",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#WT-22",
+          "value": "高端收藏向机械表切忌长期置入高湿或强磁环境：独立存放于干燥防磁表盒，每 4–5 年送官方或资深独立制表师保养洗油一次以防表油干涸磨损轮系。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.9,
+      "priority": 26,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "WT-22",
+        "进阶方案"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "WT-23",
+      "name": "大表径匹配细腕围佩戴警告",
+      "conditions": [
+        {
+          "key": "表径",
+          "op": ">=",
+          "value": 44,
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "佩戴场景",
+          "op": "contains",
+          "value": "正装",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "表径超过44mm易出现表耳悬空不贴合",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:表径超过44mm易出现表耳悬空不贴合",
+          "value": "表径超过44mm易出现表耳悬空不贴合",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "快速建议",
+          "cf": 0.82,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#WT-23",
+          "value": "44mm 以上大表径腕表在常规亚洲腕围上极易出现表耳越出腕骨边缘导致佩戴晃动：选表重点关注「表耳到表耳长度（Lug-to-Lug ≤ 48mm）」而不仅看表径。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.85,
+      "priority": 23,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "快速建议",
+        "WT-23"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "WT-24",
+      "name": "光动能腕表长期遮光亏电停走",
+      "conditions": [
+        {
+          "key": "机芯类型",
+          "op": "==",
+          "value": "光动能",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "保养误区",
+          "op": "contains",
+          "value": "长期不戴不上链",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "光动能/太阳能表长期暗处存放致电容亏电",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:光动能/太阳能表长期暗处存放致电容亏电",
+          "value": "光动能/太阳能表长期暗处存放致电容亏电",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "快速建议",
+          "cf": 0.82,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#WT-24",
+          "value": "光动能石英表并非永久免维护：若长期放入抽屉无光照射会进入低电偷停（秒针每 2 秒跳一次）：置于窗口散射自然光下充电 1–2 天即可恢复，切忌高温暴晒直烤表盘。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.88,
+      "priority": 24,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "快速建议",
+        "WT-24"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "WT-25",
+      "name": "机械表受磁走快与停走误区叠查",
+      "conditions": [
+        {
+          "key": "保养误区",
+          "op": "contains",
+          "value": "经常接触磁场",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "日误差秒",
+          "op": ">=",
+          "value": 20,
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "机械表游丝受磁粘连致日差大幅偏快预警",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:机械表游丝受磁粘连致日差大幅偏快预警",
+          "value": "机械表游丝受磁粘连致日差大幅偏快预警",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#WT-25",
+          "value": "【二阶推导】机械表经常接触手机/平板磁吸/笔记本电脑音响极易导致游丝受磁粘连，表现为日误差突然暴增 +20 秒以上：先远离强磁源并用手机指南针测磁化，送修使用专业消磁仪 10 秒即可恢复。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.92,
+      "priority": 31,
+      "description": "二阶推理",
+      "enabled": true,
+      "tags": [
+        "WT-25",
+        "进阶方案"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "WT-26",
+      "name": "高端潜水表表冠未旋紧涉水进水急救",
+      "conditions": [
+        {
+          "key": "诊断:潜水级防水腕表",
+          "op": "==",
+          "value": "潜水级防水腕表",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "保养误区",
+          "op": "contains",
+          "value": "表冠未旋紧",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "未旋紧把头下水致表壳进水起雾紧急止损",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:未旋紧把头下水致表壳进水起雾紧急止损",
+          "value": "未旋紧把头下水致表壳进水起雾紧急止损",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#WT-26",
+          "value": "【三阶推导】潜水级腕表虽标称高防水，但一旦表冠未旋紧状态下下水或洗热水澡极易因水压/水蒸气渗入导致盘面起雾锈蚀机芯：切勿用吹风机热风直吹（会烧坏防水圈），立即送售后开盖烘干除湿防生锈。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.96,
+      "priority": 34,
+      "description": "三阶推理",
+      "enabled": true,
+      "tags": [
+        "WT-26",
+        "进阶方案"
       ],
       "fire_count": 0
     },

@@ -54,8 +54,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "常规处理",
-        "DEV-01"
+        "DEV-01",
+        "常规处理"
       ],
       "fire_count": 0
     },
@@ -109,8 +109,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "常规处理",
-        "DEV-02"
+        "DEV-02",
+        "常规处理"
       ],
       "fire_count": 0
     },
@@ -164,8 +164,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "常规处理",
-        "DEV-03"
+        "DEV-03",
+        "常规处理"
       ],
       "fire_count": 0
     },
@@ -219,8 +219,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "DEV-04",
-        "常规处理"
+        "常规处理",
+        "DEV-04"
       ],
       "fire_count": 0
     },
@@ -274,8 +274,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "观察",
-        "DEV-05"
+        "DEV-05",
+        "观察"
       ],
       "fire_count": 0
     },
@@ -322,8 +322,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "观察",
-        "DEV-06"
+        "DEV-06",
+        "观察"
       ],
       "fire_count": 0
     },
@@ -377,8 +377,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "常规处理",
-        "DEV-07"
+        "DEV-07",
+        "常规处理"
       ],
       "fire_count": 0
     },
@@ -432,8 +432,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "优先处理",
-        "DEV-08"
+        "DEV-08",
+        "优先处理"
       ],
       "fire_count": 0
     },
@@ -487,8 +487,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "常规处理",
-        "DEV-09"
+        "DEV-09",
+        "常规处理"
       ],
       "fire_count": 0
     },
@@ -535,8 +535,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "DEV-10",
-        "紧急事故"
+        "紧急事故",
+        "DEV-10"
       ],
       "fire_count": 0
     },
@@ -583,8 +583,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "优先处理",
-        "DEV-11"
+        "DEV-11",
+        "优先处理"
       ],
       "fire_count": 0
     },
@@ -638,8 +638,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "优先处理",
-        "DEV-12"
+        "DEV-12",
+        "优先处理"
       ],
       "fire_count": 0
     },
@@ -686,8 +686,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "优先处理",
-        "DEV-13"
+        "DEV-13",
+        "优先处理"
       ],
       "fire_count": 0
     },
@@ -734,8 +734,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "优先处理",
-        "DEV-14"
+        "DEV-14",
+        "优先处理"
       ],
       "fire_count": 0
     },
@@ -782,8 +782,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "常规处理",
-        "DEV-15"
+        "DEV-15",
+        "常规处理"
       ],
       "fire_count": 0
     },
@@ -947,8 +947,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "常规处理",
-        "DEV-18"
+        "DEV-18",
+        "常规处理"
       ],
       "fire_count": 0
     },
@@ -1057,8 +1057,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "常规处理",
-        "DEV-20"
+        "DEV-20",
+        "常规处理"
       ],
       "fire_count": 0
     },
@@ -1105,8 +1105,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "紧急事故",
-        "DEV-21"
+        "DEV-21",
+        "紧急事故"
       ],
       "fire_count": 0
     },
@@ -1160,8 +1160,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "紧急事故",
-        "DEV-22"
+        "DEV-22",
+        "紧急事故"
       ],
       "fire_count": 0
     },
@@ -1208,8 +1208,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "优先处理",
-        "DEV-23"
+        "DEV-23",
+        "优先处理"
       ],
       "fire_count": 0
     },
@@ -1318,8 +1318,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "常规处理",
-        "DEV-25"
+        "DEV-25",
+        "常规处理"
       ],
       "fire_count": 0
     },
@@ -1373,8 +1373,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "常规处理",
-        "DEV-26"
+        "DEV-26",
+        "常规处理"
       ],
       "fire_count": 0
     },
@@ -1538,8 +1538,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "DEV-29",
-        "紧急事故"
+        "紧急事故",
+        "DEV-29"
       ],
       "fire_count": 0
     },
@@ -1593,8 +1593,290 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "优先处理",
-        "DEV-30"
+        "DEV-30",
+        "优先处理"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "DEV-31",
+      "name": "Docker镜像层暴涨与构建缓慢",
+      "conditions": [
+        {
+          "key": "平台",
+          "op": "==",
+          "value": "Docker",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "故障现象",
+          "op": "contains",
+          "value": "构建失败",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "Dockerfile未做多阶段构建致镜像臃肿",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:Dockerfile未做多阶段构建致镜像臃肿",
+          "value": "Dockerfile未做多阶段构建致镜像臃肿",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "常规处理",
+          "cf": 0.85,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#DEV-31",
+          "value": "构建慢且镜像体积过大常因依赖缓存失效或打包进了编译工具链：改用 multi-stage 多阶段构建、将变动频率低的 COPY package/requirements 前置，并清理包管理器缓存。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.87,
+      "priority": 24,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "DEV-31",
+        "常规处理"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "DEV-32",
+      "name": "GitHub Actions流水线产物失效",
+      "conditions": [
+        {
+          "key": "平台",
+          "op": "==",
+          "value": "GitHub Actions",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "故障现象",
+          "op": "contains",
+          "value": "制品丢失",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "CI工作流权限或制品缓存键冲突",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:CI工作流权限或制品缓存键冲突",
+          "value": "CI工作流权限或制品缓存键冲突",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "常规处理",
+          "cf": 0.85,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#DEV-32",
+          "value": "检查 workflow GITHUB_TOKEN permissions 权限声明与 actions/cache key 哈希前缀，避免并发矩阵任务覆盖同一缓存路径。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.86,
+      "priority": 23,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "常规处理",
+        "DEV-32"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "DEV-33",
+      "name": "发布后CPU飙高伴接口500",
+      "conditions": [
+        {
+          "key": "变更历史",
+          "op": "==",
+          "value": "刚发布新版本",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "故障现象",
+          "op": "contains",
+          "value": "CPU飙高",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "故障现象",
+          "op": "contains",
+          "value": "接口500错误",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "新版本死循环或正则表达式回溯炸弹",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:新版本死循环或正则表达式回溯炸弹",
+          "value": "新版本死循环或正则表达式回溯炸弹",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "优先处理",
+          "cf": 0.92,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#DEV-33",
+          "value": "刚发布新版本即出现应用 CPU 满载伴随接口 500：抓取线上火焰图/pprof 定位热点函数，先按灰度回滚止血再修复高复杂度逻辑。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.92,
+      "priority": 33,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "DEV-33",
+        "优先处理"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "DEV-34",
+      "name": "TLS握手失败阻断发布回滚核查",
+      "conditions": [
+        {
+          "key": "诊断:证书过期或证书链不完整致 TLS 握手失败",
+          "op": "==",
+          "value": "证书过期或证书链不完整致 TLS 握手失败",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "故障现象",
+          "op": "contains",
+          "value": "服务不可用",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "证书失效叠加发布故障引发全站入口不可用",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:证书失效叠加发布故障引发全站入口不可用",
+          "value": "证书失效叠加发布故障引发全站入口不可用",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "紧急事故",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#DEV-34",
+          "value": "【二阶推导】TLS 握手失败同时伴随服务不可用时，回滚业务代码无法修复证书本身：立即在 Ingress/CDN 网关侧紧急下发有效证书链并检查 cert-manager 自动续期日志。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.95,
+      "priority": 40,
+      "description": "二阶推理",
+      "enabled": true,
+      "tags": [
+        "紧急事故",
+        "DEV-34"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "DEV-35",
+      "name": "慢查询延迟飙升拖垮K8s探针重启",
+      "conditions": [
+        {
+          "key": "诊断:发布后慢查询或索引缺失致接口延迟飙升",
+          "op": "==",
+          "value": "发布后慢查询或索引缺失致接口延迟飙升",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "故障现象",
+          "op": "contains",
+          "value": "容器反复重启",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "下游慢SQL级联引发K8s存活探针雪崩重启",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:下游慢SQL级联引发K8s存活探针雪崩重启",
+          "value": "下游慢SQL级联引发K8s存活探针雪崩重启",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "紧急事故",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#DEV-35",
+          "value": "【三阶推导】发布后慢查询引发接口响应超时并反过来触发容器存活探针（livenessProbe）超时重启，会形成越重启越雪崩的死循环：立即回滚变更或临时放宽 livenessProbe 阈值并补齐数据库索引。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.94,
+      "priority": 41,
+      "description": "三阶推理",
+      "enabled": true,
+      "tags": [
+        "紧急事故",
+        "DEV-35"
       ],
       "fire_count": 0
     },

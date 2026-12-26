@@ -288,8 +288,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "SEC-05",
-        "立即上报"
+        "立即上报",
+        "SEC-05"
       ],
       "fire_count": 0
     },
@@ -460,8 +460,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "隔离处置",
-        "SEC-08"
+        "SEC-08",
+        "隔离处置"
       ],
       "fire_count": 0
     },
@@ -570,8 +570,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "隔离处置",
-        "SEC-10"
+        "SEC-10",
+        "隔离处置"
       ],
       "fire_count": 0
     },
@@ -735,8 +735,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "SEC-13",
-        "封禁"
+        "封禁",
+        "SEC-13"
       ],
       "fire_count": 0
     },
@@ -790,8 +790,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "SEC-14",
-        "封禁"
+        "封禁",
+        "SEC-14"
       ],
       "fire_count": 0
     },
@@ -900,8 +900,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "SEC-16",
-        "封禁"
+        "封禁",
+        "SEC-16"
       ],
       "fire_count": 0
     },
@@ -1017,8 +1017,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "SEC-18",
-        "核实观察"
+        "核实观察",
+        "SEC-18"
       ],
       "fire_count": 0
     },
@@ -1134,8 +1134,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "隔离处置",
-        "SEC-20"
+        "SEC-20",
+        "隔离处置"
       ],
       "fire_count": 0
     },
@@ -1189,8 +1189,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "SEC-21",
-        "封禁"
+        "封禁",
+        "SEC-21"
       ],
       "fire_count": 0
     },
@@ -1306,8 +1306,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "SEC-23",
-        "封禁"
+        "封禁",
+        "SEC-23"
       ],
       "fire_count": 0
     },
@@ -1369,6 +1369,281 @@
       "enabled": true,
       "tags": [
         "SEC-24",
+        "立即上报"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "SEC-25",
+      "name": "内网横向扫描与域控高危预警",
+      "conditions": [
+        {
+          "key": "特征",
+          "op": "contains",
+          "value": "横向扫描",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "特征",
+          "op": "contains",
+          "value": "域控异常",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "内网横向移动逼近域控制器高危事件",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:内网横向移动逼近域控制器高危事件",
+          "value": "内网横向移动逼近域控制器高危事件",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "立即上报",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#SEC-25",
+          "value": "当域控制器或核心服务器监测到 SMB/WinRM 横向扫描并发出提权行为告警时，攻击者已进入 Kill Chain 后期：立即隔离受控跳板机、禁用可疑域管凭据并导出全网 Kerberos 票据日志。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.96,
+      "priority": 38,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "SEC-25",
+        "立即上报"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "SEC-26",
+      "name": "恶意挖矿进程占满算力告警",
+      "conditions": [
+        {
+          "key": "特征",
+          "op": "contains",
+          "value": "挖矿进程",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "资产类型",
+          "op": "==",
+          "value": "服务器",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "主机被植入加密货币挖矿木马",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:主机被植入加密货币挖矿木马",
+          "value": "主机被植入加密货币挖矿木马",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "隔离处置",
+          "cf": 0.95,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#SEC-26",
+          "value": "发现挖矿进程伴随外联矿池流量：切勿仅 kill 进程了事（常伴定时任务/systemd 守护拉起），需全面排查 crontab、SSH authorized_keys、Web 漏洞入口并断网清理持久化项。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.91,
+      "priority": 32,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "隔离处置",
+        "SEC-26"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "SEC-27",
+      "name": "Webshell告警与反弹Shell联动",
+      "conditions": [
+        {
+          "key": "特征",
+          "op": "contains",
+          "value": "webshell告警",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "特征",
+          "op": "contains",
+          "value": "反弹Shell",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "Web应用已被攻破并建立交互式后门",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:Web应用已被攻破并建立交互式后门",
+          "value": "Web应用已被攻破并建立交互式后门",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "立即上报",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#SEC-27",
+          "value": "Webshell 告警叠加反弹 Shell 表明攻击者已获得服务器交互控制权：立即摘除该节点负载均衡/WAF 封禁源 IP，保留内存与 Web 访问日志取证并排查上传漏洞与反序列化入口。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.97,
+      "priority": 39,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "SEC-27",
+        "立即上报"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "SEC-28",
+      "name": "钓鱼失陷叠加外发流量数据窃密",
+      "conditions": [
+        {
+          "key": "诊断:钓鱼攻击导致账号失陷",
+          "op": "==",
+          "value": "钓鱼攻击导致账号失陷",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "特征",
+          "op": "contains",
+          "value": "异常外发流量",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "钓鱼失陷主机已进入敏感数据外传阶段",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:钓鱼失陷主机已进入敏感数据外传阶段",
+          "value": "钓鱼失陷主机已进入敏感数据外传阶段",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "立即上报",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#SEC-28",
+          "value": "【二阶推导】钓鱼攻击导致账号失陷后又检测到异常外发流量或 DNS 隧道，说明攻击已从入口突破升级为实质性数据外泄：立即在网关阻断外联 C2 并强制全盘重置该账号及关联会话 Token。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.96,
+      "priority": 40,
+      "description": "二阶推理",
+      "enabled": true,
+      "tags": [
+        "SEC-28",
+        "立即上报"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "SEC-29",
+      "name": "深夜爆破失陷叠加数据库导出升级",
+      "conditions": [
+        {
+          "key": "诊断:暴力破解成功（账号失陷）",
+          "op": "==",
+          "value": "暴力破解成功（账号失陷）",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "特征",
+          "op": "contains",
+          "value": "数据库导出",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "高危拖库事件（爆破失陷兼批量导出）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:高危拖库事件（爆破失陷兼批量导出）",
+          "value": "高危拖库事件（爆破失陷兼批量导出）",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "立即上报",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#SEC-29",
+          "value": "【三阶推导】深夜暴力破解成功并直接发起数据库导出行为属于最高等级数据泄露事件：立即阻断数据库外联访问、吊销所有静态账号密钥、冻结快照留存证据并按合规要求启动安全应急通告。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.98,
+      "priority": 42,
+      "description": "三阶推理",
+      "enabled": true,
+      "tags": [
+        "SEC-29",
         "立即上报"
       ],
       "fire_count": 0

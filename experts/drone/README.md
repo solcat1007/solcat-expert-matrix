@@ -30,7 +30,7 @@
 
 ## 📚 案例资料库（10,000 条）
 
-`cases.json` 收录 10,000 条由 SOLCAT 推理内核基于 22 条真实规则派生的教学案例，每条包含 `id / rule / diag / level / cf / facts / narr / basis / advice / seed` 十个字段，叙述文案由领域语料模板确定性生成、非灌水重复；案例 CF 落在 0.6–0.99 区间。
+`cases.json` 收录 10,000 条由 SOLCAT 推理内核基于 27 条真实规则派生的教学案例，每条包含 `id / rule / diag / level / cf / facts / narr / basis / advice / seed` 十个字段，叙述文案由领域语料模板确定性生成、非灌水重复；案例 CF 落在 0.6–0.99 区间。
 
 > 说明：资料库为结构化教学演示数据，非真实飞行事故或维修个案记录；案例总数为 10,000，与 `matrix.json` 登记一致。
 

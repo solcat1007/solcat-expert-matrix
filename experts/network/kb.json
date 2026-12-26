@@ -102,8 +102,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "优先排查",
-        "NET-02"
+        "NET-02",
+        "优先排查"
       ],
       "fire_count": 0
     },
@@ -150,8 +150,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "优先排查",
-        "NET-03"
+        "NET-03",
+        "优先排查"
       ],
       "fire_count": 0
     },
@@ -198,8 +198,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "优先排查",
-        "NET-04"
+        "NET-04",
+        "优先排查"
       ],
       "fire_count": 0
     },
@@ -253,8 +253,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "观察",
-        "NET-05"
+        "NET-05",
+        "观察"
       ],
       "fire_count": 0
     },
@@ -301,8 +301,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "优先排查",
-        "NET-06"
+        "NET-06",
+        "优先排查"
       ],
       "fire_count": 0
     },
@@ -349,8 +349,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "优先排查",
-        "NET-07"
+        "NET-07",
+        "优先排查"
       ],
       "fire_count": 0
     },
@@ -459,8 +459,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "紧急中断",
-        "NET-09"
+        "NET-09",
+        "紧急中断"
       ],
       "fire_count": 0
     },
@@ -507,8 +507,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "NET-10",
-        "优先排查"
+        "优先排查",
+        "NET-10"
       ],
       "fire_count": 0
     },
@@ -555,8 +555,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "常规排查",
-        "NET-11"
+        "NET-11",
+        "常规排查"
       ],
       "fire_count": 0
     },
@@ -658,8 +658,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "优先排查",
-        "NET-13"
+        "NET-13",
+        "优先排查"
       ],
       "fire_count": 0
     },
@@ -864,8 +864,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "优先排查",
-        "NET-17"
+        "NET-17",
+        "优先排查"
       ],
       "fire_count": 0
     },
@@ -967,8 +967,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "常规排查",
-        "NET-19"
+        "NET-19",
+        "常规排查"
       ],
       "fire_count": 0
     },
@@ -1303,6 +1303,281 @@
       "fire_count": 0
     },
     {
+      "id": "NET-26",
+      "name": "VPN连接失败或频繁断连",
+      "conditions": [
+        {
+          "key": "故障现象",
+          "op": "contains",
+          "value": "VPN连接失败",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "网络层级",
+          "op": "==",
+          "value": "网络层",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "VPN隧道协商超时或MTU分片阻断",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:VPN隧道协商超时或MTU分片阻断",
+          "value": "VPN隧道协商超时或MTU分片阻断",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "优先排查",
+          "cf": 0.92,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#NET-26",
+          "value": "VPN 握手失败或连通后打不开内网系统，多为 UDP 500/4500 端口被阻断或外网路径 MTU 过大导致分片丢失：检查防火墙放行、将隧道 MTU 下调至 1360–1400 并核对证书有效期。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.89,
+      "priority": 26,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "NET-26",
+        "优先排查"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "NET-27",
+      "name": "无线AP信道干扰与信号弱",
+      "conditions": [
+        {
+          "key": "设备类型",
+          "op": "==",
+          "value": "无线AP",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "故障现象",
+          "op": "contains",
+          "value": "WiFi信号弱",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "2.4G同频拥塞或AP发射功率错配",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:2.4G同频拥塞或AP发射功率错配",
+          "value": "2.4G同频拥塞或AP发射功率错配",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "常规排查",
+          "cf": 0.85,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#NET-27",
+          "value": "WiFi 信号格满但网速慢或高延迟：用扫描仪避开同频重叠信道（2.4G 仅选 1/6/11，优先切换 5GHz 80MHz 频宽），排查金属屏蔽与过远漫游粘连问题。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.87,
+      "priority": 24,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "常规排查",
+        "NET-27"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "NET-28",
+      "name": "广播风暴与网络环路阻断",
+      "conditions": [
+        {
+          "key": "设备类型",
+          "op": "==",
+          "value": "交换机",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "故障现象",
+          "op": "contains",
+          "value": "网络环路",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "二层交换机环路引发广播风暴瘫痪全网",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:二层交换机环路引发广播风暴瘫痪全网",
+          "value": "二层交换机环路引发广播风暴瘫痪全网",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "紧急中断",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#NET-28",
+          "value": "全网突然时断时续、交换机端口指示灯狂闪同步满负载：极可能是下联桌下小交换机误接成环！立即分批拔除异常端口或开启 STP/BPDU Guard 与风暴抑制定位环路源头。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.96,
+      "priority": 35,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "NET-28",
+        "紧急中断"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "NET-29",
+      "name": "严重丢包叠加高延迟链路定位",
+      "conditions": [
+        {
+          "key": "诊断:严重丢包链路故障",
+          "op": "==",
+          "value": "严重丢包链路故障",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "故障现象",
+          "op": "contains",
+          "value": "高延迟",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "广域出口拥塞或光衰过大引发重传雪崩",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:广域出口拥塞或光衰过大引发重传雪崩",
+          "value": "广域出口拥塞或光衰过大引发重传雪崩",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "优先排查",
+          "cf": 0.92,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#NET-29",
+          "value": "【二阶推导】已确认丢包率超 5% 的严重丢包并伴随高延迟，TCP 滑动窗口会频繁退避至最低速率：分段执行 mtr/traceroute 定位首跳丢包节点，检查光模块收发功率（dBm）与带宽是否打满。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.93,
+      "priority": 36,
+      "description": "二阶推理",
+      "enabled": true,
+      "tags": [
+        "NET-29",
+        "优先排查"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "NET-30",
+      "name": "防火墙全阻断兼全网影响紧急回退",
+      "conditions": [
+        {
+          "key": "诊断:防火墙故障或策略全阻断",
+          "op": "==",
+          "value": "防火墙故障或策略全阻断",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "作用域",
+          "op": "==",
+          "value": "全网",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "全网策略误下发致出口断网紧急回滚",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:全网策略误下发致出口断网紧急回滚",
+          "value": "全网策略误下发致出口断网紧急回滚",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "紧急中断",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#NET-30",
+          "value": "【三阶推导】防火墙全阻断导致全网范围无法上网，极可能是刚变更 ACL/NAT 规则顺序错误（如 deny any 置于顶部）：立即通过带外管理口（Console/OOB）恢复上一版可用配置备份。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.96,
+      "priority": 38,
+      "description": "三阶推理",
+      "enabled": true,
+      "tags": [
+        "NET-30",
+        "紧急中断"
+      ],
+      "fire_count": 0
+    },
+    {
       "id": "NET-EGG",
       "name": "NETCAT-PING 隐藏协议",
       "conditions": [
@@ -1351,8 +1626,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "NET-EGG",
-        "彩蛋模式"
+        "彩蛋模式",
+        "NET-EGG"
       ],
       "fire_count": 0
     }

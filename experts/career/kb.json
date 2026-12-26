@@ -1346,6 +1346,270 @@
       "fire_count": 0
     },
     {
+      "id": "CAR-26",
+      "name": "AI Agent 与 LLM 应用工程师",
+      "conditions": [
+        {
+          "key": "技能",
+          "op": "contains",
+          "value": "Python",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "技能",
+          "op": "contains",
+          "value": "TypeScript",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "兴趣",
+          "op": "==",
+          "value": "算法模型",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "期望",
+          "op": "contains",
+          "value": "创新",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "岗位:AI Agent / LLM 应用工程师",
+          "value": "AI Agent / LLM 应用工程师",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议·CAR-26",
+          "value": "能力差距：工具编排与评测体系建设。学习路径：Prompt/结构化输出 → RAG 与混合检索 → MCP 工具协议与多智能体工作流 → 自动化评测集。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.92,
+      "priority": 14,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "IT",
+        "职业规划"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "CAR-27",
+      "name": "云原生平台架构师",
+      "conditions": [
+        {
+          "key": "技能",
+          "op": "contains",
+          "value": "Go",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "技能",
+          "op": "contains",
+          "value": "Kubernetes",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "技能",
+          "op": "contains",
+          "value": "Docker",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "工作年限",
+          "op": "==",
+          "value": "5年以上",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "岗位:云原生平台工程师 / SRE 架构师",
+          "value": "云原生平台工程师 / SRE 架构师",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议·CAR-27",
+          "value": "能力差距：多集群治理与可观测性。学习路径：K8s Operator 开发 → Service Mesh / eBPF → 混沌工程与 FinOps 成本治理。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.94,
+      "priority": 15,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "IT",
+        "职业规划"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "CAR-28",
+      "name": "跨端桌面与工具链工程师",
+      "conditions": [
+        {
+          "key": "技能",
+          "op": "contains",
+          "value": "Rust",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "技能",
+          "op": "contains",
+          "value": "TypeScript",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "兴趣",
+          "op": "==",
+          "value": "前端交互",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "岗位:Rust + Web 工具链与桌面应用工程师",
+          "value": "Rust + Web 工具链与桌面应用工程师",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议·CAR-28",
+          "value": "能力差距：系统性能与 FFI 边界。学习路径：Tauri / WebAssembly → 异步 I/O 与本地索引 → 打包签名与增量更新体系。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.89,
+      "priority": 12,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "IT",
+        "职业规划"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "CAR-29",
+      "name": "算法工程化 MLOps 双轨进阶",
+      "conditions": [
+        {
+          "key": "岗位:算法工程师(深度学习)",
+          "op": "==",
+          "value": "算法工程师(深度学习)",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "技能",
+          "op": "contains",
+          "value": "Docker",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "技能",
+          "op": "contains",
+          "value": "Kubernetes",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "岗位:大模型推理优化 / MLOps 资深工程师",
+          "value": "大模型推理优化 / MLOps 资深工程师",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议·CAR-29",
+          "value": "【二阶推导】在深度学习算法背景上叠加 Docker/K8s 容器编排能力，极具稀缺竞争力：重点突破 vLLM/TensorRT 量化部署与分布式训练容错调度。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.95,
+      "priority": 18,
+      "description": "二阶推理",
+      "enabled": true,
+      "tags": [
+        "IT",
+        "职业规划"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "CAR-30",
+      "name": "全栈后端高薪架构跃迁",
+      "conditions": [
+        {
+          "key": "岗位:全栈工程师",
+          "op": "==",
+          "value": "全栈工程师",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "工作年限",
+          "op": "==",
+          "value": "5年以上",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "期望",
+          "op": "contains",
+          "value": "高薪",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "岗位:全栈技术负责人 (Tech Lead)",
+          "value": "全栈技术负责人 (Tech Lead)",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议·CAR-30",
+          "value": "【三阶推导】5 年以上全栈经验叠加高薪目标，应从单点编码转向端到端架构决策与团队提效：强化领域建模、高并发容量规划与跨团队技术方案评审。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.93,
+      "priority": 19,
+      "description": "三阶推理",
+      "enabled": true,
+      "tags": [
+        "IT",
+        "职业规划"
+      ],
+      "fire_count": 0
+    },
+    {
       "id": "CAR-EGG-01",
       "name": "【隐藏】SOLCAT 全栈龙 · 创世工程师",
       "conditions": [

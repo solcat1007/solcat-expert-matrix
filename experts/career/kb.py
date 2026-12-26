@@ -238,6 +238,41 @@ def build_career_kb() -> KnowledgeBase:
         advice("CAR-25", "能力差距：理论基础与工具使用。学习路径：软件测试基础 → 测试用例练习 → 接口测试工具 → Python 自动化入门 → 项目实战。"),
     ], cf=0.78, priority=7)
 
+    r("CAR-26", "AI Agent 与 LLM 应用工程师", [
+        C("技能", O.CONTAINS, "Python"), C("技能", O.CONTAINS, "TypeScript"), C("兴趣", O.EQ, "算法模型"), C("期望", O.CONTAINS, "创新"),
+    ], [
+        job("AI Agent / LLM 应用工程师"),
+        advice("CAR-26", "能力差距：工具编排与评测体系建设。学习路径：Prompt/结构化输出 → RAG 与混合检索 → MCP 工具协议与多智能体工作流 → 自动化评测集。"),
+    ], cf=0.92, priority=14)
+
+    r("CAR-27", "云原生平台架构师", [
+        C("技能", O.CONTAINS, "Go"), C("技能", O.CONTAINS, "Kubernetes"), C("技能", O.CONTAINS, "Docker"), C("工作年限", O.EQ, "5年以上"),
+    ], [
+        job("云原生平台工程师 / SRE 架构师"),
+        advice("CAR-27", "能力差距：多集群治理与可观测性。学习路径：K8s Operator 开发 → Service Mesh / eBPF → 混沌工程与 FinOps 成本治理。"),
+    ], cf=0.94, priority=15)
+
+    r("CAR-28", "跨端桌面与工具链工程师", [
+        C("技能", O.CONTAINS, "Rust"), C("技能", O.CONTAINS, "TypeScript"), C("兴趣", O.EQ, "前端交互"),
+    ], [
+        job("Rust + Web 工具链与桌面应用工程师"),
+        advice("CAR-28", "能力差距：系统性能与 FFI 边界。学习路径：Tauri / WebAssembly → 异步 I/O 与本地索引 → 打包签名与增量更新体系。"),
+    ], cf=0.89, priority=12)
+
+    r("CAR-29", "算法工程化 MLOps 双轨进阶", [
+        C("岗位:算法工程师(深度学习)", O.EQ, "算法工程师(深度学习)"), C("技能", O.CONTAINS, "Docker"), C("技能", O.CONTAINS, "Kubernetes"),
+    ], [
+        job("大模型推理优化 / MLOps 资深工程师"),
+        advice("CAR-29", "【二阶推导】在深度学习算法背景上叠加 Docker/K8s 容器编排能力，极具稀缺竞争力：重点突破 vLLM/TensorRT 量化部署与分布式训练容错调度。"),
+    ], cf=0.95, priority=18, desc="二阶推理")
+
+    r("CAR-30", "全栈后端高薪架构跃迁", [
+        C("岗位:全栈工程师", O.EQ, "全栈工程师"), C("工作年限", O.EQ, "5年以上"), C("期望", O.CONTAINS, "高薪"),
+    ], [
+        job("全栈技术负责人 (Tech Lead)"),
+        advice("CAR-30", "【三阶推导】5 年以上全栈经验叠加高薪目标，应从单点编码转向端到端架构决策与团队提效：强化领域建模、高并发容量规划与跨团队技术方案评审。"),
+    ], cf=0.93, priority=19, desc="三阶推理")
+
     # ========== 彩蛋（隐藏规则）==========
     r("CAR-EGG-01", "【隐藏】SOLCAT 全栈龙 · 创世工程师", [
         C("彩蛋关键词", O.EQ, EGG_SECRET),

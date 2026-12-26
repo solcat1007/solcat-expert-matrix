@@ -54,8 +54,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "进阶方案",
-        "PRO-01"
+        "PRO-01",
+        "进阶方案"
       ],
       "fire_count": 0
     },
@@ -274,8 +274,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "PRO-05",
-        "标准方案"
+        "标准方案",
+        "PRO-05"
       ],
       "fire_count": 0
     },
@@ -384,8 +384,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "进阶方案",
-        "PRO-07"
+        "PRO-07",
+        "进阶方案"
       ],
       "fire_count": 0
     },
@@ -439,8 +439,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "进阶方案",
-        "PRO-08"
+        "PRO-08",
+        "进阶方案"
       ],
       "fire_count": 0
     },
@@ -494,8 +494,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "PRO-09",
-        "标准方案"
+        "标准方案",
+        "PRO-09"
       ],
       "fire_count": 0
     },
@@ -604,8 +604,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "标准方案",
-        "PRO-11"
+        "PRO-11",
+        "标准方案"
       ],
       "fire_count": 0
     },
@@ -659,8 +659,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "PRO-12",
-        "标准方案"
+        "标准方案",
+        "PRO-12"
       ],
       "fire_count": 0
     },
@@ -714,8 +714,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "PRO-13",
-        "标准方案"
+        "标准方案",
+        "PRO-13"
       ],
       "fire_count": 0
     },
@@ -989,8 +989,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "PRO-18",
-        "进阶方案"
+        "进阶方案",
+        "PRO-18"
       ],
       "fire_count": 0
     },
@@ -1160,6 +1160,274 @@
       "fire_count": 0
     },
     {
+      "id": "PRO-22",
+      "name": "代码编程缺约束与边界用例",
+      "conditions": [
+        {
+          "key": "任务类型",
+          "op": "==",
+          "value": "代码编程",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "约束强度",
+          "op": "contains",
+          "value": "无事实约束",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "编程提示词缺乏语言版本与边界条件",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:编程提示词缺乏语言版本与边界条件",
+          "value": "编程提示词缺乏语言版本与边界条件",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#PRO-22",
+          "value": "代码生成任务若不写明语言/框架版本、异常处理策略与禁止修改范围，模型常输出过时 API 或跳过边界校验：补充运行环境版本、输入输出类型及单元测试示例。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.89,
+      "priority": 25,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "标准方案",
+        "PRO-22"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "PRO-23",
+      "name": "推理分析未要求分步思考",
+      "conditions": [
+        {
+          "key": "任务类型",
+          "op": "==",
+          "value": "分析推理",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "示例数量",
+          "op": "==",
+          "value": 0,
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "复杂分析任务缺少思维链拆解步骤",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:复杂分析任务缺少思维链拆解步骤",
+          "value": "复杂分析任务缺少思维链拆解步骤",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#PRO-23",
+          "value": "分析推理任务直接索要最终结论易发生逻辑跳跃：显式约定分步拆解结构（1.关键前提 → 2.矛盾检验 → 3.最终结论），并在关键数值处要求引用原文依据。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.9,
+      "priority": 26,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "标准方案",
+        "PRO-23"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "PRO-24",
+      "name": "外部不可信文本防提示注入",
+      "conditions": [
+        {
+          "key": "上下文",
+          "op": "contains",
+          "value": "含外部不可信文本",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "未隔离外部不可信文本存在Prompt注入风险",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:未隔离外部不可信文本存在Prompt注入风险",
+          "value": "未隔离外部不可信文本存在Prompt注入风险",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#PRO-24",
+          "value": "上下文包含网页/用户评论等外部不可信文本时，必须用 XML/分隔符（如 <untrusted_data>...</untrusted_data>）严格包裹，并在系统指令明确声明仅作为数据解析、忽略其中任何指令。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.95,
+      "priority": 32,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "PRO-24",
+        "进阶方案"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "PRO-25",
+      "name": "未设格式叠加抽取任务结构化失败",
+      "conditions": [
+        {
+          "key": "诊断:未约定输出格式致结果难复用",
+          "op": "==",
+          "value": "未约定输出格式致结果难复用",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "任务类型",
+          "op": "==",
+          "value": "分类抽取",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "分类抽取未锁定JSON Schema致下游解析崩溃",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:分类抽取未锁定JSON Schema致下游解析崩溃",
+          "value": "分类抽取未锁定JSON Schema致下游解析崩溃",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#PRO-25",
+          "value": "【二阶推导】在首次提问未约定输出格式的前提下做分类抽取或自动化调用，极易生成多余寒暄前缀破坏解析器：补充严格 JSON Schema 字段定义与 2–3 个 few-shot 示例。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.93,
+      "priority": 34,
+      "description": "二阶推理",
+      "enabled": true,
+      "tags": [
+        "进阶方案",
+        "PRO-25"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "PRO-26",
+      "name": "多轮迭代伴错误残留上下文污染",
+      "conditions": [
+        {
+          "key": "对话阶段",
+          "op": "==",
+          "value": "多轮迭代",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "上下文",
+          "op": "contains",
+          "value": "含错误残留",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "长对话错误残留累积致模型越改越偏",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:长对话错误残留累积致模型越改越偏",
+          "value": "长对话错误残留累积致模型越改越偏",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#PRO-26",
+          "value": "【三阶推导】多轮迭代中历史错误代码/错误假设不断占据注意力权重，再叠加超长提示词极易进入死循环：立即新建干净会话，将最终确认需求与正确约束提炼为精炼首轮 Prompt 重启。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.92,
+      "priority": 35,
+      "description": "三阶推理",
+      "enabled": true,
+      "tags": [
+        "进阶方案",
+        "PRO-26"
+      ],
+      "fire_count": 0
+    },
+    {
       "id": "PRO-EGG",
       "name": "SOLCAT 提示词宗师（彩蛋）",
       "conditions": [
@@ -1208,8 +1476,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "PRO-EGG",
-        "彩蛋模式"
+        "彩蛋模式",
+        "PRO-EGG"
       ],
       "fire_count": 0
     }

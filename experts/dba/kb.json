@@ -54,8 +54,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "紧急处理",
-        "DBA-01"
+        "DBA-01",
+        "紧急处理"
       ],
       "fire_count": 0
     },
@@ -109,8 +109,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "DBA-02",
-        "紧急处理"
+        "紧急处理",
+        "DBA-02"
       ],
       "fire_count": 0
     },
@@ -164,8 +164,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "优先排查",
-        "DBA-03"
+        "DBA-03",
+        "优先排查"
       ],
       "fire_count": 0
     },
@@ -212,8 +212,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "常规排查",
-        "DBA-04"
+        "DBA-04",
+        "常规排查"
       ],
       "fire_count": 0
     },
@@ -267,8 +267,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "DBA-05",
-        "优先排查"
+        "优先排查",
+        "DBA-05"
       ],
       "fire_count": 0
     },
@@ -425,8 +425,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "DBA-08",
-        "优先排查"
+        "优先排查",
+        "DBA-08"
       ],
       "fire_count": 0
     },
@@ -645,8 +645,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "DBA-12",
-        "常规排查"
+        "常规排查",
+        "DBA-12"
       ],
       "fire_count": 0
     },
@@ -700,8 +700,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "紧急处理",
-        "DBA-13"
+        "DBA-13",
+        "紧急处理"
       ],
       "fire_count": 0
     },
@@ -920,8 +920,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "DBA-17",
-        "常规排查"
+        "常规排查",
+        "DBA-17"
       ],
       "fire_count": 0
     },
@@ -1085,8 +1085,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "DBA-20",
-        "优先排查"
+        "优先排查",
+        "DBA-20"
       ],
       "fire_count": 0
     },
@@ -1140,8 +1140,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "DBA-21",
-        "优先排查"
+        "优先排查",
+        "DBA-21"
       ],
       "fire_count": 0
     },
@@ -1348,6 +1348,281 @@
       "tags": [
         "常规排查",
         "DBA-25"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "DBA-26",
+      "name": "在线DDL锁表阻塞业务",
+      "conditions": [
+        {
+          "key": "操作场景",
+          "op": "==",
+          "value": "在线DDL",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "症状",
+          "op": "contains",
+          "value": "锁等待超时",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "在线DDL元数据锁(MDL)阻塞写请求",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:在线DDL元数据锁(MDL)阻塞写请求",
+          "value": "在线DDL元数据锁(MDL)阻塞写请求",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "优先排查",
+          "cf": 0.92,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#DBA-26",
+          "value": "业务高峰期执行 ALTER TABLE 极易与长事务互锁导致全表 MDL 等待雪崩：立即定位并 kill 阻塞长事务，后续大表结构变更统一改用 pt-osc 或 gh-ost 无锁工具。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.92,
+      "priority": 28,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "优先排查",
+        "DBA-26"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "DBA-27",
+      "name": "Redis缓存雪崩击穿突发",
+      "conditions": [
+        {
+          "key": "数据库类型",
+          "op": "==",
+          "value": "Redis",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "症状",
+          "op": "contains",
+          "value": "缓存雪崩",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "缓存击穿或大面积同时失效引发雪崩",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:缓存击穿或大面积同时失效引发雪崩",
+          "value": "缓存击穿或大面积同时失效引发雪崩",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "紧急处理",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#DBA-27",
+          "value": "热点 Key 过期或大量 Key 同时 TTL 到期会将流量瞬间砸穿到底层库：启用互斥锁重建或逻辑过期，对缓存 TTL 加随机抖动并开启降级熔断。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.93,
+      "priority": 31,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "DBA-27",
+        "紧急处理"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "DBA-28",
+      "name": "Binlog写满致磁盘爆满停写",
+      "conditions": [
+        {
+          "key": "症状",
+          "op": "contains",
+          "value": "binlog写满",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "症状",
+          "op": "contains",
+          "value": "磁盘空间不足",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "Binlog日志堆积占满磁盘空间",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:Binlog日志堆积占满磁盘空间",
+          "value": "Binlog日志堆积占满磁盘空间",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "紧急处理",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#DBA-28",
+          "value": "磁盘写满会直接导致数据库 hang 死甚至拒绝写入：切勿直接 rm 删除 binlog 文件（会破坏主从与恢复），使用 PURGE BINARY LOGS 安全清理并设置 binlog_expire_logs_seconds。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.96,
+      "priority": 35,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "DBA-28",
+        "紧急处理"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "DBA-29",
+      "name": "连接池耗尽伴慢查询雪崩联动",
+      "conditions": [
+        {
+          "key": "诊断:数据库连接池耗尽",
+          "op": "==",
+          "value": "数据库连接池耗尽",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "症状",
+          "op": "contains",
+          "value": "全表扫描",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "全表慢查询拖死数据库连接池连锁雪崩",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:全表慢查询拖死数据库连接池连锁雪崩",
+          "value": "全表慢查询拖死数据库连接池连锁雪崩",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "紧急处理",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#DBA-29",
+          "value": "【二阶推导】连接池耗尽并发出现全表扫描慢查询时，单纯扩容连接数只会加剧 CPU 与锁争抢雪崩：立即限流或熔断慢 SQL 来源接口，补建联合索引释放活跃线程。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.95,
+      "priority": 36,
+      "description": "二阶推理",
+      "enabled": true,
+      "tags": [
+        "紧急处理",
+        "DBA-29"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "DBA-30",
+      "name": "大库缓冲不足伴Swap颠簸",
+      "conditions": [
+        {
+          "key": "诊断:大数据量缓冲池配置不足",
+          "op": "==",
+          "value": "大数据量缓冲池配置不足",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "症状",
+          "op": "contains",
+          "value": "Swap频繁",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "TB级大库内存淘汰与Swap抖动连锁退化",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:TB级大库内存淘汰与Swap抖动连锁退化",
+          "value": "TB级大库内存淘汰与Swap抖动连锁退化",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "优先排查",
+          "cf": 0.92,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#DBA-30",
+          "value": "【三阶推导】TB 级库若内存缓冲不足再触发操作系统频繁 Swap 换页，会导致 QPS 断崖式暴跌甚至 OOM 被杀：下调 vm.swappiness=1，核查 buffer_pool 与连接内存上限并开启只读分流。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.93,
+      "priority": 34,
+      "description": "三阶推理",
+      "enabled": true,
+      "tags": [
+        "DBA-30",
+        "优先排查"
       ],
       "fire_count": 0
     },
