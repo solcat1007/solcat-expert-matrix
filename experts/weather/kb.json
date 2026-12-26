@@ -54,8 +54,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "WE-01",
-        "进阶方案"
+        "进阶方案",
+        "WE-01"
       ],
       "fire_count": 0
     },
@@ -219,8 +219,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "进阶方案",
-        "WE-04"
+        "WE-04",
+        "进阶方案"
       ],
       "fire_count": 0
     },
@@ -363,8 +363,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "标准方案",
-        "WE-07"
+        "WE-07",
+        "标准方案"
       ],
       "fire_count": 0
     },
@@ -473,8 +473,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "快速建议",
-        "WE-09"
+        "WE-09",
+        "快速建议"
       ],
       "fire_count": 0
     },
@@ -803,8 +803,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "WE-15",
-        "进阶方案"
+        "进阶方案",
+        "WE-15"
       ],
       "fire_count": 0
     },
@@ -1016,8 +1016,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "快速建议",
-        "WE-19"
+        "WE-19",
+        "快速建议"
       ],
       "fire_count": 0
     },
@@ -1236,8 +1236,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "进阶方案",
-        "WE-23"
+        "WE-23",
+        "进阶方案"
       ],
       "fire_count": 0
     },
@@ -1352,6 +1352,295 @@
       "fire_count": 0
     },
     {
+      "id": "WE-26",
+      "name": "高湿湿冷体感降温防护",
+      "conditions": [
+        {
+          "key": "气温",
+          "op": "<=",
+          "value": 5,
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "湿度",
+          "op": ">=",
+          "value": 80,
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "天空",
+          "op": "==",
+          "value": "多云",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "低温高湿湿冷刺骨体感预警",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:低温高湿湿冷刺骨体感预警",
+          "value": "低温高湿湿冷刺骨体感预警",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#WE-26",
+          "value": "气温 5℃ 以下叠加相对湿度 ≥80% 时空气导热率倍增，体感远低于温度计读数：遵循外防风内排汗原则，避免纯棉内衣出汗受凉。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.88,
+      "priority": 28,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "WE-26",
+        "标准方案"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "WE-27",
+      "name": "强干热风森林火险提示",
+      "conditions": [
+        {
+          "key": "风力",
+          "op": "==",
+          "value": "7级以上",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "湿度",
+          "op": "<=",
+          "value": 30,
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "高温干燥强风高火险预警",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:高温干燥强风高火险预警",
+          "value": "高温干燥强风高火险预警",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#WE-27",
+          "value": "7 级以上大风叠加湿度低于 30% 时户外明火蔓延速度极快：严禁林区用火与野外焚烧，检查露天电线与农业大棚拉绳。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.9,
+      "priority": 31,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "WE-27",
+        "进阶方案"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "WE-28",
+      "name": "春季过敏花粉高发窗口",
+      "conditions": [
+        {
+          "key": "季节",
+          "op": "contains",
+          "value": "春",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "天空",
+          "op": "==",
+          "value": "晴朗",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "湿度",
+          "op": "<=",
+          "value": 50,
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "春季晴燥微风花粉飘散高发期",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:春季晴燥微风花粉飘散高发期",
+          "value": "春季晴燥微风花粉飘散高发期",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "快速建议",
+          "cf": 0.82,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#WE-28",
+          "value": "春季晴朗且风力适中时树木花粉与飞絮浓度激增：过敏人群外出佩戴口罩与护目镜，午后减少开窗，归家及时清洗鼻腔与更换外衣。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.85,
+      "priority": 22,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "WE-28",
+        "快速建议"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "WE-29",
+      "name": "寒潮兼路面暗冰复合交通警报",
+      "conditions": [
+        {
+          "key": "诊断:寒潮天气",
+          "op": "==",
+          "value": "寒潮天气",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "诊断:道路结冰/霜冻",
+          "op": "==",
+          "value": "道路结冰/霜冻",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "寒潮叠加道路结冰双重出行高危警报",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:寒潮叠加道路结冰双重出行高危警报",
+          "value": "寒潮叠加道路结冰双重出行高危警报",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#WE-29",
+          "value": "【二阶推导】已同步触发寒潮天气与道路结冰/霜冻条件，桥梁匝道与背阴坡道极易形成透明暗冰：行车务必加倍拉大车距、禁用急刹与急打方向，优先选用公共交通。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.95,
+      "priority": 41,
+      "description": "二阶推理",
+      "enabled": true,
+      "tags": [
+        "WE-29",
+        "进阶方案"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "WE-30",
+      "name": "强对流叠加积雨云次生灾害预警",
+      "conditions": [
+        {
+          "key": "诊断:强对流天气（雷暴大风）",
+          "op": "==",
+          "value": "强对流天气（雷暴大风）",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "诊断:积雨云",
+          "op": "==",
+          "value": "积雨云",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "强对流雷暴大风伴短时强降水内涝预警",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:强对流雷暴大风伴短时强降水内涝预警",
+          "value": "强对流雷暴大风伴短时强降水内涝预警",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#WE-30",
+          "value": "【三阶推导】强对流雷暴大风与积雨云强降水同时成立，极易诱发城市低洼积水、广告牌坠落与雷击故障：立即停止户外高空与涉水作业，车辆勿停大树下与地下低洼车库。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.96,
+      "priority": 42,
+      "description": "三阶推理",
+      "enabled": true,
+      "tags": [
+        "进阶方案",
+        "WE-30"
+      ],
+      "fire_count": 0
+    },
+    {
       "id": "WE-EGG",
       "name": "SOLCAT 天象（彩蛋）",
       "conditions": [
@@ -1400,13 +1689,13 @@
       "description": "隐藏彩蛋：输入 solcat天象 触发",
       "enabled": true,
       "tags": [
-        "彩蛋模式",
-        "WE-EGG"
+        "WE-EGG",
+        "彩蛋模式"
       ],
       "fire_count": 0
     }
   ],
-  "egg": "SOLCAT-SKY-2K26",
+  "egg": "SOLCAT-ES-2K26",
   "fact_config": {
     "multi": [
       {

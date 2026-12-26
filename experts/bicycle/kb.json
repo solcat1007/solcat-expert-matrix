@@ -54,8 +54,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "BI-01",
-        "进阶方案"
+        "进阶方案",
+        "BI-01"
       ],
       "fire_count": 0
     },
@@ -109,8 +109,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "标准方案",
-        "BI-02"
+        "BI-02",
+        "标准方案"
       ],
       "fire_count": 0
     },
@@ -164,8 +164,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "标准方案",
-        "BI-03"
+        "BI-03",
+        "标准方案"
       ],
       "fire_count": 0
     },
@@ -219,8 +219,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "BI-04",
-        "进阶方案"
+        "进阶方案",
+        "BI-04"
       ],
       "fire_count": 0
     },
@@ -274,8 +274,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "标准方案",
-        "BI-05"
+        "BI-05",
+        "标准方案"
       ],
       "fire_count": 0
     },
@@ -329,8 +329,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "BI-06",
-        "进阶方案"
+        "进阶方案",
+        "BI-06"
       ],
       "fire_count": 0
     },
@@ -439,8 +439,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "标准方案",
-        "BI-08"
+        "BI-08",
+        "标准方案"
       ],
       "fire_count": 0
     },
@@ -494,8 +494,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "BI-09",
-        "进阶方案"
+        "进阶方案",
+        "BI-09"
       ],
       "fire_count": 0
     },
@@ -659,8 +659,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "标准方案",
-        "BI-12"
+        "BI-12",
+        "标准方案"
       ],
       "fire_count": 0
     },
@@ -769,8 +769,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "BI-14",
-        "进阶方案"
+        "进阶方案",
+        "BI-14"
       ],
       "fire_count": 0
     },
@@ -934,8 +934,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "标准方案",
-        "BI-17"
+        "BI-17",
+        "标准方案"
       ],
       "fire_count": 0
     },
@@ -989,8 +989,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "标准方案",
-        "BI-18"
+        "BI-18",
+        "标准方案"
       ],
       "fire_count": 0
     },
@@ -1099,8 +1099,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "标准方案",
-        "BI-20"
+        "BI-20",
+        "标准方案"
       ],
       "fire_count": 0
     },
@@ -1211,6 +1211,288 @@
       "tags": [
         "快速建议",
         "BI-22"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "BI-23",
+      "name": "电助力车低温续航衰减",
+      "conditions": [
+        {
+          "key": "车型档",
+          "op": "==",
+          "value": "电助力车",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "发生场景",
+          "op": "contains",
+          "value": "上坡/发力时",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "电助力系统低温或传感器输出异常",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:电助力系统低温或传感器输出异常",
+          "value": "电助力系统低温或传感器输出异常",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#BI-23",
+          "value": "电助力车出现发力不稳或续航骤降，常见于低温锂电池内阻增大或力矩/踏频磁环脏污：先用干布清理五通踏频感应器，冬季勿在 0℃ 以下直接充电。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.87,
+      "priority": 24,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "BI-23",
+        "标准方案"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "BI-24",
+      "name": "折叠车折叠扣与头管异响",
+      "conditions": [
+        {
+          "key": "车型档",
+          "op": "==",
+          "value": "折叠车",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "发生场景",
+          "op": "contains",
+          "value": "颠簸路面",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "折叠机构锁扣松旷或衬套磨损",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:折叠机构锁扣松旷或衬套磨损",
+          "value": "折叠机构锁扣松旷或衬套磨损",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#BI-24",
+          "value": "折叠车颠簸路出现转向发紧或中段咯吱响，多为车架主锁扣预紧力松弛或竖管折叠铰链磨损：停骑检查安全保险扣锁定状态，按扭矩微调锁紧螺母并清洁接触面。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.89,
+      "priority": 26,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "进阶方案",
+        "BI-24"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "BI-25",
+      "name": "城市通勤高压防刺胎管理",
+      "conditions": [
+        {
+          "key": "车型档",
+          "op": "==",
+          "value": "通勤/城市车",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "胎压状态",
+          "op": "==",
+          "value": "明显不足",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "使用频率",
+          "op": "==",
+          "value": "每天通勤",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "通勤高压不足引发蛇咬爆胎风险",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:通勤高压不足引发蛇咬爆胎风险",
+          "value": "通勤高压不足引发蛇咬爆胎风险",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "快速建议",
+          "cf": 0.82,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#BI-25",
+          "value": "每天高频通勤却胎压偏低，过井盖或路肩极易发生内胎双孔“蛇咬”爆胎：每周按胎侧推荐区间中上限补气，优先更换带凯夫拉防刺层外胎。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.86,
+      "priority": 25,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "BI-25",
+        "快速建议"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "BI-26",
+      "name": "雨后传动与转向双维护联动",
+      "conditions": [
+        {
+          "key": "诊断:碗组进水锈蚀或预压不当致转向发紧卡滞",
+          "op": "==",
+          "value": "碗组进水锈蚀或预压不当致转向发紧卡滞",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "故障现象",
+          "op": "contains",
+          "value": "变速不准/跳档",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "雨淋进水致转向与变速双系统锈蚀预警",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:雨淋进水致转向与变速双系统锈蚀预警",
+          "value": "雨淋进水致转向与变速双系统锈蚀预警",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#BI-26",
+          "value": "【二阶推导】已确认雨天骑行后碗组进水卡滞且伴随变速/传动滞涩，说明雨水已同时渗入多组轴承与线管：需一次性拆洗碗组培林补涂防水脂，并同步更换不锈钢内线与滴注湿性链条油。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.92,
+      "priority": 31,
+      "description": "二阶推理",
+      "enabled": true,
+      "tags": [
+        "进阶方案",
+        "BI-26"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "BI-27",
+      "name": "链条拉长连带飞轮磨损审计",
+      "conditions": [
+        {
+          "key": "诊断:链条磨损拉长致上坡发力跳齿",
+          "op": "==",
+          "value": "链条磨损拉长致上坡发力跳齿",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "骑行里程_km",
+          "op": ">=",
+          "value": 3000,
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "链条超限连带飞轮齿形磨耗整套更换预警",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:链条超限连带飞轮齿形磨耗整套更换预警",
+          "value": "链条超限连带飞轮齿形磨耗整套更换预警",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#BI-27",
+          "value": "【三阶推导】链条拉长伴随高里程/跳档时，单换新链条往往会在常用飞轮齿片上直接打滑：用链条尺确认伸长率超 0.75% 时，需同步检查飞轮与牙盘齿尖是否呈鲨鱼鳍状并联动更换。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.94,
+      "priority": 32,
+      "description": "三阶推理",
+      "enabled": true,
+      "tags": [
+        "进阶方案",
+        "BI-27"
       ],
       "fire_count": 0
     },

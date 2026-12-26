@@ -281,8 +281,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "AS-05",
-        "标准方案"
+        "标准方案",
+        "AS-05"
       ],
       "fire_count": 0
     },
@@ -329,8 +329,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "AS-06",
-        "进阶方案"
+        "进阶方案",
+        "AS-06"
       ],
       "fire_count": 0
     },
@@ -576,8 +576,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "快速建议",
-        "AS-11"
+        "AS-11",
+        "快速建议"
       ],
       "fire_count": 0
     },
@@ -686,8 +686,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "AS-13",
-        "进阶方案"
+        "进阶方案",
+        "AS-13"
       ],
       "fire_count": 0
     },
@@ -734,8 +734,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "AS-14",
-        "标准方案"
+        "标准方案",
+        "AS-14"
       ],
       "fire_count": 0
     },
@@ -933,8 +933,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "AS-18",
-        "快速建议"
+        "快速建议",
+        "AS-18"
       ],
       "fire_count": 0
     },
@@ -981,8 +981,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "AS-19",
-        "标准方案"
+        "标准方案",
+        "AS-19"
       ],
       "fire_count": 0
     },
@@ -1084,8 +1084,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "AS-21",
-        "标准方案"
+        "标准方案",
+        "AS-21"
       ],
       "fire_count": 0
     },
@@ -1249,8 +1249,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "标准方案",
-        "AS-24"
+        "AS-24",
+        "标准方案"
       ],
       "fire_count": 0
     },
@@ -1303,6 +1303,295 @@
       "fire_count": 0
     },
     {
+      "id": "AS-26",
+      "name": "冬季猎户与高悬行星窗口",
+      "conditions": [
+        {
+          "key": "月份",
+          "op": "<=",
+          "value": 2,
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "天气",
+          "op": "==",
+          "value": "晴朗",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "冬季高对比度行星与猎户座观测季",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:冬季高对比度行星与猎户座观测季",
+          "value": "冬季高对比度行星与猎户座观测季",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#AS-26",
+          "value": "12 月至次年 2 月大气通透度常优于夏季，猎户座 M42 大星云与高仰角木星/土星细节锐利：注意望远镜提前出室外热平衡 30 分钟，镜片防露水凝结。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.89,
+      "priority": 24,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "AS-26",
+        "标准方案"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "AS-27",
+      "name": "夏季银心黄金观测窗",
+      "conditions": [
+        {
+          "key": "月份",
+          "op": ">=",
+          "value": 6,
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "月份",
+          "op": "<=",
+          "value": 8,
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "目标",
+          "op": "contains",
+          "value": "银河",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "夏季人马座银心黄金观测窗",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:夏季人马座银心黄金观测窗",
+          "value": "夏季人马座银心黄金观测窗",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#AS-27",
+          "value": "6–8 月夜间人马座银心升至南方高空，尘埃带与调色盘星云密集：避开满月前后 5 天，选南向无遮挡暗空地平线，广角与双筒均极震撼。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.92,
+      "priority": 27,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "AS-27",
+        "标准方案"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "AS-28",
+      "name": "无光害固定三脚架星野",
+      "conditions": [
+        {
+          "key": "设备",
+          "op": "contains",
+          "value": "相机",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "目标",
+          "op": "contains",
+          "value": "银河",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "光污染",
+          "op": "==",
+          "value": "无",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "无光害广域固定三脚架星野方案",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:无光害广域固定三脚架星野方案",
+          "value": "无光害广域固定三脚架星野方案",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#AS-28",
+          "value": "极暗环境下无需赤道仪也能拍出银河尘埃：24mm f/1.8 镜头搭配 500 法则（快门 15–20 秒）、ISO 3200 拍摄 15 张 RAW 堆栈，地面前景可用低流明柔光补亮。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.91,
+      "priority": 28,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "AS-28",
+        "标准方案"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "AS-29",
+      "name": "高山深空摄影协同增效",
+      "conditions": [
+        {
+          "key": "诊断:高海拔观测条件",
+          "op": "==",
+          "value": "高海拔观测条件",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "设备",
+          "op": "contains",
+          "value": "相机",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "高海拔低消光深空长曝方案",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:高海拔低消光深空长曝方案",
+          "value": "高海拔低消光深空长曝方案",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#AS-29",
+          "value": "【二阶推导】高海拔晴朗夜空消光极低且大气水汽少，与赤道仪深空摄影形成最佳组合：可适当拉长单张曝光至 180–300 秒并优先挑战暗星云与低高度南天目标。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.94,
+      "priority": 31,
+      "description": "二阶推理",
+      "enabled": true,
+      "tags": [
+        "进阶方案",
+        "AS-29"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "AS-30",
+      "name": "高原低温防露与续航保障",
+      "conditions": [
+        {
+          "key": "诊断:高海拔低消光深空长曝方案",
+          "op": "==",
+          "value": "高海拔低消光深空长曝方案",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "目标",
+          "op": "contains",
+          "value": "星云",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "高原深空拍摄防露除霜与电源预案",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:高原深空拍摄防露除霜与电源预案",
+          "value": "高原深空拍摄防露除霜与电源预案",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#AS-30",
+          "value": "【三阶推导】高原深空长时间曝光最易因夜间结露与锂电池掉电前功尽弃：务必给物镜加装 USB 除雾加热带，并将相机/赤道仪电源置于保温袋内。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.91,
+      "priority": 32,
+      "description": "三阶推理",
+      "enabled": true,
+      "tags": [
+        "进阶方案",
+        "AS-30"
+      ],
+      "fire_count": 0
+    },
+    {
       "id": "AS-EGG",
       "name": "SOLCAT 星河（彩蛋）",
       "conditions": [
@@ -1351,13 +1640,13 @@
       "description": "隐藏彩蛋：输入 solcat星河 触发",
       "enabled": true,
       "tags": [
-        "AS-EGG",
-        "彩蛋模式"
+        "彩蛋模式",
+        "AS-EGG"
       ],
       "fire_count": 0
     }
   ],
-  "egg": "SOLCAT-STAR-2K26",
+  "egg": "SOLCAT-ES-2K26",
   "fact_config": {
     "multi": [
       {

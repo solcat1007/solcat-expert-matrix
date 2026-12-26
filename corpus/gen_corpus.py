@@ -44,7 +44,9 @@ FALLBACK_VALUES = {
 def cond_to_fact(c):
     key, op, val = c.get("key", ""), c.get("op", ""), c.get("value", "")
     neg = c.get("negate", False)
-    if op == "contains":
+    if key.startswith("诊断:"):
+        show, basis = f"前置判断「{val}」", f"前置推导「{val}」"
+    elif op == "contains":
         show = f"{key}{val}"
         basis = f"{key}含「{val}」"
     elif op == ">=":
@@ -82,7 +84,9 @@ def rule_actions(r):
 def gen_narrative(rng, cfg, diag, facts, level, cf):
     who = rng.choice(cfg.get("who", DEFAULT["who"]))
     lo, hi, label = rng.choice(cfg.get("ages", DEFAULT["ages"]))
-    age = rng.randint(max(0, lo), min(hi, 100))
+    lo_c = max(0, lo)
+    hi_c = max(lo_c, hi)
+    age = rng.randint(lo_c, hi_c)
     vals = {"who": who, "age": age, "label": label, "diag": diag,
             "level": level, "facts": "、".join(facts[:3]) if facts else "相关表现"}
     extra = cfg.get("extra", {})

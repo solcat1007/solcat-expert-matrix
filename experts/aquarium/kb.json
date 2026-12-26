@@ -260,8 +260,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "AQ-05",
-        "标准方案"
+        "标准方案",
+        "AQ-05"
       ],
       "fire_count": 0
     },
@@ -418,8 +418,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "AQ-08",
-        "快速建议"
+        "快速建议",
+        "AQ-08"
       ],
       "fire_count": 0
     },
@@ -473,8 +473,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "AQ-09",
-        "标准方案"
+        "标准方案",
+        "AQ-09"
       ],
       "fire_count": 0
     },
@@ -583,8 +583,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "AQ-11",
-        "快速建议"
+        "快速建议",
+        "AQ-11"
       ],
       "fire_count": 0
     },
@@ -638,8 +638,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "AQ-12",
-        "标准方案"
+        "标准方案",
+        "AQ-12"
       ],
       "fire_count": 0
     },
@@ -741,8 +741,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "AQ-14",
-        "快速建议"
+        "快速建议",
+        "AQ-14"
       ],
       "fire_count": 0
     },
@@ -1098,8 +1098,283 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "快速建议",
-        "AQ-21"
+        "AQ-21",
+        "快速建议"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "AQ-22",
+      "name": "裸缸初期生物膜薄弱",
+      "conditions": [
+        {
+          "key": "缸类型",
+          "op": "contains",
+          "value": "裸缸",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "缸龄",
+          "op": "==",
+          "value": "1个月内",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "裸缸初期微生物附着不足",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:裸缸初期微生物附着不足",
+          "value": "裸缸初期微生物附着不足",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#AQ-22",
+          "value": "裸缸缺少底砂供硝化细菌附着，开缸首月氨/亚硝酸盐极易波动：过滤槽内应足量配置高比表面积陶瓷环或细菌屋，减少一次进鱼量并密切测水。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.86,
+      "priority": 22,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "AQ-22",
+        "标准方案"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "AQ-23",
+      "name": "原生缸水流与溶氧需求",
+      "conditions": [
+        {
+          "key": "缸类型",
+          "op": "contains",
+          "value": "原生缸",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "现象",
+          "op": "contains",
+          "value": "鱼蹭缸",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "原生鱼应激与溶氧水流不足",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:原生鱼应激与溶氧水流不足",
+          "value": "原生鱼应激与溶氧水流不足",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#AQ-23",
+          "value": "溪流原生鱼对高溶氧和单向水流高度敏感：增加造浪泵形成缓流冲刷区，配合沉木石块隐蔽处，保持水温凉爽偏低（20–24℃）可显著减少蹭缸应激。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.85,
+      "priority": 21,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "标准方案",
+        "AQ-23"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "AQ-24",
+      "name": "低温应激继发白点风险",
+      "conditions": [
+        {
+          "key": "诊断:低温应激",
+          "op": "==",
+          "value": "低温应激",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "对象",
+          "op": "contains",
+          "value": "热带鱼",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "低温应激继发白点高风险预警",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:低温应激继发白点高风险预警",
+          "value": "低温应激继发白点高风险预警",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#AQ-24",
+          "value": "【二阶推导】热带鱼在低温应激下免疫力骤降，极易在 48 小时内暴发小瓜虫白点：在缓步升温至 26–28℃ 同时，提前检疫隔离新鱼并密切观察鱼鳍是否出现针尖白点。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.91,
+      "priority": 25,
+      "description": "二阶推理",
+      "enabled": true,
+      "tags": [
+        "进阶方案",
+        "AQ-24"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "AQ-25",
+      "name": "新缸高密度复合危机",
+      "conditions": [
+        {
+          "key": "诊断:新缸硝化系统未建立",
+          "op": "==",
+          "value": "新缸硝化系统未建立",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "鱼数量",
+          "op": ">=",
+          "value": 10,
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "新缸高密度氨爆表复合危机",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:新缸高密度氨爆表复合危机",
+          "value": "新缸高密度氨爆表复合危机",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#AQ-25",
+          "value": "【二阶推导】新缸硝化系统未成熟叠加高密度放鱼，会导致氨与亚硝酸盐指数级飙升：立即分缸减密或紧急转移半数鱼只，每日换水 1/2 配合强曝气与硝化菌救急。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.95,
+      "priority": 31,
+      "description": "二阶推理",
+      "enabled": true,
+      "tags": [
+        "进阶方案",
+        "AQ-25"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "AQ-26",
+      "name": "冷应激伴坏水三联警报",
+      "conditions": [
+        {
+          "key": "诊断:低温应激继发白点高风险预警",
+          "op": "==",
+          "value": "低温应激继发白点高风险预警",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "换水频率",
+          "op": "==",
+          "value": "很少换水",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "冷应激-白点-水质恶化三联风险",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:冷应激-白点-水质恶化三联风险",
+          "value": "冷应激-白点-水质恶化三联风险",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#AQ-26",
+          "value": "【三阶推导】低温应激叠加长期不换水将同时诱发白点与细菌感染：先以每小时不超过 1℃ 稳定升温，再分两次小量换水降氨，并备好隔离缸与增氧设备。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.93,
+      "priority": 32,
+      "description": "三阶推理",
+      "enabled": true,
+      "tags": [
+        "进阶方案",
+        "AQ-26"
       ],
       "fire_count": 0
     },

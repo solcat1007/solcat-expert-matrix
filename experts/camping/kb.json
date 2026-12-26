@@ -61,8 +61,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "CAMP-01",
-        "标准方案"
+        "标准方案",
+        "CAMP-01"
       ],
       "fire_count": 0
     },
@@ -123,8 +123,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "标准方案",
-        "CAMP-02"
+        "CAMP-02",
+        "标准方案"
       ],
       "fire_count": 0
     },
@@ -302,8 +302,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "进阶方案",
-        "CAMP-05"
+        "CAMP-05",
+        "进阶方案"
       ],
       "fire_count": 0
     },
@@ -488,8 +488,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "进阶方案",
-        "CAMP-08"
+        "CAMP-08",
+        "进阶方案"
       ],
       "fire_count": 0
     },
@@ -550,8 +550,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "快速建议",
-        "CAMP-09"
+        "CAMP-09",
+        "快速建议"
       ],
       "fire_count": 0
     },
@@ -612,8 +612,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "CAMP-10",
-        "标准方案"
+        "标准方案",
+        "CAMP-10"
       ],
       "fire_count": 0
     },
@@ -791,8 +791,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "快速建议",
-        "CAMP-13"
+        "CAMP-13",
+        "快速建议"
       ],
       "fire_count": 0
     },
@@ -908,8 +908,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "快速建议",
-        "CAMP-15"
+        "CAMP-15",
+        "快速建议"
       ],
       "fire_count": 0
     },
@@ -1279,6 +1279,288 @@
       "fire_count": 0
     },
     {
+      "id": "CAMP-22",
+      "name": "天幕主杆与风绳抗风配比",
+      "conditions": [
+        {
+          "key": "装备类型",
+          "op": "contains",
+          "value": "天幕",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "风速",
+          "op": ">=",
+          "value": 15,
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "强风下天幕迎风面过大与拉绳不足",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:强风下天幕迎风面过大与拉绳不足",
+          "value": "强风下天幕迎风面过大与拉绳不足",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#CAMP-22",
+          "value": "风速达到 15 m/s 以上时高天幕极易兜风折杆：立即降杆减少迎风角，主杆改用双风绳呈 45° 拉紧并改用 30cm 锻造钢地钉深打入土。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.89,
+      "priority": 25,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "标准方案",
+        "CAMP-22"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "CAMP-23",
+      "name": "湿润环境帐篷防潮底布铺设",
+      "conditions": [
+        {
+          "key": "装备类型",
+          "op": "contains",
+          "value": "帐篷",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "地面状态",
+          "op": "==",
+          "value": "低洼潮湿",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "环节",
+          "op": "==",
+          "value": "搭建",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "地布外露接雨水导流至帐底",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:地布外露接雨水导流至帐底",
+          "value": "地布外露接雨水导流至帐底",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "快速建议",
+          "cf": 0.82,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#CAMP-23",
+          "value": "搭建时外置防潮地布边缘若伸出外帐投影之外，雨水会沿地布直接汇流至帐底下方导致返潮：地布尺寸必须略小于内帐投影，边角向内反折。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.87,
+      "priority": 24,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "CAMP-23",
+        "快速建议"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "CAMP-24",
+      "name": "户外低温防失温双系统协同",
+      "conditions": [
+        {
+          "key": "诊断:睡袋舒适温标错配低温",
+          "op": "==",
+          "value": "睡袋舒适温标错配低温",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "地面状态",
+          "op": "==",
+          "value": "低洼潮湿",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "睡眠系统上下隔离双失效失温风险",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:睡眠系统上下隔离双失效失温风险",
+          "value": "睡眠系统上下隔离双失效失温风险",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#CAMP-24",
+          "value": "【二阶推导】已确认睡袋温标不足且地面寒气上导，上下双通道散热会迅速引发夜间失温：立即在睡袋内套抓绒内胆并加铺铝箔泡棉垫于充气垫下，切勿直接着潮湿衣物入睡。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.94,
+      "priority": 31,
+      "description": "二阶推理",
+      "enabled": true,
+      "tags": [
+        "CAMP-24",
+        "进阶方案"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "CAMP-25",
+      "name": "低温气罐与电源双保暖联动",
+      "conditions": [
+        {
+          "key": "诊断:高山气罐低温失效",
+          "op": "==",
+          "value": "高山气罐低温失效",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "装备类型",
+          "op": "contains",
+          "value": "电源",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "极寒营地能源与供热系统双衰减应对",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:极寒营地能源与供热系统双衰减应对",
+          "value": "极寒营地能源与供热系统双衰减应对",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#CAMP-25",
+          "value": "【二阶推导】0℃ 以下同时出现电源掉电与气罐点不着时，切勿明火烤罐：将移动电源与备用丙丁烷混气罐一同包裹于贴身羽绒服或保温包内回温，优先改用倒置液相分体炉。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.91,
+      "priority": 32,
+      "description": "二阶推理",
+      "enabled": true,
+      "tags": [
+        "CAMP-25",
+        "进阶方案"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "CAMP-26",
+      "name": "湿袋遇寒防失温紧急撤营",
+      "conditions": [
+        {
+          "key": "诊断:睡眠系统上下隔离双失效失温风险",
+          "op": "==",
+          "value": "睡眠系统上下隔离双失效失温风险",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "现象",
+          "op": "contains",
+          "value": "结露",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "低温失温叠加呼气湿袋双重紧急预警",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:低温失温叠加呼气湿袋双重紧急预警",
+          "value": "低温失温叠加呼气湿袋双重紧急预警",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#CAMP-26",
+          "value": "【三阶推导】在睡眠系统温标不足的低温环境中再叠加结露湿袋，羽绒会迅速结团失去保暖力：立即换上干燥备用抓绒衣，用暖水袋烘暖脚部，必要时启动安全撤离预案。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.95,
+      "priority": 33,
+      "description": "三阶推理",
+      "enabled": true,
+      "tags": [
+        "CAMP-26",
+        "进阶方案"
+      ],
+      "fire_count": 0
+    },
+    {
       "id": "CAMP-EGG",
       "name": "SOLCAT 营地大师（彩蛋）",
       "conditions": [
@@ -1327,8 +1609,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "CAMP-EGG",
-        "彩蛋模式"
+        "彩蛋模式",
+        "CAMP-EGG"
       ],
       "fire_count": 0
     }

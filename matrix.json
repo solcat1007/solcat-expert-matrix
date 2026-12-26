@@ -4,8 +4,8 @@
   "matrix_repo": "solcat-expert-matrix",
   "shared_engine_md5": "ae204bb4c610a4d6d6c82f3b742c7f1c",
   "expert_count": 41,
-  "total_rules": 1026,
-  "total_cases": 218000,
+  "total_rules": 1061,
+  "total_cases": 250000,
   "stage_ladder": [
     3600,
     10000,
@@ -19,8 +19,8 @@
       "name": "水族箱生态诊断专家系统",
       "description": "基于 MYCIN 置信度的水族生态推理 · 22 条产生式规则",
       "domain": "nature",
-      "rules": 22,
-      "cases_total": 3600,
+      "rules": 27,
+      "cases_total": 10000,
       "shards": {},
       "engine_md5": "ae204bb4c610a4d6d6c82f3b742c7f1c",
       "files": {
@@ -29,8 +29,8 @@
           "sha256": "856d3fdd756775132bb6e1d2eb1661655915aee74acafceb3dddc731017e2b2d"
         },
         "cases.json": {
-          "size": 1823796,
-          "sha256": "60f17f7805358d64a592ee784ddc3193fcc50f07893cb82fa5d0f15ba10d81a8"
+          "size": 5511959,
+          "sha256": "131b2e17f067bf1de01a8b8fa1e001eefb48ff8c0a8aa33bb241aa0cbfb06ab7"
         },
         "cli.py": {
           "size": 2495,
@@ -45,12 +45,12 @@
           "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
         },
         "kb.json": {
-          "size": 31668,
-          "sha256": "69b0ad92bbec0549c15486ca039e1c395637ae96e0d8ff5dac6d026a6579626e"
+          "size": 39204,
+          "sha256": "82fe86589fbb011775b04a80cc138917d183fc3609322dd91da4323cf3559550"
         },
         "kb.py": {
-          "size": 14340,
-          "sha256": "26f9234e1c0e7123f43fe1daf56fddf7e1a4b60fda2d9f74ef3c41ce07d2e70d"
+          "size": 16798,
+          "sha256": "ed2b6b95b1b9f2080265b47470a62a6b1c0f968c15fc1281f34ec418ad92d643"
         },
         "LICENSE": {
           "size": 1077,
@@ -61,8 +61,8 @@
           "sha256": "5e45adbb2c997b4f77a62f58f78078ec0e24d3190f1156ff3450fa1475a77568"
         },
         "README.md": {
-          "size": 4819,
-          "sha256": "b818957e21b5aa3093c14333778c51abd867d38f21883a3a849b02a42271d2df"
+          "size": 5185,
+          "sha256": "82a6973be7dc157eeac440ffe648fa0d50c52d49fe929abea5e41b2d0190184a"
         }
       }
     },
@@ -72,8 +72,8 @@
       "name": "天文观测诊断专家系统",
       "description": "基于 MYCIN 置信度的观测条件推理 · 26 条产生式规则",
       "domain": "nature",
-      "rules": 26,
-      "cases_total": 3600,
+      "rules": 31,
+      "cases_total": 10000,
       "shards": {},
       "engine_md5": "ae204bb4c610a4d6d6c82f3b742c7f1c",
       "files": {
@@ -82,8 +82,8 @@
           "sha256": "856d3fdd756775132bb6e1d2eb1661655915aee74acafceb3dddc731017e2b2d"
         },
         "cases.json": {
-          "size": 1769136,
-          "sha256": "bb6c2117aaadfe625c74f0911e833f359287073e1292df7e046de920229c825b"
+          "size": 5082926,
+          "sha256": "440e5602a59a80ee5326b3f78baa4c949a9fea1917619c385e6701a320ca7c4e"
         },
         "cli.py": {
           "size": 2480,
@@ -98,20 +98,20 @@
           "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
         },
         "kb.json": {
-          "size": 35433,
-          "sha256": "dc351a6c62a10474959ab9ca396deeac29734ee9278e47336dfddcd12f0251e2"
+          "size": 43194,
+          "sha256": "3d922e1ae4b743f6f9ed71a81c4f28db940bcddda1eabaed52bd9dc2b25898b2"
         },
         "kb.py": {
-          "size": 14775,
-          "sha256": "db5ce288db68e11677b43b516f8b13f12c823ecaff5996820ea5db9b06a8577c"
+          "size": 17167,
+          "sha256": "67c4975ce76a7c51930b97380e15eb483eec7bc13673b75811c079b0985399dd"
         },
         "LICENSE": {
           "size": 1077,
           "sha256": "f262d631b80b7e3ece8b07dec3022b923ac4e9fbee59b556527a5a0f8906e1db"
         },
         "README.md": {
-          "size": 4520,
-          "sha256": "8fc121e323194bd7354329ed3d5d9b7e36c480cfc31c3292b5273b9b44a0bdc2"
+          "size": 4904,
+          "sha256": "16fcd9bef43bb9354cf89492e02e0cfd3cb175d7af8a39796fff4cb702dc1e44"
         }
       }
     },
@@ -219,7 +219,7 @@
       "name": "自行车故障诊断与养护专家系统",
       "description": "基于 MYCIN 置信度的自行车故障研判 · 23 条产生式规则",
       "domain": "nature",
-      "rules": 23,
+      "rules": 28,
       "cases_total": 10000,
       "shards": {},
       "engine_md5": "ae204bb4c610a4d6d6c82f3b742c7f1c",
@@ -229,8 +229,8 @@
           "sha256": "856d3fdd756775132bb6e1d2eb1661655915aee74acafceb3dddc731017e2b2d"
         },
         "cases.json": {
-          "size": 8265574,
-          "sha256": "835348e6fa823c1566e2147cb76d3fbaddef7320a7757930f1a9d4a786914417"
+          "size": 7793933,
+          "sha256": "ab198e40401c9c6bda73dc8a42aa28f0865a82471e346ca29a1ae7107b785b66"
         },
         "cli.py": {
           "size": 2600,
@@ -245,12 +245,12 @@
           "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
         },
         "kb.json": {
-          "size": 39940,
-          "sha256": "008544fa99fdf6fbd813ee0b94711b24a9144ab766d86dc38d4a2d805965c438"
+          "size": 47941,
+          "sha256": "c1d539f8cdc618b15ed7021ecf6cc3874bbc04cef651799c6c1426194aebd24c"
         },
         "kb.py": {
-          "size": 19540,
-          "sha256": "f6e5d71e042d65da8165996e62a412b036e38f714c7165eccf5fd8cbafbfdb55"
+          "size": 22242,
+          "sha256": "7a66cf3b7523766d94d5a6ac79c137dcc6cedae8e066452b88640a066f6fad35"
         },
         "LICENSE": {
           "size": 1077,
@@ -258,7 +258,7 @@
         },
         "README.md": {
           "size": 4141,
-          "sha256": "d6be44a8c155eaadd0411cf6d35e681b066c8fa043bdd999d1a7f31d7176baa1"
+          "sha256": "a93f7bd82dfbbcf0d3677daec9dc4a9bc7de51179b427bc190258f3e75b7e862"
         }
       }
     },
@@ -268,8 +268,8 @@
       "name": "露营装备与故障研判专家系统",
       "description": "基于 MYCIN 置信度的露营故障归因推理 · 22 条产生式规则",
       "domain": "nature",
-      "rules": 22,
-      "cases_total": 3600,
+      "rules": 27,
+      "cases_total": 10000,
       "shards": {},
       "engine_md5": "ae204bb4c610a4d6d6c82f3b742c7f1c",
       "files": {
@@ -278,8 +278,8 @@
           "sha256": "856d3fdd756775132bb6e1d2eb1661655915aee74acafceb3dddc731017e2b2d"
         },
         "cases.json": {
-          "size": 2242430,
-          "sha256": "f12da47802cb291001e5d5b80acbec667752cbcd53de5a2b414c01cbbbb31e55"
+          "size": 6405393,
+          "sha256": "f32308a8feb05706b7dce9ca9d2004d9115c75e60becb80e54046e3ff4b419aa"
         },
         "cli.py": {
           "size": 2513,
@@ -294,20 +294,20 @@
           "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
         },
         "kb.json": {
-          "size": 36517,
-          "sha256": "b50a8972f243ecd8c247e66133eba92f95ad80b58224152ba551d808f4c86d25"
+          "size": 44445,
+          "sha256": "69ef23d4b097ae3020f107dcfff27317203e8a13dbb1cfa04d857d62546fcb3f"
         },
         "kb.py": {
-          "size": 15591,
-          "sha256": "e807e3f9180c1bd721b1de866fc83bb059e6dda3cae4e78e7f1b3d1e416814e0"
+          "size": 18218,
+          "sha256": "eba42b131e27e9ea81d824e4d6bf189774584082bbd0ba7653b59883ce483405"
         },
         "LICENSE": {
           "size": 1077,
           "sha256": "f262d631b80b7e3ece8b07dec3022b923ac4e9fbee59b556527a5a0f8906e1db"
         },
         "README.md": {
-          "size": 3477,
-          "sha256": "6d2d0a708d3422ab4642154ab63a47b66fb283adcedd54d8344b4a0b83d723be"
+          "size": 3481,
+          "sha256": "ad9c702d8dc77d563b60827858b1249b107732176b5963efb2949ebbdb36de4a"
         }
       }
     },
@@ -860,8 +860,8 @@
       "name": "钓鱼鱼情研判专家系统",
       "description": "基于 MYCIN 置信度的鱼情研判推理 · 22 条产生式规则",
       "domain": "nature",
-      "rules": 22,
-      "cases_total": 3600,
+      "rules": 27,
+      "cases_total": 10000,
       "shards": {},
       "engine_md5": "ae204bb4c610a4d6d6c82f3b742c7f1c",
       "files": {
@@ -870,8 +870,8 @@
           "sha256": "856d3fdd756775132bb6e1d2eb1661655915aee74acafceb3dddc731017e2b2d"
         },
         "cases.json": {
-          "size": 1683660,
-          "sha256": "a961037f9042ee547e22d185dae6ca921bbea28784519a481a980605ffa1ac55"
+          "size": 5264027,
+          "sha256": "ffbbd2fd62ce1163b8b0c8aee198ad5c9f228a6224ac5541a87b31cfcf366392"
         },
         "cli.py": {
           "size": 2495,
@@ -886,20 +886,20 @@
           "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
         },
         "kb.json": {
-          "size": 30459,
-          "sha256": "454aaf703459915aa103cee89b8d072caca54a0401c940f93396801def9366da"
+          "size": 38027,
+          "sha256": "b5bd9692c56c6c5dd43b1d70aab5c84fd58d8b92ae76f51ad67039a6498f9b5f"
         },
         "kb.py": {
-          "size": 13663,
-          "sha256": "e11ef871d4fa387714647d6642c1d93b14b5843ac4908c016c94925a86223bc1"
+          "size": 16087,
+          "sha256": "665b4124a2083680c66b004ebb840bc951263057878072eaef884fc3f0af7d33"
         },
         "LICENSE": {
           "size": 1077,
           "sha256": "f262d631b80b7e3ece8b07dec3022b923ac4e9fbee59b556527a5a0f8906e1db"
         },
         "README.md": {
-          "size": 3262,
-          "sha256": "80e0bd1f92e395d569543802f9f5fae1079d959622c05d66c0bd1a640c5a4fd5"
+          "size": 3266,
+          "sha256": "03a0a376a4142b1c184f04a5df9945f239e47e4b2e26c25927a17a6500f4f533"
         }
       }
     },
@@ -1497,7 +1497,7 @@
       "name": "植物病虫害诊断专家系统",
       "description": "病虫害 / 营养缺乏鉴别诊断 · 物理 / 生物 / 农药三级防治",
       "domain": "nature",
-      "rules": 26,
+      "rules": 31,
       "cases_total": 10000,
       "shards": {},
       "engine_md5": "ae204bb4c610a4d6d6c82f3b742c7f1c",
@@ -1507,8 +1507,8 @@
           "sha256": "856d3fdd756775132bb6e1d2eb1661655915aee74acafceb3dddc731017e2b2d"
         },
         "cases.json": {
-          "size": 4889024,
-          "sha256": "f8c5c1eb0587964d11b90fef0fcb36fc855a811859dc591df0615f5185d56465"
+          "size": 5216397,
+          "sha256": "4a4cd96478e1ab40706cc30f250731a7cc3358b37ddd55610f10281704cff9d2"
         },
         "cli.py": {
           "size": 2493,
@@ -1523,20 +1523,20 @@
           "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
         },
         "kb.json": {
-          "size": 38743,
-          "sha256": "1356e2ddb34cf6644fb0b5552d8ec4ffbaa6544df43c474bf7b6be05c67ab3f1"
+          "size": 46650,
+          "sha256": "92d2d0d6aef4e1c05cdcdbae2ef2ff6cfa3d06f94249d63e7b406e52fde44635"
         },
         "kb.py": {
-          "size": 16014,
-          "sha256": "82c1af1d706b48cc268348e792a269128672a8f24f06fd71d5ec6239f05df78e"
+          "size": 17734,
+          "sha256": "8a091c41697da240abe68ef58ecc32147ce29f6ab2729e658779f3d33a48dfc2"
         },
         "LICENSE": {
           "size": 1063,
           "sha256": "d4f60140f4b5dbb2d90a9c03ef3e7c0814defb3e0f68d555579591db7cf9c36e"
         },
         "README.md": {
-          "size": 3441,
-          "sha256": "9580e28274dd36a0a3003a94a2ea866c0db67e3c574adcf9708ca46630710513"
+          "size": 3805,
+          "sha256": "636b04a347fdc46008977132688ce5858a189e38bbe92acc0351a840303a0505"
         }
       }
     },
@@ -1938,8 +1938,8 @@
       "name": "天气现象研判专家系统",
       "description": "基于 MYCIN 置信度的天气现象推理 · 26 条产生式规则",
       "domain": "nature",
-      "rules": 26,
-      "cases_total": 3600,
+      "rules": 31,
+      "cases_total": 10000,
       "shards": {},
       "engine_md5": "ae204bb4c610a4d6d6c82f3b742c7f1c",
       "files": {
@@ -1948,8 +1948,8 @@
           "sha256": "856d3fdd756775132bb6e1d2eb1661655915aee74acafceb3dddc731017e2b2d"
         },
         "cases.json": {
-          "size": 1713085,
-          "sha256": "ee4eb0b183a66bc3f57c0bb9181e63edfb2ceda74d30a62f984afd26e4289313"
+          "size": 4841785,
+          "sha256": "98a662a05f0553f2227e304a9f23b9dda05bba3813e0f282e0f2751499178acc"
         },
         "cli.py": {
           "size": 2480,
@@ -1964,20 +1964,20 @@
           "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
         },
         "kb.json": {
-          "size": 35650,
-          "sha256": "f5f5c19b0604b9544e2901ed64c07cf433ebfe0e6db549cff6f8aa4609481468"
+          "size": 43408,
+          "sha256": "19b607299f7a39336b810e272c74dfd7e37941cd286f5dc6038e2d0654fe3692"
         },
         "kb.py": {
-          "size": 14337,
-          "sha256": "9adff1fce9a77896ed28a0fa4f9533c06e34e0eed1cba8aa0b4c49d9ec191970"
+          "size": 16717,
+          "sha256": "f914870bf0c536867b5a7e8cff1d4339f7256264cff7288abc7f93665ac10410"
         },
         "LICENSE": {
           "size": 1077,
           "sha256": "f262d631b80b7e3ece8b07dec3022b923ac4e9fbee59b556527a5a0f8906e1db"
         },
         "README.md": {
-          "size": 4217,
-          "sha256": "8ad61efecf0c23ab78446f48f003a3cfae66fb5397db6a80b92f48d18dd445fc"
+          "size": 4604,
+          "sha256": "6dbe303e6d17b912d779c4522f22f907731e9bc44e22122579f61b54ce01d5e8"
         }
       }
     },

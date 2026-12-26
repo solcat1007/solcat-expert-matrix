@@ -54,8 +54,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "物理防治",
-        "PL-01"
+        "PL-01",
+        "物理防治"
       ],
       "fire_count": 0
     },
@@ -116,8 +116,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "PL-02",
-        "农药防治"
+        "农药防治",
+        "PL-02"
       ],
       "fire_count": 0
     },
@@ -364,8 +364,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "PL-06",
-        "紧急处理"
+        "紧急处理",
+        "PL-06"
       ],
       "fire_count": 0
     },
@@ -419,8 +419,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "紧急处理",
-        "PL-07"
+        "PL-07",
+        "紧急处理"
       ],
       "fire_count": 0
     },
@@ -481,8 +481,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "PL-08",
-        "农药防治"
+        "农药防治",
+        "PL-08"
       ],
       "fire_count": 0
     },
@@ -543,8 +543,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "PL-09",
-        "农药防治"
+        "农药防治",
+        "PL-09"
       ],
       "fire_count": 0
     },
@@ -605,8 +605,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "物理防治",
-        "PL-10"
+        "PL-10",
+        "物理防治"
       ],
       "fire_count": 0
     },
@@ -667,8 +667,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "物理防治",
-        "PL-11"
+        "PL-11",
+        "物理防治"
       ],
       "fire_count": 0
     },
@@ -839,8 +839,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "PL-14",
-        "生物防治"
+        "生物防治",
+        "PL-14"
       ],
       "fire_count": 0
     },
@@ -1025,8 +1025,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "农药防治",
-        "PL-17"
+        "PL-17",
+        "农药防治"
       ],
       "fire_count": 0
     },
@@ -1087,8 +1087,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "PL-18",
-        "农药防治"
+        "农药防治",
+        "PL-18"
       ],
       "fire_count": 0
     },
@@ -1149,8 +1149,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "PL-19",
-        "农药防治"
+        "农药防治",
+        "PL-19"
       ],
       "fire_count": 0
     },
@@ -1211,8 +1211,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "物理防治",
-        "PL-20"
+        "PL-20",
+        "物理防治"
       ],
       "fire_count": 0
     },
@@ -1390,8 +1390,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "物理防治",
-        "PL-23"
+        "PL-23",
+        "物理防治"
       ],
       "fire_count": 0
     },
@@ -1452,8 +1452,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "PL-24",
-        "生物防治"
+        "生物防治",
+        "PL-24"
       ],
       "fire_count": 0
     },
@@ -1516,6 +1516,295 @@
       "tags": [
         "物理防治",
         "PL-25"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "PL-26",
+      "name": "花期灰霉病通风控湿",
+      "conditions": [
+        {
+          "key": "部位",
+          "op": "==",
+          "value": "花器",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "湿度",
+          "op": "==",
+          "value": "潮湿",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "叶片症状",
+          "op": "contains",
+          "value": "黑色霉层",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "花器灰霉病侵染腐烂",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:花器灰霉病侵染腐烂",
+          "value": "花器灰霉病侵染腐烂",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "农药防治",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#PL-26",
+          "value": "春季潮湿环境下花瓣极易受灰霉菌侵染并伴灰色绒毛：立即摘除病花残瓣装袋销毁，严禁向花朵喷水，必要时轮换嘧霉胺或啶酰菌胺。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.91,
+      "priority": 26,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "PL-26",
+        "农药防治"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "PL-27",
+      "name": "蔬菜缺钙脐腐或卷叶预警",
+      "conditions": [
+        {
+          "key": "植物类型",
+          "op": "==",
+          "value": "蔬菜",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "叶片症状",
+          "op": "contains",
+          "value": "卷曲",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "湿度",
+          "op": "==",
+          "value": "干燥",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "干湿剧变致生理性卷叶与钙吸收受阻",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:干湿剧变致生理性卷叶与钙吸收受阻",
+          "value": "干湿剧变致生理性卷叶与钙吸收受阻",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "物理防治",
+          "cf": 0.8,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#PL-27",
+          "value": "干燥或浇水忽干忽湿会阻断蒸腾拉力并引发新叶卷曲与果脐干腐：保持土壤见干见湿均匀供水，叶面补喷螯合钙或磷酸二氢钾缓冲。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.87,
+      "priority": 24,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "PL-27",
+        "物理防治"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "PL-28",
+      "name": "多肉积水烂根转黑腐预警",
+      "conditions": [
+        {
+          "key": "诊断:多肉黑腐病",
+          "op": "==",
+          "value": "多肉黑腐病",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "叶片症状",
+          "op": "contains",
+          "value": "根部腐烂",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "多肉黑腐兼根腐高危急救",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:多肉黑腐兼根腐高危急救",
+          "value": "多肉黑腐兼根腐高危急救",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "紧急处理",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#PL-28",
+          "value": "【二阶推导】多肉在潮湿环境中已现黑腐迹象并叠加根部腐烂时，腐生菌沿维管束向上蔓延极快：立即脱盆在健康组织上方 1cm 处平切，涂抹多菌灵晾干一周后再干土发根。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.94,
+      "priority": 33,
+      "description": "二阶推理",
+      "enabled": true,
+      "tags": [
+        "PL-28",
+        "紧急处理"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "PL-29",
+      "name": "涝害继发真核根腐联合处置",
+      "conditions": [
+        {
+          "key": "诊断:涝害（积水烂根）",
+          "op": "==",
+          "value": "涝害（积水烂根）",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "叶片症状",
+          "op": "contains",
+          "value": "根部腐烂",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "积水窒息诱发根腐病联合抢救",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:积水窒息诱发根腐病联合抢救",
+          "value": "积水窒息诱发根腐病联合抢救",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "紧急处理",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#PL-29",
+          "value": "【二阶推导】积水涝害会破坏根毛呼吸并迅速转化为真菌性根腐病：切勿直接浇肥或追药水，应先垫高盆底强力控水松土透气，待基质半干后再灌根恶霉灵+枯草芽孢杆菌。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.93,
+      "priority": 34,
+      "description": "二阶推理",
+      "enabled": true,
+      "tags": [
+        "PL-29",
+        "紧急处理"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "PL-30",
+      "name": "根系损毁伴随黄化禁肥警告",
+      "conditions": [
+        {
+          "key": "诊断:积水窒息诱发根腐病联合抢救",
+          "op": "==",
+          "value": "积水窒息诱发根腐病联合抢救",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "叶片症状",
+          "op": "contains",
+          "value": "黄叶",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "根腐断供引发假性缺素禁肥警报",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:根腐断供引发假性缺素禁肥警报",
+          "value": "根腐断供引发假性缺素禁肥警报",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "紧急处理",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#PL-30",
+          "value": "【三阶推导】根腐抢救期若见黄叶误当缺素大水追肥，高渗透压会瞬间烧死残存毛细根：严格断肥两周，仅通过剪除 1/3 老叶减蒸腾并喷施极低浓度磷酸二氢钾叶面缓冲。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.95,
+      "priority": 35,
+      "description": "三阶推理",
+      "enabled": true,
+      "tags": [
+        "PL-30",
+        "紧急处理"
       ],
       "fire_count": 0
     },

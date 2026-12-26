@@ -109,8 +109,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "进阶方案",
-        "FIS-02"
+        "FIS-02",
+        "进阶方案"
       ],
       "fire_count": 0
     },
@@ -212,8 +212,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "标准方案",
-        "FIS-04"
+        "FIS-04",
+        "标准方案"
       ],
       "fire_count": 0
     },
@@ -267,8 +267,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "FIS-05",
-        "标准方案"
+        "标准方案",
+        "FIS-05"
       ],
       "fire_count": 0
     },
@@ -315,8 +315,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "快速建议",
-        "FIS-06"
+        "FIS-06",
+        "快速建议"
       ],
       "fire_count": 0
     },
@@ -411,8 +411,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "进阶方案",
-        "FIS-08"
+        "FIS-08",
+        "进阶方案"
       ],
       "fire_count": 0
     },
@@ -555,8 +555,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "标准方案",
-        "FIS-11"
+        "FIS-11",
+        "标准方案"
       ],
       "fire_count": 0
     },
@@ -658,8 +658,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "标准方案",
-        "FIS-13"
+        "FIS-13",
+        "标准方案"
       ],
       "fire_count": 0
     },
@@ -754,8 +754,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "快速建议",
-        "FIS-15"
+        "FIS-15",
+        "快速建议"
       ],
       "fire_count": 0
     },
@@ -1049,8 +1049,283 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "进阶方案",
-        "FIS-21"
+        "FIS-21",
+        "进阶方案"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "FIS-22",
+      "name": "黑坑抢鱼微调与散炮诱鱼",
+      "conditions": [
+        {
+          "key": "钓场类型",
+          "op": "==",
+          "value": "黑坑",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "窝口现象",
+          "op": "contains",
+          "value": "有口不中",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "黑坑高密度回锅鱼轻口滑口应对",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:黑坑高密度回锅鱼轻口滑口应对",
+          "value": "黑坑高密度回锅鱼轻口滑口应对",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#FIS-22",
+          "value": "黑坑放鱼中后期滑口鱼警惕性极高：缩短子线至 12–15cm、降细线号（0.8+0.4），用散炮干散雾化诱鱼而不喂死窝，抓微弱顿口果断刺鱼。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.87,
+      "priority": 24,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "标准方案",
+        "FIS-22"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "FIS-23",
+      "name": "溪流早晚急流石缝搜鱼",
+      "conditions": [
+        {
+          "key": "钓场类型",
+          "op": "==",
+          "value": "溪流",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "水情",
+          "op": "contains",
+          "value": "清水",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "溪流冷水溶氧区障碍边缘作钓法",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:溪流冷水溶氧区障碍边缘作钓法",
+          "value": "溪流冷水溶氧区障碍边缘作钓法",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "快速建议",
+          "cf": 0.82,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#FIS-23",
+          "value": "溪流鱼群喜顶流栖息在乱石回水湾与深潭交界：选用轻克重微物亮片或七星漂朝上流抛投顺流而下，避免在水面长时间反光惊鱼。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.86,
+      "priority": 23,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "快速建议",
+        "FIS-23"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "FIS-24",
+      "name": "水库翘嘴早晚水面窗口",
+      "conditions": [
+        {
+          "key": "钓场类型",
+          "op": "==",
+          "value": "水库",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "目标鱼种",
+          "op": "contains",
+          "value": "翘嘴",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "水库翘嘴晨昏抢食水面窗口",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:水库翘嘴晨昏抢食水面窗口",
+          "value": "水库翘嘴晨昏抢食水面窗口",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#FIS-24",
+          "value": "清晨与傍晚翘嘴群常成群追击水面小鱼：切换米诺或铅笔拟饵匀收配合轻抽停顿，搜索离岸 20–40 米铧尖亮水区，中鱼后保持风线紧绷防洗鳃脱钩。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.89,
+      "priority": 25,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "标准方案",
+        "FIS-24"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "FIS-25",
+      "name": "雨后涨水浑水近岸双联动",
+      "conditions": [
+        {
+          "key": "诊断:涨水浑水觅食窗口",
+          "op": "==",
+          "value": "涨水浑水觅食窗口",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "水情",
+          "op": "contains",
+          "value": "浑水",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "涨水浑水近岸桦尖双策略爆护方案",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:涨水浑水近岸桦尖双策略爆护方案",
+          "value": "涨水浑水近岸桦尖双策略爆护方案",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#FIS-25",
+          "value": "【二阶推导】雨后涨水且水色变浑，陆生昆虫与草籽被冲入岸边浅滩，大鱼集体靠边觅食：果断换 3.6–4.5 米短竿贴近水草淹没区作钓，改用红虫/蚯蚓或浓郁腥香搓饵。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.93,
+      "priority": 31,
+      "description": "二阶推理",
+      "enabled": true,
+      "tags": [
+        "FIS-25",
+        "进阶方案"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "FIS-26",
+      "name": "低气压闷热深水荫区保命策略",
+      "conditions": [
+        {
+          "key": "诊断:低气压鱼缺氧上浮不咬钩",
+          "op": "==",
+          "value": "低气压鱼缺氧上浮不咬钩",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "时段",
+          "op": "==",
+          "value": "白天正午",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "低压闷热兼正午高温避暑钓离底方案",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:低压闷热兼正午高温避暑钓离底方案",
+          "value": "低压闷热兼正午高温避暑钓离底方案",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#FIS-26",
+          "value": "【三阶推导】低气压闷氧叠加正午水温偏高，底层鱼完全停口并向有风进水口或深水阴影层上浮：停止打重窝，改钓进水口下风位或打行程钓离底 30–50cm。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.91,
+      "priority": 32,
+      "description": "三阶推理",
+      "enabled": true,
+      "tags": [
+        "FIS-26",
+        "进阶方案"
       ],
       "fire_count": 0
     },
@@ -1103,8 +1378,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "彩蛋模式",
-        "FIS-EGG"
+        "FIS-EGG",
+        "彩蛋模式"
       ],
       "fire_count": 0
     }

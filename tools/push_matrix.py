@@ -77,6 +77,7 @@ def main():
                  "kernel/engine.js", "kernel/core.py",
                  "tools/sync_matrix.py", "tools/verify_matrix.py", "tools/push_matrix.py",
                  "tools/kb_audit.py", "tools/matrix_cli.py", "tools/update_manifest.py",
+                 "tools/sync_readme.py",
                  "corpus/gen_corpus.py", "corpus/domain_config.py"):
         p = ROOT / name
         if p.exists():
