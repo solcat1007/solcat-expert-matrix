@@ -2,8 +2,8 @@
 
 [![CI](https://github.com/solcat1007/solcat-expert-matrix/actions/workflows/ci.yml/badge.svg)](https://github.com/solcat1007/solcat-expert-matrix/actions/workflows/ci.yml)
 ![Experts](https://img.shields.io/badge/experts-41-0f766e)
-![Rules](https://img.shields.io/badge/rules-1191-2563eb)
-![Cases](https://img.shields.io/badge/cases-371600-b45309)
+![Rules](https://img.shields.io/badge/rules-1231-2563eb)
+![Cases](https://img.shields.io/badge/cases-410000-b45309)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
 > **唯一权威仓库**：账号大归类后，本仓库收拢 SOLCAT 全部 **41 个领域专家系统** 的知识库、推理内核、案例资料库与命令行工具。原独立 `*-expert` 仓库已归档合并至 `experts/<slug>/` 并停止单独分发。
@@ -13,9 +13,9 @@
 | 指标 | 数值 |
 | :--- | ---: |
 | 专家系统数量 | **41** |
-| 产生式规则总数 | **1,191** |
-| 案例资料库总量 | **371,600** |
-| 已达 1 万条阶段目标 | **35 / 41**（`aquarium` / `astronomy` / `baking` / `beer` / `bicycle` / `camping` / `car` / `career` / `chef` / `cocktail` / `coffee` / `dba` / `devops` / `drone` / `emergency` / `fishing` / `fitness` / `med` / `music` / `network` / `nutrition` / `pc-build` / `perfume` / `pet` / `photo` / `plant` / `prompt` / `psychology` / `sec` / `skincare` / `sleep` / `tea` / `watch` / `weather` / `wine`） |
+| 产生式规则总数 | **1,231** |
+| 案例资料库总量 | **410,000** |
+| 已达 1 万条阶段目标 | **41 / 41**（`aquarium` / `astronomy` / `baking` / `beer` / `bicycle` / `camping` / `car` / `career` / `chef` / `chess` / `cocktail` / `coffee` / `dba` / `devops` / `drone` / `emergency` / `financial` / `fishing` / `fitness` / `language` / `legal` / `logic-puzzle` / `med` / `music` / `network` / `nutrition` / `pc-build` / `perfume` / `pet` / `photo` / `plant` / `prompt` / `psychology` / `sec` / `skincare` / `sleep` / `study` / `tea` / `watch` / `weather` / `wine`） |
 | 资料库阶梯目标 | 3,600 → 1 万 → 10 万 → 20 万 |
 | 共享推理内核 | `kernel/engine.js`（MD5 `ae204bb4c610a4d6d6c82f3b742c7f1c`） |
 
@@ -57,34 +57,34 @@ solcat-expert-matrix/
 | [car](experts/car/) | 汽车故障诊断专家系统 | `tech` | 37 | 10,000 | 已并入 `experts/car/` |
 | [career](experts/career/) | IT 职业规划专家系统 | `tech` | 32 | 10,000 | 已并入 `experts/career/` |
 | [chef](experts/chef/) | 智能菜谱搭配专家系统 | `food` | 33 | 10,000 | 已并入 `experts/chef/` |
-| [chess](experts/chess/) | 国际象棋局面诊断专家系统 | `learning` | 28 | 3,600 | 已并入 `experts/chess/` |
+| [chess](experts/chess/) | 国际象棋局面诊断专家系统 | `learning` | 33 | 10,000 | 已并入 `experts/chess/` |
 | [cocktail](experts/cocktail/) | 鸡尾酒调制与配方诊断专家系统 | `food` | 27 | 10,000 | 已并入 `experts/cocktail/` |
 | [coffee](experts/coffee/) | 咖啡冲煮诊断专家系统 | `food` | 31 | 10,000 | 已并入 `experts/coffee/` |
 | [dba](experts/dba/) | 数据库故障诊断专家系统 | `tech` | 31 | 10,000 | 已并入 `experts/dba/` |
 | [devops](experts/devops/) | DevOps 故障排查专家系统 | `tech` | 36 | 10,000 | 已并入 `experts/devops/` |
 | [drone](experts/drone/) | 无人机飞行与故障诊断专家系统 | `tech` | 28 | 10,000 | 已并入 `experts/drone/` |
 | [emergency](experts/emergency/) | 急救处置指导专家系统 | `health` | 34 | 10,000 | 已并入 `experts/emergency/` |
-| [financial](experts/financial/) | 个人理财规划专家系统 | `learning` | 28 | 3,600 | 已并入 `experts/financial/` |
+| [financial](experts/financial/) | 个人理财规划专家系统 | `learning` | 33 | 10,000 | 已并入 `experts/financial/` |
 | [fishing](experts/fishing/) | 钓鱼鱼情研判专家系统 | `nature` | 27 | 10,000 | 已并入 `experts/fishing/` |
 | [fitness](experts/fitness/) | 健身训练专家系统 | `health` | 33 | 10,000 | 已并入 `experts/fitness/` |
-| [language](experts/language/) | 外语学习诊断专家系统 | `learning` | 21 | 3,600 | 已并入 `experts/language/` |
-| [legal](experts/legal/) | 法律咨询专家系统 | `learning` | 29 | 3,600 | 已并入 `experts/legal/` |
-| [logic-puzzle](experts/logic-puzzle/) | 骑士与骗子 | `learning` | 21 | 3,600 | 已并入 `experts/logic-puzzle/` |
+| [language](experts/language/) | 外语学习诊断专家系统 | `learning` | 26 | 10,000 | 已并入 `experts/language/` |
+| [legal](experts/legal/) | 法律咨询专家系统 | `learning` | 34 | 10,000 | 已并入 `experts/legal/` |
+| [logic-puzzle](experts/logic-puzzle/) | 骑士与骗子 | `learning` | 26 | 10,000 | 已并入 `experts/logic-puzzle/` |
 | [med](experts/med/) | 常见症状问诊专家系统 | `health` | 31 | 10,000 | 已并入 `experts/med/` |
-| [music](experts/music/) | 音乐学习诊断专家系统 | `learning` | 26 | 10,000 | 已并入 `experts/music/` |
+| [music](experts/music/) | 音乐学习诊断专家系统 | `learning` | 31 | 10,000 | 已并入 `experts/music/` |
 | [network](experts/network/) | 网络故障诊断专家系统 | `tech` | 31 | 10,000 | 已并入 `experts/network/` |
 | [nutrition](experts/nutrition/) | 营养膳食诊断专家系统 | `health` | 31 | 10,000 | 已并入 `experts/nutrition/` |
 | [pc-build](experts/pc-build/) | 电脑装机兼容性诊断专家系统 | `tech` | 27 | 10,000 | 已并入 `experts/pc-build/` |
 | [perfume](experts/perfume/) | 香水选香与香调诊断专家系统 | `food` | 27 | 10,000 | 已并入 `experts/perfume/` |
 | [pet](experts/pet/) | 宠物健康问诊专家系统（猫狗） | `health` | 31 | 10,000 | 已并入 `experts/pet/` |
-| [photo](experts/photo/) | 摄影参数诊断专家系统 | `learning` | 27 | 10,000 | 已并入 `experts/photo/` |
+| [photo](experts/photo/) | 摄影参数诊断专家系统 | `learning` | 32 | 10,000 | 已并入 `experts/photo/` |
 | [plant](experts/plant/) | 植物病虫害诊断专家系统 | `nature` | 31 | 10,000 | 已并入 `experts/plant/` |
 | [prompt](experts/prompt/) | AI 提示词工程诊断专家系统 | `tech` | 27 | 10,000 | 已并入 `experts/prompt/` |
 | [psychology](experts/psychology/) | 心理调适专家系统 | `health` | 32 | 10,000 | 已并入 `experts/psychology/` |
 | [sec](experts/sec/) | 网络安全事件研判专家系统 | `tech` | 30 | 10,000 | 已并入 `experts/sec/` |
 | [skincare](experts/skincare/) | 护肤与皮肤问题诊断专家系统 | `health` | 27 | 10,000 | 已并入 `experts/skincare/` |
 | [sleep](experts/sleep/) | 睡眠质量诊断专家系统 | `health` | 27 | 10,000 | 已并入 `experts/sleep/` |
-| [study](experts/study/) | 学习方法诊断专家系统 | `learning` | 27 | 3,600 | 已并入 `experts/study/` |
+| [study](experts/study/) | 学习方法诊断专家系统 | `learning` | 32 | 10,000 | 已并入 `experts/study/` |
 | [tea](experts/tea/) | 茶叶冲泡诊断专家系统 | `food` | 31 | 10,000 | 已并入 `experts/tea/` |
 | [watch](experts/watch/) | 腕表选购与养护诊断专家系统 | `tech` | 27 | 10,000 | 已并入 `experts/watch/` |
 | [weather](experts/weather/) | 天气现象研判专家系统 | `nature` | 31 | 10,000 | 已并入 `experts/weather/` |

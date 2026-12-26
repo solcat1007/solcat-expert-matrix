@@ -29,8 +29,8 @@
       "description": "假设A是骑士⇒A说真话⇒两人都是骗子⇒A是骗子，与假设矛盾",
       "enabled": true,
       "tags": [
-        "骑士骗子",
-        "推理"
+        "推理",
+        "骑士骗子"
       ],
       "fire_count": 0
     },
@@ -66,8 +66,8 @@
       "description": "反证法：A不可能是骑士",
       "enabled": true,
       "tags": [
-        "骑士骗子",
-        "推理"
+        "推理",
+        "骑士骗子"
       ],
       "fire_count": 0
     },
@@ -103,8 +103,8 @@
       "description": "身份只有两种，排除骑士后A必为骗子",
       "enabled": true,
       "tags": [
-        "骑士骗子",
-        "推理"
+        "推理",
+        "骑士骗子"
       ],
       "fire_count": 0
     },
@@ -140,8 +140,8 @@
       "description": "骗子必说谎，故『两人都骗子』为假",
       "enabled": true,
       "tags": [
-        "骑士骗子",
-        "推理"
+        "推理",
+        "骑士骗子"
       ],
       "fire_count": 0
     },
@@ -177,8 +177,8 @@
       "description": "『两人都骗子』为假且A确为骗子 ⇒ B不是骗子 ⇒ B是骑士",
       "enabled": true,
       "tags": [
-        "骑士骗子",
-        "推理"
+        "推理",
+        "骑士骗子"
       ],
       "fire_count": 0
     },
@@ -214,8 +214,8 @@
       "description": "B已确定为骑士，骗子分支淘汰",
       "enabled": true,
       "tags": [
-        "骑士骗子",
-        "推理"
+        "推理",
+        "骑士骗子"
       ],
       "fire_count": 0
     },
@@ -251,8 +251,8 @@
       "description": "从候选集合再次确认B为骑士",
       "enabled": true,
       "tags": [
-        "骑士骗子",
-        "推理"
+        "推理",
+        "骑士骗子"
       ],
       "fire_count": 0
     },
@@ -288,8 +288,8 @@
       "description": "汇合两条身份结论",
       "enabled": true,
       "tags": [
-        "骑士骗子",
-        "推理"
+        "推理",
+        "骑士骗子"
       ],
       "fire_count": 0
     },
@@ -332,8 +332,8 @@
       "description": "四种身份组合中仅此一种不产生矛盾",
       "enabled": true,
       "tags": [
-        "骑士骗子",
-        "推理"
+        "推理",
+        "骑士骗子"
       ],
       "fire_count": 0
     },
@@ -369,8 +369,8 @@
       "description": "骑士说真话",
       "enabled": true,
       "tags": [
-        "骑士骗子",
-        "推理"
+        "推理",
+        "骑士骗子"
       ],
       "fire_count": 0
     },
@@ -399,8 +399,8 @@
       "description": "骗子说谎",
       "enabled": true,
       "tags": [
-        "骑士骗子",
-        "推理"
+        "推理",
+        "骑士骗子"
       ],
       "fire_count": 0
     },
@@ -436,8 +436,8 @@
       "description": "记录反证推理路径",
       "enabled": true,
       "tags": [
-        "骑士骗子",
-        "推理"
+        "推理",
+        "骑士骗子"
       ],
       "fire_count": 0
     },
@@ -473,8 +473,8 @@
       "description": "若两人都是骗子，则A的陈述为真，与骗子身份矛盾",
       "enabled": true,
       "tags": [
-        "骑士骗子",
-        "推理"
+        "推理",
+        "骑士骗子"
       ],
       "fire_count": 0
     },
@@ -510,8 +510,8 @@
       "description": "若两人都是骑士，则陈述为真⇒两人都是骗子，矛盾",
       "enabled": true,
       "tags": [
-        "骑士骗子",
-        "推理"
+        "推理",
+        "骑士骗子"
       ],
       "fire_count": 0
     },
@@ -547,8 +547,8 @@
       "description": "正向链与反证法均已闭环",
       "enabled": true,
       "tags": [
-        "骑士骗子",
-        "推理"
+        "推理",
+        "骑士骗子"
       ],
       "fire_count": 0
     },
@@ -584,8 +584,8 @@
       "description": "结论与所有线索一致",
       "enabled": true,
       "tags": [
-        "骑士骗子",
-        "推理"
+        "推理",
+        "骑士骗子"
       ],
       "fire_count": 0
     },
@@ -614,8 +614,8 @@
       "description": "一致性检验通过",
       "enabled": true,
       "tags": [
-        "骑士骗子",
-        "推理"
+        "推理",
+        "骑士骗子"
       ],
       "fire_count": 0
     },
@@ -651,8 +651,8 @@
       "description": "审计规则：唯一性与一致性均满足",
       "enabled": true,
       "tags": [
-        "骑士骗子",
-        "推理"
+        "推理",
+        "骑士骗子"
       ],
       "fire_count": 0
     },
@@ -688,8 +688,8 @@
       "description": "生成自然语言摘要",
       "enabled": true,
       "tags": [
-        "骑士骗子",
-        "推理"
+        "推理",
+        "骑士骗子"
       ],
       "fire_count": 0
     },
@@ -725,8 +725,200 @@
       "description": "规则库自洽性检查",
       "enabled": true,
       "tags": [
-        "骑士骗子",
-        "推理"
+        "推理",
+        "骑士骗子"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "KN-21",
+      "name": "全真值表完备性验证",
+      "conditions": [
+        {
+          "key": "知识库自检",
+          "op": "==",
+          "value": "通过",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "双骗子假设",
+          "op": "==",
+          "value": "不成立",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "双骑士假设",
+          "op": "==",
+          "value": "不成立",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "真值表完备性",
+          "value": "4/4组合穷举覆盖",
+          "cf": 1.0,
+          "type": "assert"
+        }
+      ],
+      "cf": 0.96,
+      "priority": 6,
+      "description": "覆盖(骑骑/骑骗/骗骑/骗骗)全部4种真值指派",
+      "enabled": true,
+      "tags": [
+        "推理",
+        "骑士骗子"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "KN-22",
+      "name": "推理深度与归结证明",
+      "conditions": [
+        {
+          "key": "真值表完备性",
+          "op": "contains",
+          "value": "4/4",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "反证法完成",
+          "op": "true",
+          "value": true,
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "归结证明等级",
+          "value": "构造性唯一解",
+          "cf": 1.0,
+          "type": "assert"
+        }
+      ],
+      "cf": 0.95,
+      "priority": 5,
+      "description": "反证与排除法形成形式化归结闭环",
+      "enabled": true,
+      "tags": [
+        "推理",
+        "骑士骗子"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "KN-23",
+      "name": "角色陈述一致性投影",
+      "conditions": [
+        {
+          "key": "说真话者",
+          "op": "==",
+          "value": "B",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "说谎者",
+          "op": "==",
+          "value": "A",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "陈述投影核验",
+          "value": "B真A假互证",
+          "cf": 1.0,
+          "type": "assert"
+        }
+      ],
+      "cf": 0.94,
+      "priority": 5,
+      "description": "验证角色输出与陈述真假一一对应",
+      "enabled": true,
+      "tags": [
+        "推理",
+        "骑士骗子"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "KN-24",
+      "name": "反例分支剪枝审计",
+      "conditions": [
+        {
+          "key": "排除_A骑士",
+          "op": "true",
+          "value": true,
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "排除_B骗子",
+          "op": "true",
+          "value": true,
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "剪枝效率",
+          "value": "剪除3条矛盾分支",
+          "cf": 1.0,
+          "type": "assert"
+        }
+      ],
+      "cf": 0.93,
+      "priority": 4,
+      "description": "记录搜索树剪枝路径",
+      "enabled": true,
+      "tags": [
+        "推理",
+        "骑士骗子"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "KN-25",
+      "name": "命题等价闭环报告",
+      "conditions": [
+        {
+          "key": "归结证明等级",
+          "op": "==",
+          "value": "构造性唯一解",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "陈述投影核验",
+          "op": "==",
+          "value": "B真A假互证",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "形式化报告",
+          "value": "骑士与骗子可满足模型唯一",
+          "cf": 1.0,
+          "type": "assert"
+        }
+      ],
+      "cf": 0.97,
+      "priority": 8,
+      "description": "输出可满足性(SAT)等价审计结论",
+      "enabled": true,
+      "tags": [
+        "推理",
+        "骑士骗子"
       ],
       "fire_count": 0
     },
@@ -761,8 +953,8 @@
       "description": "隐藏规则：输入「solcat悖论」解锁自指悖论",
       "enabled": true,
       "tags": [
-        "隐藏",
-        "彩蛋"
+        "彩蛋",
+        "隐藏"
       ],
       "fire_count": 0
     }

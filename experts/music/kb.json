@@ -1,6 +1,6 @@
 {
   "name": "音乐学习诊断专家系统",
-  "description": "基于 MYCIN 置信度的音乐学习路径推理 · 26 条产生式规则",
+  "description": "基于 MYCIN 置信度的音乐学习路径推理 · 31 条产生式规则",
   "version": "2.2",
   "author": "SOLCAT Expert Systems Lab",
   "rules": [
@@ -109,8 +109,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "进阶方案",
-        "MU-02"
+        "MU-02",
+        "进阶方案"
       ],
       "fire_count": 0
     },
@@ -164,8 +164,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "MU-03",
-        "标准方案"
+        "标准方案",
+        "MU-03"
       ],
       "fire_count": 0
     },
@@ -267,8 +267,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "进阶方案",
-        "MU-05"
+        "MU-05",
+        "进阶方案"
       ],
       "fire_count": 0
     },
@@ -521,8 +521,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "快速建议",
-        "MU-10"
+        "MU-10",
+        "快速建议"
       ],
       "fire_count": 0
     },
@@ -672,8 +672,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "MU-13",
-        "标准方案"
+        "标准方案",
+        "MU-13"
       ],
       "fire_count": 0
     },
@@ -878,8 +878,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "进阶方案",
-        "MU-17"
+        "MU-17",
+        "进阶方案"
       ],
       "fire_count": 0
     },
@@ -1146,8 +1146,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "MU-22",
-        "标准方案"
+        "标准方案",
+        "MU-22"
       ],
       "fire_count": 0
     },
@@ -1256,8 +1256,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "MU-24",
-        "标准方案"
+        "标准方案",
+        "MU-24"
       ],
       "fire_count": 0
     },
@@ -1304,8 +1304,290 @@
       "description": "",
       "enabled": true,
       "tags": [
+        "MU-25",
+        "快速建议"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "MU-26",
+      "name": "高频民谣弹唱节奏与换弦巩固",
+      "conditions": [
+        {
+          "key": "诊断:民谣弹唱",
+          "op": "==",
+          "value": "民谣弹唱",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "每日时长",
+          "op": "==",
+          "value": "1小时以上",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "民谣弹唱强化训练",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:民谣弹唱强化训练",
+          "value": "民谣弹唱强化训练",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#MU-26",
+          "value": "【二阶推导】具备每天 1 小时以上充裕练习时长且专注民谣弹唱时：加入切音、拍弦与转位和弦进阶伴奏型，逐小节跟鼓机录干声纠偏时值。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.91,
+      "priority": 32,
+      "description": "二阶推理",
+      "enabled": true,
+      "tags": [
+        "MU-26",
+        "进阶方案"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "MU-27",
+      "name": "古典钢琴多声部与音乐表现力深化",
+      "conditions": [
+        {
+          "key": "诊断:古典进阶",
+          "op": "==",
+          "value": "古典进阶",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "乐器",
+          "op": "contains",
+          "value": "钢琴",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "古典钢琴复调精修",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:古典钢琴复调精修",
+          "value": "古典钢琴复调精修",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#MU-27",
+          "value": "【二阶推导】已有 3 年以上古典基础主攻钢琴时：对巴赫复调采用分声部独立背谱与音量分层，重点训练踏板层次、渐强张力与乐句呼吸感。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.93,
+      "priority": 33,
+      "description": "二阶推理",
+      "enabled": true,
+      "tags": [
+        "进阶方案",
+        "MU-27"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "MU-28",
+      "name": "架子鼓律动与节拍器时值微调",
+      "conditions": [
+        {
+          "key": "乐器",
+          "op": "contains",
+          "value": "架子鼓",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "每日时长",
+          "op": "==",
+          "value": "30-60分钟",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "架子鼓律动强化",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:架子鼓律动强化",
+          "value": "架子鼓律动强化",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#MU-28",
+          "value": "中等时长练习架子鼓时，每组练前 10 分钟专注重音移位与踩镲开合控制，用节拍器静音小节（Gap Click）检验内在稳定度。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.89,
+      "priority": 26,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "标准方案",
+        "MU-28"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "MU-29",
+      "name": "流行吉他音阶与指弹过渡",
+      "conditions": [
+        {
+          "key": "乐器",
+          "op": "contains",
+          "value": "吉他",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "风格",
+          "op": "contains",
+          "value": "流行",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "基础",
+          "op": "==",
+          "value": "初级",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "流行吉他指弹过渡",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:流行吉他指弹过渡",
+          "value": "流行吉他指弹过渡",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#MU-29",
+          "value": "从基础扫弦向流行指弹过渡：集中攻克大横按耐力、右手轮指拨弦与旋律线突出（拇指低音稳拍+无名指高音点缀）。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.88,
+      "priority": 25,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "标准方案",
+        "MU-29"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "MU-30",
+      "name": "熟龄成人零基础兴趣启蒙",
+      "conditions": [
+        {
+          "key": "基础",
+          "op": "==",
+          "value": "零基础",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "年龄",
+          "op": ">=",
+          "value": 40,
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "熟龄成人音乐启蒙",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:熟龄成人音乐启蒙",
+          "value": "熟龄成人音乐启蒙",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "快速建议",
+          "cf": 0.82,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#MU-30",
+          "value": "40 岁以上零基础学习不必苛求机械手速，以音准、简单旋律悦耳感与关节适度舒展为先，选经典怀旧曲目简化版保持长期愉悦感。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.87,
+      "priority": 24,
+      "description": "",
+      "enabled": true,
+      "tags": [
         "快速建议",
-        "MU-25"
+        "MU-30"
       ],
       "fire_count": 0
     },
@@ -1358,8 +1640,8 @@
       "description": "隐藏彩蛋：输入 solcat旋律 触发",
       "enabled": true,
       "tags": [
-        "彩蛋模式",
-        "MU-EGG"
+        "MU-EGG",
+        "彩蛋模式"
       ],
       "fire_count": 0
     }

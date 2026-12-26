@@ -150,8 +150,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "进阶方案",
-        "CH-03"
+        "CH-03",
+        "进阶方案"
       ],
       "fire_count": 0
     },
@@ -205,8 +205,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "进阶方案",
-        "CH-04"
+        "CH-04",
+        "进阶方案"
       ],
       "fire_count": 0
     },
@@ -253,8 +253,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "标准方案",
-        "CH-05"
+        "CH-05",
+        "标准方案"
       ],
       "fire_count": 0
     },
@@ -301,8 +301,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "进阶方案",
-        "CH-06"
+        "CH-06",
+        "进阶方案"
       ],
       "fire_count": 0
     },
@@ -411,8 +411,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "进阶方案",
-        "CH-08"
+        "CH-08",
+        "进阶方案"
       ],
       "fire_count": 0
     },
@@ -459,8 +459,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "标准方案",
-        "CH-09"
+        "CH-09",
+        "标准方案"
       ],
       "fire_count": 0
     },
@@ -507,8 +507,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "标准方案",
-        "CH-10"
+        "CH-10",
+        "标准方案"
       ],
       "fire_count": 0
     },
@@ -617,8 +617,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "快速建议",
-        "CH-12"
+        "CH-12",
+        "快速建议"
       ],
       "fire_count": 0
     },
@@ -720,8 +720,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "快速建议",
-        "CH-14"
+        "CH-14",
+        "快速建议"
       ],
       "fire_count": 0
     },
@@ -768,8 +768,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "标准方案",
-        "CH-15"
+        "CH-15",
+        "标准方案"
       ],
       "fire_count": 0
     },
@@ -816,8 +816,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "标准方案",
-        "CH-16"
+        "CH-16",
+        "标准方案"
       ],
       "fire_count": 0
     },
@@ -864,8 +864,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "快速建议",
-        "CH-17"
+        "CH-17",
+        "快速建议"
       ],
       "fire_count": 0
     },
@@ -912,8 +912,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "进阶方案",
-        "CH-18"
+        "CH-18",
+        "进阶方案"
       ],
       "fire_count": 0
     },
@@ -960,8 +960,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "快速建议",
-        "CH-19"
+        "CH-19",
+        "快速建议"
       ],
       "fire_count": 0
     },
@@ -1015,8 +1015,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "进阶方案",
-        "CH-20"
+        "CH-20",
+        "进阶方案"
       ],
       "fire_count": 0
     },
@@ -1070,8 +1070,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "进阶方案",
-        "CH-21"
+        "CH-21",
+        "进阶方案"
       ],
       "fire_count": 0
     },
@@ -1180,8 +1180,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "标准方案",
-        "CH-23"
+        "CH-23",
+        "标准方案"
       ],
       "fire_count": 0
     },
@@ -1400,8 +1400,297 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "进阶方案",
-        "CH-27"
+        "CH-27",
+        "进阶方案"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "CH-28",
+      "name": "残局王的活性与中心推进",
+      "conditions": [
+        {
+          "key": "局面",
+          "op": "contains",
+          "value": "残局",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "回合",
+          "op": ">=",
+          "value": 35,
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "被将军",
+          "op": "==",
+          "value": "否",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "残局激活己方王参与战斗",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:残局激活己方王参与战斗",
+          "value": "残局激活己方王参与战斗",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#CH-28",
+          "value": "进入少子残局后王不再仅是被保护对象而是强力战斗子力：立即将王向棋盘中心 e4/d4/e5/d5 推进，协助兵群突破与抢占关键格。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.9,
+      "priority": 24,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "CH-28",
+        "标准方案"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "CH-29",
+      "name": "开局未易位王居中受攻警示",
+      "conditions": [
+        {
+          "key": "局面",
+          "op": "contains",
+          "value": "开局",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "王安全",
+          "op": "contains",
+          "value": "暴露",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "回合",
+          "op": ">=",
+          "value": 8,
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "开局王滞留中心线遭敞开线攻杀风险",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:开局王滞留中心线遭敞开线攻杀风险",
+          "value": "开局王滞留中心线遭敞开线攻杀风险",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#CH-29",
+          "value": "中心线已开放而己方王仍暴露在初始格且未易位时极易遭车/后中路打击：暂停边缘捉兵，优先一步完成王车易位或挡住开放线。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.91,
+      "priority": 28,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "CH-29",
+        "进阶方案"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "CH-30",
+      "name": "大劣势子力差距谋求和棋牵制",
+      "conditions": [
+        {
+          "key": "子力差",
+          "op": "<=",
+          "value": -3,
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "子力",
+          "op": "contains",
+          "value": "劣势",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "子力严重落后寻求长将/无子可动逼和",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:子力严重落后寻求长将/无子可动逼和",
+          "value": "子力严重落后寻求长将/无子可动逼和",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "标准方案",
+          "cf": 0.9,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#CH-30",
+          "value": "子力差 <=-3 时常规交换等同加速失利：保留皇后或活跃轻子配合对方弱王制造长将威胁，或清理兵线构建封闭堡垒逼和。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.87,
+      "priority": 25,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "CH-30",
+        "标准方案"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "CH-31",
+      "name": "中局优势转化兼王暴露先手防御",
+      "conditions": [
+        {
+          "key": "诊断:优势转化",
+          "op": "==",
+          "value": "优势转化",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "王安全",
+          "op": "contains",
+          "value": "暴露",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "优势局面王安全隐患先手兑子消解",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:优势局面王安全隐患先手兑子消解",
+          "value": "优势局面王安全隐患先手兑子消解",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#CH-31",
+          "value": "【二阶推导】中局虽然子力占优但王翼暴露时，最忌贪吃边兵给对手反击机会：优先用多余子力主动兑掉对方最活跃的进攻大子（皇后/车），化繁为简转入胜势残局。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.93,
+      "priority": 31,
+      "description": "二阶推理",
+      "enabled": true,
+      "tags": [
+        "CH-31",
+        "进阶方案"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "CH-32",
+      "name": "残局优势叠加杀王推进闭环",
+      "conditions": [
+        {
+          "key": "诊断:杀王技术",
+          "op": "==",
+          "value": "杀王技术",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "子力差",
+          "op": ">=",
+          "value": 3,
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "诊断",
+          "value": "优势残局制造通路兵与双车/王协同将杀",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "诊断:优势残局制造通路兵与双车/王协同将杀",
+          "value": "优势残局制造通路兵与双车/王协同将杀",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "分级",
+          "value": "进阶方案",
+          "cf": 0.96,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#CH-32",
+          "value": "【三阶推导】残局子力占优且己方王安全时，把优势兵转化为通路兵（Passed Pawn）逼迫对方子力看守，同时利用车与王协同压缩对手王活动格完成收官。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.94,
+      "priority": 32,
+      "description": "三阶推理",
+      "enabled": true,
+      "tags": [
+        "CH-32",
+        "进阶方案"
       ],
       "fire_count": 0
     },
@@ -1454,13 +1743,13 @@
       "description": "隐藏彩蛋：输入 solcat将杀 触发",
       "enabled": true,
       "tags": [
-        "彩蛋模式",
-        "CH-EGG"
+        "CH-EGG",
+        "彩蛋模式"
       ],
       "fire_count": 0
     }
   ],
-  "egg": "SOLCAT-CHESS-2K26",
+  "egg": "SOLCAT-ES-2K26",
   "fact_config": {
     "multi": [
       {

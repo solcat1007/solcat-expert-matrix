@@ -96,6 +96,16 @@ def build_knights_kb() -> KnowledgeBase:
       "答案摘要", "骑士与骗子谜题已解：A说谎、B诚实。", 0.96, 6, "生成自然语言摘要")
     r("KN-20", "知识库自检", [C("答案摘要", Operator.CONTAINS, "A说谎"), C("一致性检验", Operator.EQ, "通过")],
       "知识库自检", "通过", 0.94, 5, "规则库自洽性检查")
+    r("KN-21", "全真值表完备性验证", [C("知识库自检", Operator.EQ, "通过"), C("双骗子假设", Operator.EQ, "不成立"), C("双骑士假设", Operator.EQ, "不成立")],
+      "真值表完备性", "4/4组合穷举覆盖", 0.96, 6, "覆盖(骑骑/骑骗/骗骑/骗骗)全部4种真值指派")
+    r("KN-22", "推理深度与归结证明", [C("真值表完备性", Operator.CONTAINS, "4/4"), C("反证法完成", T, True)],
+      "归结证明等级", "构造性唯一解", 0.95, 5, "反证与排除法形成形式化归结闭环")
+    r("KN-23", "角色陈述一致性投影", [C("说真话者", Operator.EQ, "B"), C("说谎者", Operator.EQ, "A")],
+      "陈述投影核验", "B真A假互证", 0.94, 5, "验证角色输出与陈述真假一一对应")
+    r("KN-24", "反例分支剪枝审计", [C("排除_A骑士", T, True), C("排除_B骗子", T, True)],
+      "剪枝效率", "剪除3条矛盾分支", 0.93, 4, "记录搜索树剪枝路径")
+    r("KN-25", "命题等价闭环报告", [C("归结证明等级", Operator.EQ, "构造性唯一解"), C("陈述投影核验", Operator.EQ, "B真A假互证")],
+      "形式化报告", "骑士与骗子可满足模型唯一", 0.97, 8, "输出可满足性(SAT)等价审计结论")
     kb.add(_egg_rule())
     return kb
 
@@ -203,6 +213,8 @@ def build_zebra_kb() -> KnowledgeBase:
     kb.add(_egg_rule())
     return kb
 
+
+build_kb = build_knights_kb
 
 PUZZLES = {
     1: ("骑士与骗子", build_knights_kb, "kb.json"),
@@ -339,12 +351,18 @@ def backward_demo(n, goal="解答"):
 
 if __name__ == "__main__":
     here = os.path.dirname(os.path.abspath(__file__))
-    total = 0
-    for n in (1, 2, 3):
-        name, builder, filename = PUZZLES[n]
-        kb = builder()
-        export_web(kb, os.path.join(here, filename))
-        total += len(kb)
-        print(f"已导出 {filename}: {len(kb)} 条规则")
-    print("规则总数:", total)
-    solve(1)
+    if "--export" in sys.argv:
+        kb = build_knights_kb()
+        export_web(kb, os.path.join(here, "kb.json"))
+        print("已导出 kb.json，规则数:", len(kb))
+    else:
+        total = 0
+        for n in (1, 2, 3):
+            name, builder, filename = PUZZLES[n]
+            kb = builder()
+            if n == 1:
+                export_web(kb, os.path.join(here, filename))
+            total += len(kb)
+            print(f"已验证 {filename}: {len(kb)} 条规则")
+        print("规则总数:", total)
+        solve(1)

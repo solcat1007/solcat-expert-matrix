@@ -143,8 +143,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "稳健型",
-        "FIN-03"
+        "FIN-03",
+        "稳健型"
       ],
       "fire_count": 0
     },
@@ -191,8 +191,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "FIN-04",
-        "平衡型"
+        "平衡型",
+        "FIN-04"
       ],
       "fire_count": 0
     },
@@ -294,8 +294,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "平衡型",
-        "FIN-06"
+        "FIN-06",
+        "平衡型"
       ],
       "fire_count": 0
     },
@@ -438,8 +438,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "稳健型",
-        "FIN-09"
+        "FIN-09",
+        "稳健型"
       ],
       "fire_count": 0
     },
@@ -486,8 +486,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "FIN-10",
-        "平衡型"
+        "平衡型",
+        "FIN-10"
       ],
       "fire_count": 0
     },
@@ -582,8 +582,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "FIN-12",
-        "进取型"
+        "进取型",
+        "FIN-12"
       ],
       "fire_count": 0
     },
@@ -630,8 +630,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "FIN-13",
-        "债务优先"
+        "债务优先",
+        "FIN-13"
       ],
       "fire_count": 0
     },
@@ -678,8 +678,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "FIN-14",
-        "债务优先"
+        "债务优先",
+        "FIN-14"
       ],
       "fire_count": 0
     },
@@ -870,8 +870,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "稳健型",
-        "FIN-18"
+        "FIN-18",
+        "稳健型"
       ],
       "fire_count": 0
     },
@@ -918,8 +918,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "平衡型",
-        "FIN-19"
+        "FIN-19",
+        "平衡型"
       ],
       "fire_count": 0
     },
@@ -1158,8 +1158,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "稳健型",
-        "FIN-24"
+        "FIN-24",
+        "稳健型"
       ],
       "fire_count": 0
     },
@@ -1206,8 +1206,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "风险提示",
-        "FIN-25"
+        "FIN-25",
+        "风险提示"
       ],
       "fire_count": 0
     },
@@ -1310,6 +1310,288 @@
       "enabled": true,
       "tags": [
         "FIN-27",
+        "风险提示"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "FIN-28",
+      "name": "养老年金与长周期复利配置",
+      "conditions": [
+        {
+          "key": "理财目标",
+          "op": "contains",
+          "value": "养老储备",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "投资期限",
+          "op": "==",
+          "value": "10年以上",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "年龄",
+          "op": "<=",
+          "value": 45,
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "结论",
+          "value": "中青年10年以上养老储备权益+固收配置",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "结论:中青年10年以上养老储备权益+固收配置",
+          "value": "中青年10年以上养老储备权益+固收配置",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "路径",
+          "value": "稳健型",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#FIN-28",
+          "value": "10 年以上长期养老资金可承受短期波动以换取抗通胀复利：采用「宽基指数基金定投 + 个人养老金税优账户 + 分红/红利低波」组合，临近退休前 5 年逐步向国债/存单迁移。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.9,
+      "priority": 25,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "稳健型",
+        "FIN-28"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "FIN-29",
+      "name": "多笔高息负债雪球清偿顺序",
+      "conditions": [
+        {
+          "key": "负债情况",
+          "op": "==",
+          "value": "多笔负债",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "理财目标",
+          "op": "contains",
+          "value": "债务清偿",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "结论",
+          "value": "多笔高息消费贷优先级重组清偿方案",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "结论:多笔高息消费贷优先级重组清偿方案",
+          "value": "多笔高息消费贷优先级重组清偿方案",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "路径",
+          "value": "债务优先",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#FIN-29",
+          "value": "同时背负多笔负债尤其含高息消费贷时，理财投资收益通常跑不赢贷款真实年化利率（APR）：暂停高风险投资，保留 3 个月应急金后按利率从高到低「雪崩法」提前还清高息贷。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.95,
+      "priority": 30,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "债务优先",
+        "FIN-29"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "FIN-30",
+      "name": "家庭顶梁柱重疾与定期寿险托底",
+      "conditions": [
+        {
+          "key": "家庭状况",
+          "op": "==",
+          "value": "上有老下有小",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "理财目标",
+          "op": "contains",
+          "value": "保险保障",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "结论",
+          "value": "上有老下有小家庭保障杠杆优先级",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "结论:上有老下有小家庭保障杠杆优先级",
+          "value": "上有老下有小家庭保障杠杆优先级",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "路径",
+          "value": "稳健型",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#FIN-30",
+          "value": "家庭经济支柱承担子女教育与赡养老人双重责任：优先用年收入 5%–8% 配置「百万医疗 + 定期寿险（保额覆盖房贷及5年家庭支出）+ 重疾险」，先保障后投资。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.91,
+      "priority": 27,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "稳健型",
+        "FIN-30"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "FIN-31",
+      "name": "保守长周期配置叠加定投矫正",
+      "conditions": [
+        {
+          "key": "结论:风险期限错配提示",
+          "op": "==",
+          "value": "风险期限错配提示",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "投资经验",
+          "op": "contains",
+          "value": "基金定投",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "结论",
+          "value": "长周期保守配置防购买力贬值渐变方案",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "结论:长周期保守配置防购买力贬值渐变方案",
+          "value": "长周期保守配置防购买力贬值渐变方案",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "路径",
+          "value": "平衡型",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#FIN-31",
+          "value": "【二阶推导】在 5–10 年以上长周期仍全仓极度保守存款会面临长期实际购买力缩水：在保留 70% 大额存单/国债底仓基础上，将 20%–30% 分批定投低波动红利或沪深300宽基以平衡通胀。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.89,
+      "priority": 31,
+      "description": "二阶推理",
+      "enabled": true,
+      "tags": [
+        "FIN-31",
+        "平衡型"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "FIN-32",
+      "name": "进取增值叠加应急金防断流底线",
+      "conditions": [
+        {
+          "key": "结论:应急金规划",
+          "op": "==",
+          "value": "应急金规划",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "风险偏好",
+          "op": "==",
+          "value": "进取型",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "结论",
+          "value": "高波动配置前先锁死6个月刚性应急备用金",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "结论:高波动配置前先锁死6个月刚性应急备用金",
+          "value": "高波动配置前先锁死6个月刚性应急备用金",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "路径",
+          "value": "风险提示",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#FIN-32",
+          "value": "【三阶推导】已有长期限配置并伴高风险偏好时，最致命的风险是在市场大跌时因突发用钱被迫割肉：务必先将 6 个月刚性生活费隔离在货币基金/活期中，再用闲钱参与权益市场。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.93,
+      "priority": 32,
+      "description": "三阶推理",
+      "enabled": true,
+      "tags": [
+        "FIN-32",
         "风险提示"
       ],
       "fire_count": 0

@@ -41,10 +41,13 @@ sys.dont_write_bytecode = True
 HERE = os.path.abspath(os.getcwd())
 import kb, core
 assert os.path.abspath(core.__file__).startswith(HERE), "core 内核不是仓库内自包含副本"
-builders = [getattr(kb, n) for n in dir(kb)
-            if n.startswith("build_") and callable(getattr(kb, n))]
-assert builders, "未找到 build_*_kb 函数"
-kbobj = builders[0]()
+builder = getattr(kb, "build_kb", None)
+if not callable(builder):
+    builders = [getattr(kb, n) for n in dir(kb)
+                if n.startswith("build_") and callable(getattr(kb, n))]
+    assert builders, "未找到 build_*_kb 函数"
+    builder = builders[0]
+kbobj = builder()
 data = json.load(open("kb.json", encoding="utf-8"))
 assert len(kbobj.rules) == len(data["rules"]), f"kb.py 规则数 {len(kbobj.rules)} != kb.json {len(data['rules'])}"
 facts = {}

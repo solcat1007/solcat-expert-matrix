@@ -54,8 +54,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "仲裁前置",
-        "LEG-01"
+        "LEG-01",
+        "仲裁前置"
       ],
       "fire_count": 0
     },
@@ -219,8 +219,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "仲裁前置",
-        "LEG-04"
+        "LEG-04",
+        "仲裁前置"
       ],
       "fire_count": 0
     },
@@ -274,8 +274,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "LEG-05",
-        "协商优先"
+        "协商优先",
+        "LEG-05"
       ],
       "fire_count": 0
     },
@@ -329,8 +329,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "投诉举报",
-        "LEG-06"
+        "LEG-06",
+        "投诉举报"
       ],
       "fire_count": 0
     },
@@ -384,8 +384,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "LEG-07",
-        "协商优先"
+        "协商优先",
+        "LEG-07"
       ],
       "fire_count": 0
     },
@@ -549,8 +549,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "协商优先",
-        "LEG-10"
+        "LEG-10",
+        "协商优先"
       ],
       "fire_count": 0
     },
@@ -714,8 +714,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "建议诉讼",
-        "LEG-13"
+        "LEG-13",
+        "建议诉讼"
       ],
       "fire_count": 0
     },
@@ -769,8 +769,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "建议诉讼",
-        "LEG-14"
+        "LEG-14",
+        "建议诉讼"
       ],
       "fire_count": 0
     },
@@ -824,8 +824,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "紧急求助",
-        "LEG-15"
+        "LEG-15",
+        "紧急求助"
       ],
       "fire_count": 0
     },
@@ -934,8 +934,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "LEG-17",
-        "紧急求助"
+        "紧急求助",
+        "LEG-17"
       ],
       "fire_count": 0
     },
@@ -1044,8 +1044,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "建议诉讼",
-        "LEG-19"
+        "LEG-19",
+        "建议诉讼"
       ],
       "fire_count": 0
     },
@@ -1154,8 +1154,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "建议诉讼",
-        "LEG-21"
+        "LEG-21",
+        "建议诉讼"
       ],
       "fire_count": 0
     },
@@ -1209,8 +1209,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "协商优先",
-        "LEG-22"
+        "LEG-22",
+        "协商优先"
       ],
       "fire_count": 0
     },
@@ -1264,8 +1264,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "建议诉讼",
-        "LEG-23"
+        "LEG-23",
+        "建议诉讼"
       ],
       "fire_count": 0
     },
@@ -1319,8 +1319,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "LEG-24",
-        "投诉举报"
+        "投诉举报",
+        "LEG-24"
       ],
       "fire_count": 0
     },
@@ -1374,8 +1374,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "投诉举报",
-        "LEG-25"
+        "LEG-25",
+        "投诉举报"
       ],
       "fire_count": 0
     },
@@ -1477,8 +1477,8 @@
       "description": "",
       "enabled": true,
       "tags": [
-        "建议诉讼",
-        "LEG-27"
+        "LEG-27",
+        "建议诉讼"
       ],
       "fire_count": 0
     },
@@ -1527,6 +1527,288 @@
       "tags": [
         "LEG-28",
         "时效警示"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "LEG-29",
+      "name": "工伤认定与劳动关系证据链",
+      "conditions": [
+        {
+          "key": "问题类型",
+          "op": "==",
+          "value": "工伤认定",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "关键情节",
+          "op": "contains",
+          "value": "工作中受伤",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "结论",
+          "value": "工作或上下班途中受伤工伤认定流程",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "结论:工作或上下班途中受伤工伤认定流程",
+          "value": "工作或上下班途中受伤工伤认定流程",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "路径",
+          "value": "紧急求助",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#LEG-29",
+          "value": "发生工作期间或上下班合理路线非本人主要责任交通事故受伤时：立即保留就诊病历、急诊发票、事故认定书与劳动关系证明，注意用人单位未在 30 日内申请时，本人/近亲属须在 1 年内向人社局提出工伤认定。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.94,
+      "priority": 28,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "紧急求助",
+        "LEG-29"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "LEG-30",
+      "name": "邻里漏水噪音证据固定与协商",
+      "conditions": [
+        {
+          "key": "问题类型",
+          "op": "==",
+          "value": "邻里纠纷",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "关键情节",
+          "op": "contains",
+          "value": "漏水纠纷",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "结论",
+          "value": "邻里漏水/噪音侵害相邻权取证处置",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "结论:邻里漏水/噪音侵害相邻权取证处置",
+          "value": "邻里漏水/噪音侵害相邻权取证处置",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "路径",
+          "value": "协商优先",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#LEG-30",
+          "value": "房屋漏水或持续噪声纠纷切勿采取极端报复手段：拍摄带时间戳的渗水视频/分贝仪记录，联系物业上门做书面勘验记录留存，先书面沟通再考虑居委调解或向法院起诉恢复原状与赔偿。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.87,
+      "priority": 23,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "协商优先",
+        "LEG-30"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "LEG-31",
+      "name": "有效遗嘱效力审查与遗产分配",
+      "conditions": [
+        {
+          "key": "问题类型",
+          "op": "==",
+          "value": "继承纠纷",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "关键情节",
+          "op": "contains",
+          "value": "有遗嘱",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "证据情况",
+          "op": "contains",
+          "value": "录音录像",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "结论",
+          "value": "有遗嘱继承纠纷与必留份效力审查",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "结论:有遗嘱继承纠纷与必留份效力审查",
+          "value": "有遗嘱继承纠纷与必留份效力审查",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "路径",
+          "value": "建议诉讼",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#LEG-31",
+          "value": "存在遗嘱时遗嘱继承优先于法定继承，但须审查形式要件（自书需亲笔签名并注明年月日，代书/打印需两名无利害关系见证人全程签名及音视频同步录制）：注意核查是否给缺乏劳动能力又无生活来源继承人保留必留份，先协商分割不成再起诉确权。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.91,
+      "priority": 27,
+      "description": "",
+      "enabled": true,
+      "tags": [
+        "建议诉讼",
+        "LEG-31"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "LEG-32",
+      "name": "拖欠工资超1年仲裁时效核查预警",
+      "conditions": [
+        {
+          "key": "结论:劳动争议（拖欠劳动报酬）",
+          "op": "==",
+          "value": "劳动争议（拖欠劳动报酬）",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "距今月数",
+          "op": ">=",
+          "value": 10,
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "结论",
+          "value": "劳动报酬仲裁时效核对与在职特殊起算规则",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "结论:劳动报酬仲裁时效核对与在职特殊起算规则",
+          "value": "劳动报酬仲裁时效核对与在职特殊起算规则",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "路径",
+          "value": "时效警示",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#LEG-32",
+          "value": "【二阶推导】劳动仲裁一般时效为知道权利受侵害起 1 年，但若是拖欠劳动报酬，在劳动关系存续期间不受 1 年限制（自离职之日起算 1 年）：迅速整理工资流水与考勤记录固定离职与欠薪时间点。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.93,
+      "priority": 33,
+      "description": "二阶推理",
+      "enabled": true,
+      "tags": [
+        "时效警示",
+        "LEG-32"
+      ],
+      "fire_count": 0
+    },
+    {
+      "id": "LEG-33",
+      "name": "无借条借贷叠加缺乏凭证补证警示",
+      "conditions": [
+        {
+          "key": "结论:民间借贷纠纷",
+          "op": "==",
+          "value": "民间借贷纠纷",
+          "required": true,
+          "negate": false
+        },
+        {
+          "key": "证据情况",
+          "op": "contains",
+          "value": "暂无证据",
+          "required": true,
+          "negate": false
+        }
+      ],
+      "actions": [
+        {
+          "key": "结论",
+          "value": "无借条且暂无凭证民间借贷紧急补证方案",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "结论:无借条且暂无凭证民间借贷紧急补证方案",
+          "value": "无借条且暂无凭证民间借贷紧急补证方案",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "路径",
+          "value": "建议诉讼",
+          "cf": 1.0,
+          "action_type": "assert"
+        },
+        {
+          "key": "建议#LEG-33",
+          "value": "【三阶推导】仅有转账而无借条甚至暂无完整证据时，对方极易抗辩为赠与或货款：切勿打草惊蛇起诉，先通过电话/微信平和核对借款金额与还款日期（录音+聊天截图固定借贷合意），再补全银行转账流水回执。",
+          "cf": 1.0,
+          "action_type": "recommend"
+        }
+      ],
+      "cf": 0.94,
+      "priority": 34,
+      "description": "三阶推理",
+      "enabled": true,
+      "tags": [
+        "LEG-33",
+        "建议诉讼"
       ],
       "fire_count": 0
     },

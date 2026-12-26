@@ -4,8 +4,8 @@
   "matrix_repo": "solcat-expert-matrix",
   "shared_engine_md5": "ae204bb4c610a4d6d6c82f3b742c7f1c",
   "expert_count": 41,
-  "total_rules": 1191,
-  "total_cases": 371600,
+  "total_rules": 1231,
+  "total_cases": 410000,
   "stage_ladder": [
     3600,
     10000,
@@ -464,8 +464,8 @@
       "name": "国际象棋局面诊断专家系统",
       "description": "基于 MYCIN 置信度的局面评估推理 · 28 条产生式规则",
       "domain": "learning",
-      "rules": 28,
-      "cases_total": 3600,
+      "rules": 33,
+      "cases_total": 10000,
       "shards": {},
       "engine_md5": "ae204bb4c610a4d6d6c82f3b742c7f1c",
       "files": {
@@ -474,8 +474,8 @@
           "sha256": "856d3fdd756775132bb6e1d2eb1661655915aee74acafceb3dddc731017e2b2d"
         },
         "cases.json": {
-          "size": 1455986,
-          "sha256": "db420bba751bd1441e08ee9c630c889f02ba6c50b11e6dd8c4f17903be0c5365"
+          "size": 4600259,
+          "sha256": "b5b5b805bfe9c72f4e01404b71a2fe510b9e10a838e7a1c27da3bdb48f061c33"
         },
         "cli.py": {
           "size": 2500,
@@ -490,12 +490,12 @@
           "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
         },
         "kb.json": {
-          "size": 36689,
-          "sha256": "1b6998e413a6400cd1f1f2845637e985c9b50ac58c3b064722e6fc65ca0d0748"
+          "size": 44433,
+          "sha256": "18ce18f52554bb4dc9b18a3e06e14766363591f5ab57099924dd7a622fefaa44"
         },
         "kb.py": {
-          "size": 14680,
-          "sha256": "a7d7a8de99d504f379b7eea3ef239a582d4926210e55eb6ef73a5463cd7db0c7"
+          "size": 17009,
+          "sha256": "b98c3e40b6f91ccd462cd489676167b6550ff4c24449cedb3ad71938f040fa62"
         },
         "LICENSE": {
           "size": 1077,
@@ -506,8 +506,8 @@
           "sha256": "4a17df3c95e805d36e9c6238825189d048b7b39dbbfc92acb9943848a7814aa2"
         },
         "README.md": {
-          "size": 4435,
-          "sha256": "a4d576ec40d87a846424793835c64fef533e89e09004d6a932690bbc4dba5470"
+          "size": 4800,
+          "sha256": "39b2d1f0e0d26dbef233f53e6f451bc701e48ca5aeff3f4ff7ef391207af4de8"
         }
       }
     },
@@ -811,8 +811,8 @@
       "name": "个人理财规划专家系统",
       "description": "资产配置 · 风险偏好 · 储蓄保险 · 养老规划 · 25+ 产生式规则",
       "domain": "learning",
-      "rules": 28,
-      "cases_total": 3600,
+      "rules": 33,
+      "cases_total": 10000,
       "shards": {},
       "engine_md5": "ae204bb4c610a4d6d6c82f3b742c7f1c",
       "files": {
@@ -821,8 +821,8 @@
           "sha256": "856d3fdd756775132bb6e1d2eb1661655915aee74acafceb3dddc731017e2b2d"
         },
         "cases.json": {
-          "size": 2060831,
-          "sha256": "5edd32b3721b70b9652ff10429d2156c2571e04d5758c32726e5301ac4f4a6d0"
+          "size": 5950238,
+          "sha256": "dc392058d4f647e98711ea19df076c5564c11de3185899f7ee5fab553c66915d"
         },
         "cli.py": {
           "size": 2386,
@@ -837,20 +837,20 @@
           "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
         },
         "kb.json": {
-          "size": 40369,
-          "sha256": "b2464130af4d30eb055558ac8c15fc124d5db64ad072d63cf82adc74676896f9"
+          "size": 48401,
+          "sha256": "4a683770ffe968ce111147e53663d6d76bcfea19e25e652888adfc6559263b4d"
         },
         "kb.py": {
-          "size": 20054,
-          "sha256": "d8a412750d41c4a8f1ec83850f9bec337bf19ec3fef6d6eeedcd125023b06838"
+          "size": 22071,
+          "sha256": "eca71ea2a3a485fd2f892c683651830d96e5ec3136220512a3a07e20b4d152d8"
         },
         "LICENSE": {
           "size": 1077,
           "sha256": "f262d631b80b7e3ece8b07dec3022b923ac4e9fbee59b556527a5a0f8906e1db"
         },
         "README.md": {
-          "size": 4003,
-          "sha256": "3741433883458d45bb1887e7e9b6f962a5f55aed48f02a1912cbf4f6d60d3ad2"
+          "size": 4371,
+          "sha256": "c24fb3c8828c480d0227ab35231f18b41fe4fbc689241e4b3b3faf92409ef0b4"
         }
       }
     },
@@ -958,8 +958,8 @@
       "name": "外语学习诊断专家系统",
       "description": "基于 MYCIN 置信度的语言学习路径推理 · 20+ 产生式规则",
       "domain": "learning",
-      "rules": 21,
-      "cases_total": 3600,
+      "rules": 26,
+      "cases_total": 10000,
       "shards": {},
       "engine_md5": "ae204bb4c610a4d6d6c82f3b742c7f1c",
       "files": {
@@ -968,8 +968,8 @@
           "sha256": "856d3fdd756775132bb6e1d2eb1661655915aee74acafceb3dddc731017e2b2d"
         },
         "cases.json": {
-          "size": 1422604,
-          "sha256": "1293599c57b61d9fd8a1087324eb81253efe6f2d5df65e2a7e73de420a29bde0"
+          "size": 4728729,
+          "sha256": "a13af864c9667207bfe6f7d4497251a16d28cc631921fd4d58439f704928514b"
         },
         "cli.py": {
           "size": 2489,
@@ -984,20 +984,20 @@
           "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
         },
         "kb.json": {
-          "size": 27527,
-          "sha256": "4e44c898b738286a1ba1ebbc54322cfef08917195e52f2d87f75d8f6d32f37f7"
+          "size": 35219,
+          "sha256": "ccf58a9b623ff71ad3160f6b37403435aa46c258ab03dba17a158a4f930cf7ba"
         },
         "kb.py": {
-          "size": 12434,
-          "sha256": "2a8d911fa1bf26bfcf5c22e9d3f112af3457560a7d763e82ae50b08bb9fd1fd1"
+          "size": 14959,
+          "sha256": "b706ab56895adb5040746c098eed0f2636ea6fc4c1ef40775b4e56938c1d1dec"
         },
         "LICENSE": {
           "size": 1077,
           "sha256": "f262d631b80b7e3ece8b07dec3022b923ac4e9fbee59b556527a5a0f8906e1db"
         },
         "README.md": {
-          "size": 3653,
-          "sha256": "399d01b721869026900df4640190f95118c52828451595572b488737146270ee"
+          "size": 4033,
+          "sha256": "97dfbfb9e525e200255b7dbd8aade7d819eecea426b7de03b440c02672ba3e93"
         }
       }
     },
@@ -1007,8 +1007,8 @@
       "name": "法律咨询专家系统",
       "description": "劳动争议 · 消费维权 · 婚姻家庭 · 交通事故 · 25+ 产生式规则",
       "domain": "learning",
-      "rules": 29,
-      "cases_total": 3600,
+      "rules": 34,
+      "cases_total": 10000,
       "shards": {},
       "engine_md5": "ae204bb4c610a4d6d6c82f3b742c7f1c",
       "files": {
@@ -1017,8 +1017,8 @@
           "sha256": "856d3fdd756775132bb6e1d2eb1661655915aee74acafceb3dddc731017e2b2d"
         },
         "cases.json": {
-          "size": 2448380,
-          "sha256": "b9cc8588862e8220aa34ed2426ac3cf7dfe9a7c6d48375a5df251d944c3440af"
+          "size": 6942688,
+          "sha256": "0ece1bbcf2ccbe0d04d6565dd10a8169cb80f89698e686df5c5b62193a10bbf1"
         },
         "cli.py": {
           "size": 2374,
@@ -1033,20 +1033,20 @@
           "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
         },
         "kb.json": {
-          "size": 47615,
-          "sha256": "d81bba07d8c58c4c18db61f02c7fd8e073c150199aab600d7694b3a4773b9d89"
+          "size": 55958,
+          "sha256": "abdbd02a283b5cb679c47f0a1f911ee87e8e2b9f83207369f98e66b64d5df8bd"
         },
         "kb.py": {
-          "size": 22793,
-          "sha256": "51ecaadffa0c398b3530047b4fca83fccde05665845747ee188fca20d160556c"
+          "size": 24968,
+          "sha256": "3f1003dd643f6031f36f608243d20f714bdc88c520124b55c7b97f9482346cf4"
         },
         "LICENSE": {
           "size": 1077,
           "sha256": "f262d631b80b7e3ece8b07dec3022b923ac4e9fbee59b556527a5a0f8906e1db"
         },
         "README.md": {
-          "size": 4087,
-          "sha256": "a006ce24d995bcadc6acb6276dcd9c749dd1ad91efdfbb59548eed774288f44b"
+          "size": 4471,
+          "sha256": "19e05c623e5c0d589e1bcff2a1ee3006fdb72f82978821fb35ab34a88e5060b2"
         }
       }
     },
@@ -1056,8 +1056,8 @@
       "name": "骑士与骗子",
       "description": "A 说：我们俩都是骗子。用反证法与排除法确定两人身份",
       "domain": "learning",
-      "rules": 21,
-      "cases_total": 3600,
+      "rules": 26,
+      "cases_total": 10000,
       "shards": {},
       "engine_md5": "ae204bb4c610a4d6d6c82f3b742c7f1c",
       "files": {
@@ -1066,8 +1066,8 @@
           "sha256": "856d3fdd756775132bb6e1d2eb1661655915aee74acafceb3dddc731017e2b2d"
         },
         "cases.json": {
-          "size": 1296153,
-          "sha256": "02727734bd260f0c353e8f5ca55f3c4e1194652d29764c3d826558d68ae08268"
+          "size": 3661911,
+          "sha256": "62470897782c5883a0db0fc20e0ae3e5316009d39e2d50c1d92585daacb95452"
         },
         "cli.py": {
           "size": 2483,
@@ -1082,20 +1082,20 @@
           "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
         },
         "kb.json": {
-          "size": 16731,
-          "sha256": "e4d6bdbdc7325ad908f09506066c0f18512103593c3827fbecf7fcc7818d28b2"
+          "size": 21045,
+          "sha256": "0e7167cd5e8e9b3300a788b894b26ddea114319cb3caa2be4395cce63fa99c32"
         },
         "kb.py": {
-          "size": 19735,
-          "sha256": "a21300ffaae7374c55d92a1d3490fb416345ac6c7f8735555720fd06018a6963"
+          "size": 21257,
+          "sha256": "886d1c8e6be450686d3e43eaa538f7835734137cdcca8a16bce455de6927acf0"
         },
         "LICENSE": {
           "size": 1063,
           "sha256": "d4f60140f4b5dbb2d90a9c03ef3e7c0814defb3e0f68d555579591db7cf9c36e"
         },
         "README.md": {
-          "size": 5028,
-          "sha256": "dd74a85b5bab875680c0a5fc07a889211c3d06432469bc2e6f69817a3fb5ef8f"
+          "size": 5199,
+          "sha256": "6e6ebf15b22c2145a05c3e0303d2b15c9a153812b914e0529bccf1c90552604f"
         }
       }
     },
@@ -1154,7 +1154,7 @@
       "name": "音乐学习诊断专家系统",
       "description": "基于 MYCIN 置信度的音乐学习路径推理 · 26 条产生式规则",
       "domain": "learning",
-      "rules": 26,
+      "rules": 31,
       "cases_total": 10000,
       "shards": {},
       "engine_md5": "ae204bb4c610a4d6d6c82f3b742c7f1c",
@@ -1164,8 +1164,8 @@
           "sha256": "856d3fdd756775132bb6e1d2eb1661655915aee74acafceb3dddc731017e2b2d"
         },
         "cases.json": {
-          "size": 5080109,
-          "sha256": "38af63b3143ee26c478e518028fe8c55bd7b3b1858f1f88a7377042af0da6f61"
+          "size": 4889761,
+          "sha256": "906449e8a8e7cdb9bbb00af01efd89e24d27c5fba429224dbd3006ba836aee87"
         },
         "cli.py": {
           "size": 2486,
@@ -1180,20 +1180,20 @@
           "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
         },
         "kb.json": {
-          "size": 35887,
-          "sha256": "7fc63a4b8bb44f626eaba133f5a18ec816e4a860a60e5d2ec9e4a4dc516023f7"
+          "size": 43130,
+          "sha256": "06def86ef6901ebb7694425c0d6fa3d012641f7132d974eabc9400dde46f0f4e"
         },
         "kb.py": {
-          "size": 15181,
-          "sha256": "05c7810e90da39da45abeadbceb7567554a874e4657c9a49badc5f99bfdd5449"
+          "size": 17354,
+          "sha256": "69f0a37ec757a9f4e895102f4a007b397c95f9ba371f74965e06594a1fa33f89"
         },
         "LICENSE": {
           "size": 1077,
           "sha256": "f262d631b80b7e3ece8b07dec3022b923ac4e9fbee59b556527a5a0f8906e1db"
         },
         "README.md": {
-          "size": 4053,
-          "sha256": "8de5d96d162a181a7aa3ea41143d9285794262d84d0a89ca9ff9b8c70e652de4"
+          "size": 4417,
+          "sha256": "834c1882a6048763cef9828e8538b8767333e6e3bb52d388c860043cf81506d3"
         }
       }
     },
@@ -1448,7 +1448,7 @@
       "name": "摄影参数诊断专家系统",
       "description": "基于 MYCIN 置信度的拍摄参数推理 · 26 条产生式规则",
       "domain": "learning",
-      "rules": 27,
+      "rules": 32,
       "cases_total": 10000,
       "shards": {},
       "engine_md5": "ae204bb4c610a4d6d6c82f3b742c7f1c",
@@ -1458,8 +1458,8 @@
           "sha256": "856d3fdd756775132bb6e1d2eb1661655915aee74acafceb3dddc731017e2b2d"
         },
         "cases.json": {
-          "size": 4863484,
-          "sha256": "8e965c01c33dc043deb15556af928a51b7a9108200ed2a22a79eee973bad96a7"
+          "size": 5060712,
+          "sha256": "578bc3123fea560d54cf5e1b83ac1ce9f41becc24ceb4afb1507b36a4ecf1e7b"
         },
         "cli.py": {
           "size": 2492,
@@ -1474,20 +1474,20 @@
           "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
         },
         "kb.json": {
-          "size": 37896,
-          "sha256": "20c51cf6c68521c46c26988c892a0e1f969292189f89f96c2d08bcef69db7ac3"
+          "size": 45444,
+          "sha256": "61aa41e297b7bce5cc166aae480e5a0b4eac97d0378759786fef03b56117dbd3"
         },
         "kb.py": {
-          "size": 14930,
-          "sha256": "e62b58cbdbb26c761fe0646bbf37af595d1ded23dbcde3630a726e8994d2c2d5"
+          "size": 17217,
+          "sha256": "c908c415357531316c29e48b8296f8d7bbced3a10d866c9f7a23e40ea5171230"
         },
         "LICENSE": {
           "size": 1077,
           "sha256": "f262d631b80b7e3ece8b07dec3022b923ac4e9fbee59b556527a5a0f8906e1db"
         },
         "README.md": {
-          "size": 4367,
-          "sha256": "4c434aea9569ef6865016f259f10e11b486f3d4acdb24e84dd75f3dca86dacee"
+          "size": 4740,
+          "sha256": "a358e1a368faa0059ac454e529d7dd7e084a5187d966f67f7883de0fd2091c49"
         }
       }
     },
@@ -1791,8 +1791,8 @@
       "name": "学习方法诊断专家系统",
       "description": "基于学习阶段、科目类型、主要困难、每天时长与目标，用 CF 不确定性推理诊断学习问题并给出执行计划 —— 仅供参考",
       "domain": "learning",
-      "rules": 27,
-      "cases_total": 3600,
+      "rules": 32,
+      "cases_total": 10000,
       "shards": {},
       "engine_md5": "ae204bb4c610a4d6d6c82f3b742c7f1c",
       "files": {
@@ -1801,8 +1801,8 @@
           "sha256": "856d3fdd756775132bb6e1d2eb1661655915aee74acafceb3dddc731017e2b2d"
         },
         "cases.json": {
-          "size": 2243440,
-          "sha256": "65c902898b811f9b539af5b83f1c43c2b5fa3c620953de312ebaa9c74ea93bbd"
+          "size": 6162104,
+          "sha256": "9efed35d4c64a93561623aa42973759554c3a7146334fcf3e233222ff552690d"
         },
         "cli.py": {
           "size": 2851,
@@ -1817,20 +1817,20 @@
           "sha256": "84ae78d21f55d80d797c201c70b3e3bf7fe9d928a3bfffba23b50d2726a6c5e0"
         },
         "kb.json": {
-          "size": 31768,
-          "sha256": "0dd1c607c73f1f2b424709251887dcd528f2ebb316f42b1d6749a13e4114001f"
+          "size": 37796,
+          "sha256": "43c597d9c3561874f936c2e59c839a8d76790134319b1cd0cb2ef3aebcd8c372"
         },
         "kb.py": {
-          "size": 15361,
-          "sha256": "6499f8a2d9d5d18152a61999eae50a11dcc6b7f6e2a21049c6d7a248e4f8c7b6"
+          "size": 17578,
+          "sha256": "59d7307a371e1638dd46e6735efc1fbf0f47544159dd35669a2fab810098d764"
         },
         "LICENSE": {
           "size": 1077,
           "sha256": "f262d631b80b7e3ece8b07dec3022b923ac4e9fbee59b556527a5a0f8906e1db"
         },
         "README.md": {
-          "size": 3578,
-          "sha256": "b3edc2d6dd70fed37e0760728f6aea7eaf06c4c373aba3a5194bae97b5e1b865"
+          "size": 3860,
+          "sha256": "355ddb3ec6bc0bf3e121d519e1f3fba216f05c79035b24afc561e124ffc55587"
         }
       }
     },
