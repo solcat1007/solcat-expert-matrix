@@ -313,6 +313,20 @@ def main():
     else:
         print("PASS tools/matrix_cli.py smoke check", flush=True)
 
+    # 全规则可达性 / 多跳链 / 反向链 / Python↔JS 跨端深度对拍
+    from test_matrix_deep import run_deep_suite
+    deep_res = run_deep_suite(require_node=bool(node_bin or args.require_node), verbose=False)
+    if deep_res["errors"]:
+        all_errors.extend(deep_res["errors"])
+    else:
+        print(
+            f"PASS deep cross-runtime suite (rules={deep_res['rules_tested']}, "
+            f"multihop={deep_res['multihop_experts']}/{deep_res['experts']}, "
+            f"backward={deep_res['backward_passed']}/{deep_res['experts']}, "
+            f"node_jobs={deep_res['node_parity_jobs']})",
+            flush=True,
+        )
+
     if all_errors:
         print(f"\n验收失败：{len(all_errors)} 项问题")
         for e in all_errors[:30]:

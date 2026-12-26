@@ -93,7 +93,7 @@ python3 -m py_compile kb.py cli.py
 
 | 门禁 | 结果 | 证据 |
 | :--- | :--- | :--- |
-| `engine.js` 与共享内核一致 | 通过 | 本仓库与 `eshared/expert-engine.js` 的 md5 均为 `ae204bb4c610a4d6d6c82f3b742c7f1c`；全矩阵 27 仓库 git blob SHA 一致 |
+| `engine.js` 与共享内核一致 | 通过 | 本仓库与 `eshared/expert-engine.js` 的 md5 均为 `4c178baee692a3dace7c76b45db8b661`；全矩阵 27 仓库 git blob SHA 一致 |
 | 案例资料库 | 通过 | `cases.json` total=10,000 / cases=10,000 / 派生规则 21 |
 | 规则 CF 范围 | 通过 | `kb.json` 27 条规则 CF 0.84–0.99（含隐藏规则） |
 | 运行时推理 | 通过 | Playwright 实测「载入示例 → 开始推理」输出结论 94.0% 置信度 + 候选结论 + 建议 + 推理轨迹；案例库卡片/详情/搜索/翻页正常，零 pageerror |

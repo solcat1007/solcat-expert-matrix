@@ -25,7 +25,7 @@
 
 | 文件 | 说明 |
 | :--- | :--- |
-| `engine.js` | 统一 JS 推理内核（与矩阵 `kernel/engine.js` 逐字节一致，md5 `ae204bb4c610a4d6d6c82f3b742c7f1c`） |
+| `engine.js` | 统一 JS 推理内核（与矩阵 `kernel/engine.js` 逐字节一致，md5 `4c178baee692a3dace7c76b45db8b661`） |
 | `engine/core.py` | Python 侧 SOLCAT 推理内核（零依赖自包含副本） |
 | `kb.json` / `kb.py` | 领域知识库（31 条规则 / 事实配置 / 等级 / 彩蛋）与构建导出脚本 |
 | `cli.py` | Python 交互式命令行推理入口 |

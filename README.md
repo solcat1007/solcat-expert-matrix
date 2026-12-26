@@ -17,7 +17,7 @@
 | 案例资料库总量 | **410,000** |
 | 已达 1 万条阶段目标 | **41 / 41**（`aquarium` / `astronomy` / `baking` / `beer` / `bicycle` / `camping` / `car` / `career` / `chef` / `chess` / `cocktail` / `coffee` / `dba` / `devops` / `drone` / `emergency` / `financial` / `fishing` / `fitness` / `language` / `legal` / `logic-puzzle` / `med` / `music` / `network` / `nutrition` / `pc-build` / `perfume` / `pet` / `photo` / `plant` / `prompt` / `psychology` / `sec` / `skincare` / `sleep` / `study` / `tea` / `watch` / `weather` / `wine`） |
 | 资料库阶梯目标 | 3,600 → 1 万 → 10 万 → 20 万 |
-| 共享推理内核 | `kernel/engine.js`（MD5 `ae204bb4c610a4d6d6c82f3b742c7f1c`） |
+| 共享推理内核 | `kernel/engine.js`（MD5 `4c178baee692a3dace7c76b45db8b661`） |
 
 所有专家共用同一套 SOLCAT 推理内核：**正向链 / 反向链推理、MYCIN 确信度因子（CF，0.6–0.99）、优先级冲突消解、解释追踪、专属彩蛋与科普免责声明**。
 

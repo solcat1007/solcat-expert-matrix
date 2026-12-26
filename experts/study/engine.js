@@ -86,9 +86,10 @@
         if (hit > best) best = hit;
       }
     }
-    let ok = best > 0;
-    if (c.negate) ok = !ok;
-    return [ok, ok ? best : 0];
+    if (c.negate) {
+      return best === 0 ? [true, 1.0] : [false, 0];
+    }
+    return [best > 0, best];
   }
 
   function ruleEvaluate(r, facts) {
@@ -210,13 +211,7 @@
       let produced = false;
       for (const a of r.actions) {
         const strength = Math.min(Math.abs(condCf), 1) * Math.abs(r.cf) * Math.abs(a.cf === undefined ? 1 : a.cf);
-        if (a.type === 'recommend' || a.type === 'advice') {
-          // 建议类：追加而非覆盖
-          const recKey = `${a.key}#${r.id}`;
-          if (this._assert(wm, new Fact(recKey, a.value, strength, 'rule:' + r.id), 'rule')) produced = true;
-        } else {
-          if (this._assert(wm, new Fact(a.key, a.value, strength, 'rule:' + r.id), 'rule')) produced = true;
-        }
+        if (this._assert(wm, new Fact(a.key, a.value, strength, 'rule:' + r.id), 'rule')) produced = true;
       }
       return produced;
     }

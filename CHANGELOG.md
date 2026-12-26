@@ -1,5 +1,15 @@
 # CHANGELOG · SOLCAT 专家系统矩阵
 
+## 2026-12-26 · Wave 6A 全规则跨端对拍套件与推理内核对称性修复
+
+- **全规则跨端深度验收套件（`tools/test_matrix_deep.py`）**：覆盖全矩阵 41 个专家、1,231 条产生式规则（含全部彩蛋规则），自动展开多跳前提合成最小输入事实并在 Python (`kernel/core.py`) 与 Node.js (`kernel/engine.js`) 双端逐一实测：
+  - **1,231 / 1,231 条规则** Python / JS 触发规则集合、导出事实键值与 CF（误差 < 1e-6）完全一致；
+  - **41 / 41 领域** 前向多跳传播（>= 2 轮）与 `backward()` 目标可证明性 100% 通过；已集成进 `tools/verify_matrix.py` 与 CI 流水线。
+- **发现并修复 3 类真实跨端与知识库隐患**：
+  - 修复 `kernel/engine.js` 的 `condEvaluate` 对否定条件 (`negate: true`) 误返回 `CF=0` 的缺陷（此前导致 `chef` 领域 `CHEF-18..22` 在 JS 端无法触发）与 `_fire` 对 `recommend`/`advice` 动作覆写 key 后缀导致与 `core.py` 不一致的问题，已同步至全 41 个专家子目录；
+  - 修复 `experts/pet/kb.py` 中 `PET-28`（猫肾衰危象升级）与前序规则 `PET-15` 在同一输入键上的互斥死锁条件，重新导出 `kb.json` 并重派生 `pet` 10,000 条案例；
+  - 为 `experts/logic-puzzle/kb.py` 补充规范 `build_kb = build_knights_kb` 入口，并与 `tools/verify_matrix.py` 对齐。
+
 ## 2026-12-26 · Wave 5 学习与人文财经法律域（8 领域）深化 & 全矩阵 41/41 一万条里程碑达成
 
 - **知识库深化（+40 条规则，全 8 域具备 2 阶及以上多跳推导链）**：为 `chess`（28→33，链深 2）、`financial`（28→33，链深 2）、`language`（21→26，链深 2）、`legal`（29→34，链深 2）、`logic-puzzle`（21→26，链深 16）、`music`（26→31，链深 2）、`photo`（27→32，链深 2）、`study`（27→32，链深 2）各新增 5 条领域规则，全部通过 7 项静态形式化审计（0 ERROR / 0 WARN）。
