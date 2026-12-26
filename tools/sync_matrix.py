@@ -109,6 +109,7 @@ def sync_one(gh: GitHub, entry: dict, check_only: bool):
         raise RuntimeError(f"{slug}: 矩阵清单与本地文件不一致 "
                            f"(多={set(files)-declared}, 少={declared-set(files)})")
 
+    remote = gh.repo_tree(repo)
     if remote is None:
         if check_only or True:
             return slug, "missing_repo", len(files), 0, 0
